@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be documented in this file.
 
+## v1.1.1 (Pending Release)
+
+### Changed
+
+- docs: use the name other appliances for the last outlet
+
 ## v1.1.0 (2026-11-22)
 
 ### Changed
