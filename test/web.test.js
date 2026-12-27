@@ -6,8 +6,10 @@ import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import fs from 'node:fs'
 import http from 'node:http'
+import https from 'node:https'
 import os from 'node:os'
 import path from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { afterAll, beforeAll, it } from 'vitest'
@@ -42,14 +44,28 @@ fs.writeFileSync(
   }),
 )
 const hb = (a, args) => callPlugin(path.join(dir, 'home-energy'), a, args)
-// a raw request, so the Host and Origin headers can be set
-function req(method, url, { body, headers = {}, cookie } = {}) {
+// a raw request, so the Host and Origin headers can be set. https trusts only the certificate the plugin saved, and checks
+// that it covers 127.0.0.1 (the Host header is the test's to choose, so the name checked is set apart from it)
+const tlsFile = () => path.join(dir, 'home-energy', 'web-tls.json')
+function trust() {
+  return {
+    ca: JSON.parse(fs.readFileSync(tlsFile(), 'utf8')).cert,
+    checkServerIdentity: (_host, c) => (c.subjectaltname.includes('IP Address:127.0.0.1')
+      ? undefined
+      : new Error('127.0.0.1 not covered')),
+  }
+}
+function req(method, url, { body, headers = {}, cookie, plain = false } = {}) {
   return new Promise((resolve, reject) => {
     const data = body === undefined
       ? null
       : JSON.stringify(body)
-    const r = http.request(
+    const r = (plain ? http : https).request(
       {
+        ...(plain || !fs.existsSync(tlsFile())
+          ? {}
+          : trust()),
+        agent: false,
         host: '127.0.0.1',
         port: PORT,
         method,
@@ -96,7 +112,7 @@ function api_(url, body, cookie, extra = {}) {
   return req('POST', url, {
     body,
     cookie,
-    headers: { 'X-Home-Energy': '1', 'Origin': `http://127.0.0.1:${PORT}`, ...extra },
+    headers: { 'X-Home-Energy': '1', 'Origin': `https://127.0.0.1:${PORT}`, ...extra },
   })
 }
 
@@ -192,6 +208,7 @@ it('a PIN set in the Homebridge UI; easy PINs refused; sign in; the page works',
   const sc = l.headers['set-cookie'][0]
   assert.match(sc, /HttpOnly/)
   assert.match(sc, /SameSite=Strict/)
+  assert.match(sc, /Secure/)
   cookie = sc.split(';')[0]
   const v = await api_(
     '/api/hb',
@@ -206,6 +223,42 @@ it('a PIN set in the Homebridge UI; easy PINs refused; sign in; the page works',
   const w = v.json.result.result.settings.web
   assert.deepEqual(Object.keys(w).sort(), ['on', 'pinSet', 'readOnly', 'sessions'])
   assert.ok(!JSON.stringify(v.json).match(/"salt"|"hash"|"tokens"/), 'no PIN hash or sign-in keys sent to the page')
+})
+
+it('it starts view-only; changes need switching on in the Homebridge UI', async () => {
+  const r = await api_('/api/hb', {
+    route: '/call',
+    payload: {
+      action: 'roomAdd',
+      args: { name: 'Attic' },
+    },
+  }, cookie)
+  assert.match(JSON.stringify(r.json), /view-only/)
+  await hb('webSet', { readOnly: false })
+})
+
+it('http on the same port only points to https: nothing is served or accepted unencrypted', async () => {
+  const r = await req('GET', '/app.js?x=1', { plain: true })
+  assert.equal(r.status, 301)
+  assert.equal(r.headers.location, `https://127.0.0.1:${PORT}/`)
+  assert.equal(r.body, '')
+  const post = await req('POST', '/api/login', {
+    plain: true,
+    body: { pin: '482615' },
+    headers: { 'X-Home-Energy': '1' },
+  })
+  assert.equal(post.status, 403)
+  assert.equal((await req('GET', '/', {
+    plain: true,
+    headers: { Host: 'attacker.example.com' },
+  })).status, 403)
+  assert.equal((await api_('/api/session', {}, null, { Origin: `http://127.0.0.1:${PORT}` })).status, 403, 'an http page\'s origin')
+  if (process.platform !== 'win32') {
+    assert.equal(fs.statSync(tlsFile()).mode & 0o077, 0, 'the key is this account\'s only')
+  }
+  const info = await hb('view')
+  assert.match(info.web.fingerprint, /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/)
+  assert.ok(info.web.urls.every(u => u.startsWith('https://')))
 })
 
 it('the web page can\'t change the PIN or the web settings', async () => {
