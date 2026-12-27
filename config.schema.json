@@ -34,7 +34,7 @@
         "default": 8591,
         "minimum": 0,
         "maximum": 65535,
-        "description": "The port of the plugin's own web page, for your home network only. It opens once a PIN is set on the settings page. 0 turns the web page off."
+        "description": "The port of the plugin's own web page (https, view-only unless you allow changes), for your home network only. It opens once a PIN is set on the settings page. 0 turns the web page off."
       },
       "matterLogLevel": {
         "title": "Matter log detail",
