@@ -72,6 +72,7 @@ function req(method, url, { body, headers = {}, cookie, plain = false } = {}) {
         path: url,
         headers: {
           Host: `127.0.0.1:${PORT}`,
+          Connection: 'keep-alive', // as a browser asks: closed at once, a big request can fail before its answer is read
           ...(data
             ? {
                 'Content-Type': 'application/json',

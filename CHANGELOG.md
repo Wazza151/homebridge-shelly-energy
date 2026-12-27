@@ -18,6 +18,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - docs: security notes, test notes and browser tests for what was added
 - docs: the whole-home meter's settings in config.schema.json, and its credit
 - fix: keep the lifetime energy right when a clamp can't be read for a moment
+- test: keep the web page test's connections open, as a browser does
 
 ## v1.1.1 (2026-12-27)
 
