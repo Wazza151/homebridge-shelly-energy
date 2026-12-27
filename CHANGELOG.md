@@ -16,6 +16,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat(web): serve the web page over https, view-only unless changes are allowed
 - test: carry over checks for what was added after 1.7.6
 - docs: security notes, test notes and browser tests for what was added
+- docs: the whole-home meter's settings in config.schema.json, and its credit
 
 ## v1.1.1 (2026-12-27)
 
