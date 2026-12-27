@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be documented in this file.
 
+## v1.1.3 (Pending Release)
+
+### Changed
+
+- test: wait for the recording file to close before checking it has stopped
+
 ## v1.1.2 (2026-12-28)
 
 ### Changed
