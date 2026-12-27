@@ -15,10 +15,13 @@ public issue. Say what you found, how to see it, and which version you were on.
 - **The settings page** reaches the plugin through a socket file only that account can open, with a random key: no network port.
 - **The optional web page** (off until a PIN is set) answers home-network addresses and names only, and only requests from its
   own page. The PIN (6 to 32 characters) is kept as a scrypt hash; a signed-in browser holds a random key in an HttpOnly,
-  SameSite=Strict cookie for 30 days. Five wrong PINs make that address wait 10 minutes, and 30 from the whole network pause
-  sign-in for everyone. It can be set to **view only**. It can never change its own PIN or settings.
-- **Plain HTTP.** The web page isn't encrypted, like most home devices' pages: anyone who can watch your Wi-Fi traffic could see
-  the PIN. Use it only on a network you trust, and keep it view-only if others use your Wi-Fi.
+  Secure, SameSite=Strict cookie for 30 days. Five wrong PINs make that address wait 10 minutes, and 30 from the whole network pause
+  sign-in for everyone. It can never change its own PIN or settings.
+- **HTTPS only.** The plugin makes its own certificate (kept in `home-energy/web-tls.json`, never in a backup). A browser asks
+  once whether to trust it; compare the SHA-256 fingerprint shown on the settings page. A plain `http://` request is only sent
+  on to `https://`, and nothing is served or accepted unencrypted.
+- **View only to start with.** A signed-in browser can change nothing until changes are allowed on the settings page. After
+  updating from a version whose web page used plain HTTP, the PIN is kept, the page is view-only and browsers sign in again.
 
 ## Packages
 
