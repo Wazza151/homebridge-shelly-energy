@@ -7,6 +7,15 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 ### Changed
 
 - test: wait for the recording file to close before checking it has stopped
+- feat: publish the Shelly as the whole-home meter for Apple Home's Energy view
+- feat: steadier recognition: quick double switches, two-way switch-offs, learned watts, circuits and scoring
+- feat: circuit in the Edit panel, run scoring on the page, quick switch-offs, "was this right?" and a weekly summary
+- feat: an Energy card with day, week, month, 6 month and year views
+- feat(ui): one look across the settings page, in the colour chosen in the Homebridge UI
+- fix: tighter uploads, routes, server limits and saved values after a security review
+- feat(web): serve the web page over https, view-only unless changes are allowed
+- test: carry over checks for what was added after 1.7.6
+- docs: security notes, test notes and browser tests for what was added
 
 ## v1.1.1 (2026-12-27)
 
