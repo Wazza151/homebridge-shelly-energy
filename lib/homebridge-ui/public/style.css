@@ -1,7 +1,7 @@
 /* Shelly Home Energy Monitoring: the settings page's styles (homebridge-ui/public/index.html). Everything is under .he, so
    nothing here touches the Homebridge UI around it. */
-  /* one spacing scale (--s1 … --s4), one data blue, orange only for problems */
-  .he { --ok: #1f9d63; --bad: #c94450; --warn: #c9861f; --info: #3b82f6; --line: rgba(127,127,127,.25); --soft: rgba(127,127,127,.08); --soft2: rgba(127,127,127,.13);
+  /* one spacing scale (--s1 … --s4), one accent (the Homebridge UI's colour, below), green/amber/red only for meaning */
+  .he { --ok: #1f9d63; --bad: #c94450; --warn: #c9861f; --info: var(--accent, #673ab7); --line: rgba(127,127,127,.25); --soft: rgba(127,127,127,.08); --soft2: rgba(127,127,127,.13);
     --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; font-size: .95rem; }
   .he details.sec { border: 1px solid var(--line); border-radius: 10px; margin-bottom: .8rem; }
   .he details.sec > summary { cursor: pointer; padding: .7rem .9rem; font-weight: 600; font-size: 1.1em; display: flex; gap: .6rem; align-items: center; list-style: none; }
@@ -50,16 +50,16 @@
   .he .found-card { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; margin: .4rem 0; background: var(--soft); }
   .he .found-card .fw { font-weight: 600; min-width: 4.5rem; } .he .found-card .fm { font-size: .85em; opacity: .7; }
   /* the actions never shrink into a thin column: when the card is too narrow they move to a row of their own */
-  .he .found-card .fa { margin-left: auto; display: flex; gap: .3rem; align-items: center; flex-wrap: nowrap; flex: 0 0 auto; max-width: 100%; }
-  .he .found-card .chip { white-space: nowrap; } .he .found-card .fa .roomcell { display: inline-block; width: 11rem; flex: 0 0 11rem; }
-  .he .found-card .fa .roomcell .form-control { width: 100%; }
+  .he .found-card .fact { margin-left: auto; display: flex; gap: .3rem; align-items: center; flex-wrap: nowrap; flex: 0 0 auto; max-width: 100%; }
+  .he .found-card .chip { white-space: nowrap; } .he .found-card .fact .roomcell { display: inline-block; width: 11rem; flex: 0 0 11rem; }
+  .he .found-card .fact .roomcell .form-control { width: 100%; }
   .he .checklist { list-style: none; padding: 0; margin: .3rem 0 0; }
   .he .todo-list { margin: .3rem 0 0 1.1rem; padding: 0; } .he .todo-list li { margin: .15rem 0; } .he .checklist li { margin: .2rem 0; }
   .he .checklist .done { opacity: .6; text-decoration: line-through; }
   .he .grp-h { font-size: .8em; text-transform: uppercase; letter-spacing: .04em; opacity: .6; margin: .8rem 0 .35rem; font-weight: 600; }
   @media (max-width: 560px) {
     .he .kpis { grid-template-columns: 1fr 1fr; }
-    .he .found-card .fa { margin-left: 0; width: 100%; flex-wrap: wrap; } .he .found-card .chip { white-space: normal; text-align: left; }
+    .he .found-card .fact { margin-left: 0; width: 100%; flex-wrap: wrap; } .he .found-card .chip { white-space: normal; text-align: left; }
   }
   .he h6.foldh, .he .foldh { cursor: pointer; user-select: none; } .he .foldh .caret { display: inline-block; width: 1em; opacity: .7; }
   .he [data-foldwrap] > .foldh .caret::before { content: '▾'; } .he [data-foldwrap].folded > .foldh .caret::before { content: '▸'; }
@@ -102,7 +102,6 @@
   .he .note.warn { border-left-color: var(--warn); } .he .note.bad { border-left-color: var(--bad); }
   .he .gap { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
   .he input[type=checkbox] { vertical-align: middle; }
-  .he .seg button { margin-right: .3rem; }
   .he .ask { border: 1px solid var(--warn); border-radius: 8px; padding: .7rem; margin: .5rem 0; background: var(--soft); }
   .he .ask p { margin: 0 0 .5rem; }
   .he .ico { display: inline-block; width: 1.7em; margin-right: .55em; text-align: center; font-size: 1.15em; line-height: 1; vertical-align: -.12em; }
@@ -145,11 +144,58 @@
 
 /* the Energy card */
 .ebars { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid rgba(128,128,128,.35); }
-.ebars i { flex: 1 1 0; min-width: 0; background: #4f8ef7; border-radius: 3px 3px 0 0; box-sizing: border-box; }
-.ebars i.before { background: transparent; border: 1.5px solid #4f8ef7; border-bottom: 0; }
+.ebars i { flex: 1 1 0; min-width: 0; background: var(--accent, #673ab7); border-radius: 3px 3px 0 0; box-sizing: border-box; }
+.ebars i.before { background: transparent; border: 1.5px solid var(--accent, #673ab7); border-bottom: 0; }
 .eaxis { display: flex; justify-content: space-between; font-size: .75em; opacity: .7; }
-.enow { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
-.enow b { font-size: 1.5em; }
 .etotal { font-size: 1.7em; font-weight: 700; }
 .emeter { display: flex; flex-direction: column; margin-top: .8rem; }
 @media (max-width: 480px) { .he .barcol { display: none; } }
+
+/* ---------- the accent: the colour chosen in the Homebridge UI (it puts a class for it on this page's body) ---------- */
+:root { --accent: #673ab7; }
+body.config-ui-x-orange { --accent: #ff9800; } body.config-ui-x-dark-mode-orange { --accent: #ffa000; }
+body.config-ui-x-red { --accent: #f44336; } body.config-ui-x-dark-mode-red { --accent: #d32f2f; }
+body.config-ui-x-pink { --accent: #e91e63; } body.config-ui-x-dark-mode-pink { --accent: #c2185b; }
+body.config-ui-x-purple { --accent: #9c27b0; } body.config-ui-x-dark-mode-purple { --accent: #9c27b0; }
+body.config-ui-x-deep-purple { --accent: #673ab7; } body.config-ui-x-dark-mode-deep-purple { --accent: #673ab7; }
+body.config-ui-x-indigo { --accent: #3f51b5; } body.config-ui-x-dark-mode-indigo { --accent: #3f51b5; }
+body.config-ui-x-blue { --accent: #4949af; } body.config-ui-x-dark-mode-blue { --accent: #2196f3; }
+body.config-ui-x-blue-grey { --accent: #607d8b; } body.config-ui-x-dark-mode-blue-grey { --accent: #607d8b; }
+body.config-ui-x-cyan { --accent: #00bcd4; } body.config-ui-x-dark-mode-cyan { --accent: #00838f; }
+body.config-ui-x-green { --accent: #4caf50; } body.config-ui-x-dark-mode-green { --accent: #388e3c; }
+body.config-ui-x-teal { --accent: #009688; } body.config-ui-x-dark-mode-teal { --accent: #009688; }
+body.config-ui-x-grey { --accent: #9e9e9e; } body.config-ui-x-dark-mode-grey { --accent: #9e9e9e; }
+body.config-ui-x-brown { --accent: #795548; } body.config-ui-x-dark-mode-brown { --accent: #795548; }
+
+/* links and outlined buttons in the accent too (the Homebridge UI leaves them blue or grey) */
+.he .btn-link { color: var(--accent) !important; }
+.he .btn-outline-primary { color: var(--accent); border-color: var(--accent); }
+.he .btn-outline-primary:hover, .he .btn-outline-primary[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* table text: the Homebridge UI greys every cell; here it reads like the rest of the page */
+.he td { color: inherit !important; font-weight: 400; }
+/* dark mode: boxes to type in are dark, as they are in the Homebridge UI's own settings */
+body.dark-mode .he .form-control { background-color: #333; color: #eee; border-color: #484848; }
+/* one look for every either/or choice: a joined row */
+.he .seg { display: inline-flex; max-width: 100%; }
+.he .seg .btn { margin: 0; border-radius: 0; white-space: nowrap; text-transform: none; letter-spacing: 0; border: 1px solid rgba(127,127,127,.4); }
+.he .seg .btn + .btn { border-left-width: 0; }
+.he .seg .btn:first-child { border-radius: 8px 0 0 8px; } .he .seg .btn:last-child { border-radius: 0 8px 8px 0; }
+.he .seg .btn-primary { border-color: var(--accent) !important; }
+/* every block on Today is a card, like those in Settings */
+.he #curve:not(:has(> #curveHead:empty)), .he #curve:has(> #curveSvg > p), .he #summary:not(:empty), .he #week:not(:empty), .he #recent:not(:empty), .he #tips:not(:empty) {
+  background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
+.he #sec-today h6.sub2 { margin: 0 0 var(--s2); font-size: 1.05rem; }
+.he #sec-today h6.sub2:last-child { margin-bottom: 0; }
+.he .pr.wide { grid-template-columns: 1fr; gap: .2rem; }
+.he #sec-set .pr.wide td .form-control { width: 100%; min-width: 4.5rem; max-width: 9rem; box-sizing: border-box; }
+.he #sec-set .pr.wide td:first-child .form-control { max-width: 12rem; }
+@media (max-width: 480px) {
+  .he #summary .seg { display: flex; width: 100%; } .he #summary .seg .btn { flex: 1 1 auto; padding-left: .25rem; padding-right: .25rem; }
+  .he #summary .gap > b + .seg { width: auto; } .he #summary .gap > b + .seg .btn { flex: 0 0 auto; padding-left: .6rem; padding-right: .6rem; }
+  .he .sharecol { display: none; }
+  /* recent switches: two short lines each instead of four narrow columns */
+  .he table.recent tr { display: grid; grid-template-columns: 4.6rem 1fr auto; align-items: center; border-bottom: 1px solid var(--line); padding: .25rem 0; }
+  .he table.recent td { border: 0; padding: .05rem .2rem; } .he table.recent td.num { text-align: left; }
+  .he table.recent td:nth-child(3) { grid-row: 2; grid-column: 1 / 3; }
+  .he table.recent td.actions { grid-column: 3; grid-row: 1 / 3; }
+}
