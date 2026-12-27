@@ -72,6 +72,8 @@ it('starts, works through the settings page link, and shuts down cleanly', async
   try {
     await until(() => fs.existsSync(path.join(dir, 'home-energy', 'control.json')))
     let v = await call('view')
+    await until(() => platform.homeMeter.latest)
+    assert.equal(platform.homeMeter.latest.source, '127.0.0.1:18801|em1:0|em1:0', 'the clamps read are part of the source')
     assert.ok(
       log.lines.some(([l, m]) => l === 'warn' && /same bridge ID as "Other plugin"/.test(m)),
       'warns about the clashing bridge ID',

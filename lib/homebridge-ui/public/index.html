@@ -12,9 +12,10 @@
     <div id="todo"></div>
     <div id="today"></div>
     <div id="curve"><div id="curveHead"></div><div class="curve-row"><div id="gauge"></div><div id="curveSvg"></div></div><div id="curveTip" class="muted" style="font-size:.85em;min-height:1.3em"></div></div>
-    <div id="week"></div>
-    <div id="tips"></div>
     <div id="summary"></div>
+    <div id="week"></div>
+    <div id="recent"></div>
+    <div id="tips"></div>
   </div></details>
 
   <details class="sec" id="sec-appl"><summary><span class="secico" data-secico="home"></span>Appliances <span class="sub" id="sum-appl"></span></summary><div class="body">
@@ -54,6 +55,14 @@
         <div class="pr"><label class="l" for="threshold">Smallest step</label><div class="pc"><input class="form-control pnum" id="threshold" type="number" min="10" max="2000" step="5"><span class="muted">W</span></div></div>
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMeter">Save</button><span class="unsaved-note">Not saved yet</span><span id="meterMsg" class="muted"></span></div>
+    </div></div>
+    <div class="card2" id="card-mtr" data-savecard data-foldwrap="mtr"><h6 class="foldh" data-fold="mtr" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-home meter in Apple Home <span class="muted foldnote" id="mtrNote" style="font-weight:400;font-size:.85em"></span></h6><div class="foldbody">
+      <div class="psec"><div class="ph">Energy view</div><div class="help pdesc">Shows the Shelly as the whole-home meter in Apple Home's Energy view. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; changing the name publishes it again under the new name. Its lifetime energy is kept either way.</div></details></div>
+        <div class="pr"><label class="l" for="mtrOn">On</label><div class="pc"><label><input type="checkbox" id="mtrOn"> Publish the whole-home meter</label></div></div>
+        <div class="pr"><label class="l" for="mtrName">Name</label><div class="pc"><input class="form-control pwide" id="mtrName" maxlength="32" placeholder="Home Meter" autocomplete="off"></div></div>
+        <div class="pr"><label class="l">Status</label><div class="pc" id="mtrStatus"></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMtr">Save</button><span class="unsaved-note">Not saved yet</span><span id="mtrMsg" class="muted"></span></div>
     </div></div>
     <div class="card2" id="card-hw" data-foldwrap="hw"><h6 class="foldh" data-fold="hw" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Shellys and Matter devices <span class="muted foldnote" id="hwNote" style="font-weight:400;font-size:.85em"></span></h6>
       <div class="foldbody">

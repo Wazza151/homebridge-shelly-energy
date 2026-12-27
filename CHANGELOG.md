@@ -2,11 +2,12 @@
 
 All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be documented in this file.
 
-## v1.1.2 (Pending Release)
+## v1.2.0 (Pending Release)
 
 ### Changed
 
 - test: wait for the recording file to close before checking it has stopped
+- feat: whole-home meter, Energy card, steadier recognition and an https web page (#10) (@Wazza151)
 
 ## v1.1.1 (2026-12-27)
 

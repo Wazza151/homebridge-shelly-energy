@@ -7,6 +7,11 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
   - `engine.test.js`: step detection, naming, stages, runs, measured and estimated appliances, combined devices, rooms,
     power factor, variable loads, Other, costs, billing period and budget, suggestions, saving, memory caps.
   - `data.test.js`: gaps filled from the meter's count, the check against it, saving in two files, falling back to `.prev`.
+  - `home-meter.test.js`: the whole-home meter in Apple Home's Energy view: publishing, renaming, totals, off and on.
+  - `engine-recognition.test.js`, `score.test.js`: quick double switches, two-way switch-offs, circuits, learned watts and
+    checking recognition on a recording.
+  - `data-more.test.js`, `shelly-more.test.js`, `web-tls.test.js`, `homebridge-ui/more.test.js`: the Energy card's figures,
+    per-clamp readings, the web page's certificate, and limits on what the settings page accepts.
   - `recorder.test.js`: recording readings (Settings → Data → Record readings) and replaying one.
   - `shelly-devices.test.js`: home-network addresses, the Shelly EM poller, the HomeKit-firmware, Gen1 and Gen2+ readers,
     offline and back, the live connection (WebSocket) and falling back to reading every few seconds.
@@ -32,7 +37,8 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
   measured devices' switches the whole-house meter caught.
 
 Browser test of the settings page, shown inside a sandboxed frame like the Homebridge UI (needs Python Playwright and Chrome
-at /usr/bin/google-chrome; takes about 2 minutes, because it waits for a repeating step to appear):
+at /usr/bin/google-chrome; takes about 2 minutes, because it waits for a repeating step to appear; `ui-new.py`, run the
+same way on a freshly started `ui-serve.js`, checks the newer cards and takes about 8 minutes):
 
 ```
 node test/ui-serve.js 8599 &          # the real plugin + page on stand-ins, at http://127.0.0.1:8599/
