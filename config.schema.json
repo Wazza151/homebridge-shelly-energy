@@ -36,6 +36,19 @@
         "maximum": 65535,
         "description": "The port of the plugin's own web page (https, view-only unless you allow changes), for your home network only. It opens once a PIN is set on the settings page. 0 turns the web page off."
       },
+      "homeMeter": {
+        "title": "Whole-home meter in Apple Home's Energy view",
+        "type": "boolean",
+        "default": true,
+        "description": "The first-run default. Change it on the settings page (Whole-home meter in Apple Home), where it takes effect at once."
+      },
+      "homeMeterName": {
+        "title": "Whole-home meter name",
+        "type": "string",
+        "default": "Home Meter",
+        "placeholder": "Home Meter",
+        "description": "The first-run default. Change it on the settings page."
+      },
       "matterLogLevel": {
         "title": "Matter log detail",
         "type": "string",

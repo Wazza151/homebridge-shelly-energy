@@ -65,6 +65,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
 - To [@Wazza151](https://github.com/Wazza151): the creator of this plugin.
 - To the creators/contributors of [homebridge-appliance-monitor](https://github.com/rummeyer/homebridge-appliance-monitor) (MIT), whose ideas the run learning of measured appliances is based on, and whose matter.js controller calls the Matter device reading follows.
 - To the creators/contributors of [matter.js](https://github.com/matter-js/matter.js), which reads your Matter devices.
+- To the creators/contributors of [homebridge-opower](https://github.com/tech4life2015/homebridge-opower) (Apache License 2.0), whose approach the whole-home meter follows.
 - To Google's [Material Symbols](https://fonts.google.com/icons) (Apache License 2.0, see NOTICE), used for the appliance icons.
 - To the creators/contributors of [Homebridge](https://homebridge.io) who make this plugin possible.
 
