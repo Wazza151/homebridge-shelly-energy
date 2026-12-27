@@ -2,13 +2,14 @@
 
 All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be documented in this file.
 
-## v1.1.3 (Pending Release)
+## v1.2.0 (Pending Release)
 
 ### Changed
 
 - test: wait for the recording file to close before checking it has stopped
 - docs: remove the dark corners around the app icon in the logo
 - chore(github): let Dependabot check for updates once a month, with small updates together
+- feat: whole-home meter, Energy card, steadier recognition and an https web page (#10) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 
