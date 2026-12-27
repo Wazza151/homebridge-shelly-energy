@@ -2,7 +2,7 @@
 
 All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be documented in this file.
 
-## v1.1.1 (Pending Release)
+## v1.1.1 (2026-12-27)
 
 ### Changed
 
