@@ -72,8 +72,6 @@
   .he table { width: 100%; border-collapse: collapse; font-size: .9em; }
   .he th { text-align: left; font-weight: 600; opacity: .7; font-size: .85em; border-bottom: 1px solid var(--line); padding: .35rem .4rem; }
   .he td { border-bottom: 1px solid var(--line); padding: .4rem .4rem; vertical-align: top; }
-  .he tr.grp td { border-bottom: 1px solid var(--line); padding: .8rem .4rem .3rem; font-weight: 600; }
-  .he tr.grp td .muted { font-weight: 400; }
   .he td.num, .he th.num { text-align: right; white-space: nowrap; }
   .he .scroll { overflow-x: auto; }
   .he .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); margin-right: 6px; vertical-align: middle; }
