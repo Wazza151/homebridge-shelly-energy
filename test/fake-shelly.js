@@ -354,6 +354,8 @@ export function startFakeEm(port, { ws = true } = {}) {
     w2: 0,
     wh: 123456.5,
     wh2: 10,
+    ret: 0, // sent back, clamp 1
+    history: 0, // days of stored 1-minute records (0: none, like a meter that keeps none)
     down: false,
     tries: 0,
     gets: 0,
@@ -382,7 +384,7 @@ export function startFakeEm(port, { ws = true } = {}) {
         pf: 0,
         freq: 50,
       },
-      'em1data:0': { id: 0, total_act_energy: st.wh, total_act_ret_energy: 0 },
+      'em1data:0': { id: 0, total_act_energy: st.wh, total_act_ret_energy: st.ret },
       'em1data:1': { id: 1, total_act_energy: st.wh2, total_act_ret_energy: 0 },
     }
   }
@@ -392,7 +394,30 @@ export function startFakeEm(port, { ws = true } = {}) {
       req.socket.destroy()
       return
     }
-    if (!req.url.startsWith('/rpc/Shelly.GetStatus')) {
+    const url = new URL(req.url, 'http://x')
+    if (url.pathname === '/rpc/EM1Data.GetData' && st.history) {
+      const now = Math.floor(Date.now() / 60e3) * 60
+      const ts = Math.max(Math.ceil(+url.searchParams.get('ts') / 60) * 60, now - st.history * 86400)
+      const end = Math.min(+url.searchParams.get('end_ts'), now)
+      const n = Math.max(0, Math.min(500, Math.ceil((end - ts) / 60)))
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      return res.end(JSON.stringify({
+        keys: ['total_act_energy', 'total_act_ret_energy'],
+        data: n
+          ? [
+              {
+                ts,
+                period: 60,
+                values: Array.from({ length: n }, () => [5, 0]),
+              },
+            ]
+          : [],
+        ...(ts + n * 60 < end
+          ? { next_record_ts: ts + n * 60 }
+          : {}),
+      }))
+    }
+    if (url.pathname !== '/rpc/Shelly.GetStatus') {
       res.writeHead(404)
       return res.end()
     }
