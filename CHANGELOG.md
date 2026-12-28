@@ -25,6 +25,13 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
   - feat: Settings → Features switches for Costs, Alerts and Advanced; off on a new install, on after an update for anything already in use
   - style: one getting-started list, four text sizes, Settings cards that start closed with a summary, larger tap targets
   - feat: bill check, learning progress in the getting-started list, and settings grouped into Home, Costs, Devices and System
+- fix: appliances are less often taken for one another, and a thermostat no longer repeats the "finished" alert
+  - a second switch-on of an appliance's own size (a TV beside the fridge) is no longer counted as a stage of it
+  - kettle, toaster, microwave, oven and dryer sizes are matched more closely; two at once is only guessed when the sizes add up closely
+  - a kettle, toaster or microwave "run" that goes on too long is given back to Other appliances
+  - a variable load such as a heat pump is given at most twice its usual watts, and its switch-off is noticed more reliably
+  - a recorded cycle no longer depends on a small burst seen only once
+  - "finished" tiles wait five quiet minutes (not for kettle, toaster or microwave)
 
 ## v1.1.1 (2026-12-27)
 
