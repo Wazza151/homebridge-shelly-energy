@@ -357,6 +357,16 @@ it('view-only: the web page shows everything but can change nothing, and can\'t 
     'no backup download',
   )
   await hb('webSet', { readOnly: false })
+  const off = await api_('/api/hb', {
+    route: '/call',
+    payload: {
+      action: 'setSettings',
+      args: {
+        features: { advanced: false },
+      },
+    },
+  }, cookie)
+  assert.match(JSON.stringify(off.json), /Not allowed/, 'the web page can\'t switch itself off')
   assert.equal(
     (
       await api_(

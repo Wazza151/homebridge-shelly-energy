@@ -10,6 +10,7 @@ public issue. Say what you found, how to see it, and which version you were on.
 - **Nothing leaves your home network.** No accounts, cloud services or analytics. Shelly and Matter addresses must be on the
   home network; anything else is refused. Find Shellys asks only the Homebridge computer's own network, and only when pressed.
 - **Read-only to your devices.** It never switches a Shelly or Matter device; Apple Home tiles only show.
+- **The meter's stored records** (to fill gaps and show past days) are read from the meter on your home network, and only read.
 - **Your data is this account's only.** Its folder (`home-energy` in Homebridge's storage) and everything in it, including the
   Matter controller's credentials, backups and recordings, can be opened only by the account Homebridge runs as.
 - **The settings page** reaches the plugin through a socket file only that account can open, with a random key: no network port.
@@ -22,6 +23,8 @@ public issue. Say what you found, how to see it, and which version you were on.
   on to `https://`, and nothing is served or accepted unencrypted.
 - **View only to start with.** A signed-in browser can change nothing until changes are allowed on the settings page. After
   updating from a version whose web page used plain HTTP, the PIN is kept, the page is view-only and browsers sign in again.
+- **The weather (off unless switched on).** The one thing that goes outside the home network: the town name you look up,
+  and then its position rounded to 0.1 degree, to Open-Meteo over HTTPS. No account or key, and nothing about your energy use.
 
 ## Packages
 
