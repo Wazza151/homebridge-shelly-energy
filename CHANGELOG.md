@@ -11,6 +11,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - feat: whole-home meter, Energy card, steadier recognition and an https web page (#10) (@Wazza151)
 - feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page (#11) (@Wazza151)
+- fix: use Homebridge's own name for the child bridge settings
 
 ## v1.1.2 (2026-12-28)
 

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     page.goto(f'http://127.0.0.1:{port}'); page.wait_for_selector('#ui')
     pg = next(f for f in page.frames if f.url.endswith('/inner'))
     pg.wait_for_selector('#firstSetup', timeout=15000)
-    check('a fresh install is offered "Set up the plugin"', 'Welcome' in pg.inner_text('#notRunning') and 'Bridge Settings' in pg.inner_text('#notRunning'))
+    check('a fresh install is offered "Set up the plugin"', 'Welcome' in pg.inner_text('#notRunning') and 'Child Bridge Config' in pg.inner_text('#notRunning'))
     pg.click('#firstSetup'); time.sleep(1)
     cfg = json.loads(pg.evaluate("fetch('/config').then(r => r.text())"))
     check('its block is added to config.json', cfg == [{'platform': 'ShellyHomeEnergy', 'name': 'Shelly Home Energy'}])
