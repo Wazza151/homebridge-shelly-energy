@@ -8,30 +8,13 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 
 - test: wait for the recording file to close before checking it has stopped
 - feat: whole-home meter, Energy card, steadier recognition and an https web page (#10) (@Wazza151)
-- feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page
-  - style: the settings and web pages share the Homebridge UI's font, colour and light or dark choice; the week grid is part of the Energy card, and recent switches are now behind a "Refine its guesses" button under Appliances
-  - feat: "Learn an appliance": teach it by switching it on and off, or by recording one whole cycle
-  - feat: recognition takes a second look when a run ends, and learns which days of the week things are used
-  - feat: week-ahead cost forecast, with optional weather from Open-Meteo (off by default)
-  - feat: energy flow diagram, and an optional energy provider name
-  - feat: "finished" tiles, and one place to choose finished and running-too-long notifications
-  - feat: Settings → Features → Solar (off by default): power sent back and a buy-back rate give net cost; with a clamp on the inverter, what the panels made, how much was used, the best hours to run things, solar in the energy flow diagram, and a Solar view of the last 7 days by hour
-  - feat: with a solar clamp and the weather on, tomorrow's expected solar and the best hours, and in Week ahead what solar could save each day, from Open-Meteo's sunshine forecast
-  - feat: with Solar on, Apple Home's whole-home meter also gets the energy sent back to the grid
-  - feat: with Solar on, Ways to save suggests the sunny hours, the Cheap Power Now tile also follows spare solar, the Today graph has a solar line, and Week to Year show solar totals
-  - fix: recordings on a solar home keep the house's use, not just what came from the grid
-  - feat: gaps in the readings are placed in the right hours from the meter's own stored records (Gen2 and later)
-  - feat: a new install shows past days read from the meter's records, as "Other appliances"
-  - feat: Settings → Features switches for Costs, Alerts and Advanced; off on a new install, on after an update for anything already in use
-  - style: one getting-started list, four text sizes, Settings cards that start closed with a summary, larger tap targets
-  - feat: bill check, learning progress in the getting-started list, and settings grouped into Home, Costs, Devices and System
-- fix: appliances are less often taken for one another, and a thermostat no longer repeats the "finished" alert
-  - a second switch-on of an appliance's own size (a TV beside the fridge) is no longer counted as a stage of it
-  - kettle, toaster, microwave, oven and dryer sizes are matched more closely; two at once is only guessed when the sizes add up closely
-  - a kettle, toaster or microwave "run" that goes on too long is given back to Other appliances
-  - a variable load such as a heat pump is given at most twice its usual watts, and its switch-off is noticed more reliably
-  - a recorded cycle no longer depends on a small burst seen only once
-  - "finished" tiles wait five quiet minutes (not for kettle, toaster or microwave)
+- feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page (#11) (@Wazza151)
+
+## v1.1.2 (2026-12-28)
+
+### Changed
+
+- fix: keep homebridge running when the settings page's file can't be written
 
 ## v1.1.1 (2026-12-27)
 
