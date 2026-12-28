@@ -23,17 +23,22 @@ with sync_playwright() as p:
     pg.wait_for_selector('#gauge .gval', timeout=15000)
     for d in pg.query_selector_all('details.sec'): d.evaluate('d => d.open = true')
     pg.wait_for_function("document.querySelectorAll('#emChannel option').length >= 4", timeout=20000)
+    # recordings are part of Advanced (Settings → Features), and the Settings cards start closed
+    pg.click('#fAdvanced'); pg.wait_for_selector('#card-web', state='visible', timeout=10000)
+    for h in pg.query_selector_all('#sec-set [data-foldwrap].folded > .foldh'):
+        if h.is_visible(): h.click()
     pg.select_option('#emChannel', 'sum'); pg.click('#saveMeter')
     # a plug to be the answer key, and a recording
     pg.fill('#shellyAdd', f'127.0.0.1:{int(port) + 2}'); pg.click('#addShelly')
     pg.click('#recStart')
     pg.wait_for_selector('#pat [data-name]', timeout=200000)
     pg.click('#pat [data-name]'); pg.fill('#pat input.form-control', 'Heater'); pg.click('#pat [data-doname]')
+    pg.wait_for_selector('#recentBtn', state='visible', timeout=200000); pg.click('#recentBtn')
     for _ in range(200):  # the newest four show; the rest after "Show all"
         if pg.query_selector('#recent [data-right]'): break
         if pg.query_selector('#recent [data-recentmore]') and 'Show all' in pg.inner_text('#recent [data-recentmore]'): pg.click('#recent [data-recentmore]')
         time.sleep(.5)
-    check('Recent switches lists a recognised switch', 'Heater' in pg.inner_text('#recent'))
+    check('Refine its guesses lists a recognised switch', 'Heater' in pg.inner_text('#recent'))
     shot('#recent', 'recent.png')
     before = len(pg.query_selector_all('#recent [data-answered]'))
     pg.click('#recent [data-right]'); pg.wait_for_function(f"document.querySelectorAll('#recent [data-answered]').length > {before}", timeout=10000)

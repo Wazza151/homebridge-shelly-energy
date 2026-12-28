@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 
 - test: wait for the recording file to close before checking it has stopped
 - feat: whole-home meter, Energy card, steadier recognition and an https web page (#10) (@Wazza151)
+- feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page (#11) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 

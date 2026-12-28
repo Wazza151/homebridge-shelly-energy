@@ -11,31 +11,33 @@
   <details class="sec" id="sec-today" open><summary><span class="secico" data-secico="today"></span>Today</summary><div class="body">
     <div id="todo"></div>
     <div id="today"></div>
-    <div id="curve"><div id="curveHead"></div><div class="curve-row"><div id="gauge"></div><div id="curveSvg"></div></div><div id="curveTip" class="muted" style="font-size:.85em;min-height:1.3em"></div></div>
-    <div id="summary"></div>
-    <div id="week"></div>
-    <div id="recent"></div>
+    <div id="solar"></div>
+    <div id="curve"><div id="curveHead"></div><div class="curve-row"><div id="gauge"></div><div id="curveSvg"></div></div><div id="curveTip" class="muted" style="font-size:var(--f1);min-height:1.3em"></div></div>
+    <div id="energyBox"><div id="summary"></div><div id="week"></div></div>
+    <div id="forecast"></div>
     <div id="tips"></div>
   </div></details>
 
   <details class="sec" id="sec-appl"><summary><span class="secico" data-secico="home"></span>Appliances <span class="sub" id="sum-appl"></span></summary><div class="body">
-    <div class="gap" style="margin-bottom:.6rem"><button class="btn btn-outline-primary btn-sm" id="addDevBtn" aria-expanded="false">+ Add a device</button><span id="devProblems"></span></div>
+    <div class="gap" style="margin-bottom:.6rem"><button class="btn btn-outline-primary btn-sm" id="addDevBtn" aria-expanded="false">+ Add a device</button><button class="btn btn-outline-primary btn-sm" id="teachBtn" aria-expanded="false">Learn an appliance</button><button class="btn btn-outline-primary btn-sm" id="recentBtn" aria-expanded="false" style="display:none">Refine its guesses</button><span id="devProblems"></span></div>
     <div class="card2" id="addDev" style="display:none"><h6>Add a Shelly or Matter device <button class="btn btn-link btn-sm" id="addDevClose" style="float:right" title="Close">✕</button></h6>
       <p class="help" style="margin-top:0">Once added, it shows under Found below: track it there.</p>
       <div><button class="btn btn-outline-primary btn-sm" id="findShellys">Find Shellys on this network</button>
         <span class="help" style="margin-left:.4rem">About 10 seconds.</span>
         <div id="found"></div></div>
       <div class="row2" style="margin-top:.8rem">
-        <div><b style="font-size:.9em">+ Add a Shelly</b>
-          <div class="gap" style="margin-top:.3rem"><input class="form-control" id="shellyAdd" placeholder="192.168.1.51 or shelly1-kitchen.local" autocomplete="off" spellcheck="false" style="flex:1;min-width:12rem"><button class="btn btn-primary btn-sm" id="addShelly">Add</button></div>
+        <div><b style="font-size:var(--f2)">+ Add a Shelly</b>
+          <div class="gap" style="margin-top:.3rem"><label class="field"><span>Address</span><input class="form-control" id="shellyAdd" placeholder="192.168.1.51 or shelly1-kitchen.local" autocomplete="off" spellcheck="false" style="flex:1;min-width:12rem"></label><button class="btn btn-primary btn-sm" id="addShelly">Add</button></div>
           <div class="help">Its address on your home network.</div><details class="more"><summary>More about this</summary><div>Any Wi-Fi Shelly that measures power or switches: Gen1 to Gen4, also ones paired to Apple Home over Matter, and ones with the HomeKit firmware. Plugs, relays, dimmers, shutter controllers and EM meters. Shellys with a password set can't be read. Find Shellys asks every address on the Homebridge computer's home network, only when you press it.</div></details></div>
-        <div><b style="font-size:.9em">+ Add a Matter device</b>
-          <div class="gap" style="margin-top:.3rem"><input class="form-control" id="mName" placeholder="Name, e.g. Grill plug" maxlength="40" style="flex:1;min-width:9rem"><input class="form-control" id="mCode" placeholder="Pairing code" autocomplete="off" style="flex:1;min-width:9rem"><button class="btn btn-primary btn-sm" id="addMatter">Add</button></div>
+        <div><b style="font-size:var(--f2)">+ Add a Matter device</b>
+          <div class="gap" style="margin-top:.3rem"><label class="field"><span>Name</span><input class="form-control" id="mName" placeholder="Name, e.g. Grill plug" maxlength="40" style="flex:1;min-width:9rem"></label><label class="field"><span>Pairing code</span><input class="form-control" id="mCode" placeholder="Pairing code" autocomplete="off" style="flex:1;min-width:9rem"></label><button class="btn btn-primary btn-sm" id="addMatter">Add</button></div>
           <div class="help">Home app → the device's settings → Turn On Pairing Mode.</div><details class="more"><summary>More about this</summary><div>Copy the code shown there (for a bridged device, use its bridge's settings). The device stays in Apple Home: this plugin joins as a second controller and only reads it.</div></details></div>
       </div>
     </div>
+    <div id="teach"></div>
+    <div id="recent"></div>
     <div id="pat"></div>
-    <div data-foldwrap="appl" style="margin-top:.6rem"><h6 class="sub2 foldh" data-fold="appl" role="button" tabindex="0" title="Show or hide" style="font-size:1rem"><span class="caret"></span>Your appliances <span class="muted" id="applNote" style="font-weight:400;font-size:.85em"></span></h6><div class="foldbody">
+    <div data-foldwrap="appl" style="margin-top:.6rem"><h6 class="sub2 foldh" data-fold="appl" role="button" tabindex="0" title="Show or hide" style="font-size:var(--f3)"><span class="caret"></span>Your appliances <span class="muted" id="applNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
     <div class="filters" id="applFilters">
       <input class="form-control" id="aq" type="search" placeholder="Search appliances or rooms" autocomplete="off" spellcheck="false">
       <select class="form-control" id="aroom"><option value="">All rooms</option></select>
@@ -46,7 +48,15 @@
   </div></details>
 
   <details class="sec" id="sec-set"><summary><span class="secico" data-secico="settings"></span>Settings <span class="sub" id="sum-set"></span></summary><div class="body">
-    <div class="card2" id="card-meter" data-savecard data-foldwrap="meter"><h6 class="foldh" data-fold="meter" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-house meter <span class="muted foldnote" style="font-weight:400;font-size:.85em">· hidden</span></h6><div class="foldbody">
+    <div class="card2" id="card-features"><h6>Features</h6>
+      <p class="help" style="margin-top:0">Switch on what you want. Turning one off hides it and keeps its settings. Saved at once.</p>
+      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· week ahead, weather, bill check, ways to save</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished" and "running too long" tiles in Apple Home; turning this off removes them</span></span></label>
+      <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
+    </div>
+    <h5 class="setgrp">Home</h5>
+    <div class="card2" id="card-meter" data-savecard data-foldwrap="meter"><h6 class="foldh" data-fold="meter" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-house meter <span class="muted foldnote" id="meterNote" style="font-weight:400"></span></h6><div class="foldbody">
       <div class="psec"><div class="ph">Connection</div><div class="help pdesc">The Shelly EM on your main incoming supply. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Its IP address or .local name on your home network. Give it a fixed address in your router so it doesn't change. Which reading: the clamp on the main incoming supply, or all clamps added together.</div></details></div>
         <div class="pr"><label class="l" for="emHost">Address</label><div class="pc"><input class="form-control pwide" id="emHost" placeholder="192.168.1.50" autocomplete="off"></div></div>
         <div class="pr"><label class="l" for="emChannel">Which reading</label><div class="pc"><select class="form-control" id="emChannel"></select></div></div>
@@ -56,15 +66,49 @@
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMeter">Save</button><span class="unsaved-note">Not saved yet</span><span id="meterMsg" class="muted"></span></div>
     </div></div>
-    <div class="card2" id="card-mtr" data-savecard data-foldwrap="mtr"><h6 class="foldh" data-fold="mtr" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-home meter in Apple Home <span class="muted foldnote" id="mtrNote" style="font-weight:400;font-size:.85em"></span></h6><div class="foldbody">
-      <div class="psec"><div class="ph">Energy view</div><div class="help pdesc">Shows the Shelly as the whole-home meter in Apple Home's Energy view. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; changing the name publishes it again under the new name. Its lifetime energy is kept either way.</div></details></div>
+    <div class="card2" id="card-mtr" data-savecard data-foldwrap="mtr"><h6 class="foldh" data-fold="mtr" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-home meter in Apple Home <span class="muted foldnote" id="mtrNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Shows the Shelly as the whole-home meter in Apple Home's Energy view. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; changing the name publishes it again under the new name. Its lifetime energy is kept either way.</div></details></div>
         <div class="pr"><label class="l" for="mtrOn">On</label><div class="pc"><label><input type="checkbox" id="mtrOn"> Publish the whole-home meter</label></div></div>
         <div class="pr"><label class="l" for="mtrName">Name</label><div class="pc"><input class="form-control pwide" id="mtrName" maxlength="32" placeholder="Home Meter" autocomplete="off"></div></div>
         <div class="pr"><label class="l">Status</label><div class="pc" id="mtrStatus"></div></div>
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMtr">Save</button><span class="unsaved-note">Not saved yet</span><span id="mtrMsg" class="muted"></span></div>
     </div></div>
-    <div class="card2" id="card-hw" data-foldwrap="hw"><h6 class="foldh" data-fold="hw" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Shellys and Matter devices <span class="muted foldnote" id="hwNote" style="font-weight:400;font-size:.85em"></span></h6>
+    <div class="card2" id="card-notify" data-foldwrap="notify"><h6 class="foldh" data-fold="notify" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Notifications <span class="muted foldnote" id="notifyNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Each tick adds a sensor tile in Apple Home. In the Home app, open the tile's settings and turn on its notifications. "Finished" stays on for 5 minutes. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>"Running too long" turns on when a run reaches twice its usual length and at least 30 minutes over. Changes here are saved at once. The tiles need HomeKit on for this plugin's bridge.</div></details></div>
+        <div id="notify"></div>
+      </div>
+    </div></div>
+    <h5 class="setgrp">Costs</h5>
+    <div class="card2" id="card-plan" data-savecard data-foldwrap="plan"><h6 class="foldh" data-fold="plan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Electricity plan <span class="muted foldnote" id="planNote" style="font-weight:400"></span></h6><div class="foldbody" id="plan"></div></div>
+    <div class="card2" id="card-bill" data-savecard data-foldwrap="bill"><h6 class="foldh" data-fold="bill" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Bill check <span class="muted foldnote" id="billNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Type in a bill to see how close the plugin came, using your electricity plan as it is now.</div>
+        <div class="pr"><label class="l" for="billFrom">First day</label><div class="pc"><input class="form-control pwide" id="billFrom" type="date"></div></div>
+        <div class="pr"><label class="l" for="billTo">Last day</label><div class="pc"><input class="form-control pwide" id="billTo" type="date"></div></div>
+        <div class="pr"><label class="l" for="billCost">Amount</label><div class="pc"><input class="form-control pnum" id="billCost" type="number" min="0" step="0.01"><span class="muted">charges for this period, with tax</span></div></div>
+        <div class="pr"><label class="l" for="billKwh">kWh used</label><div class="pc"><input class="form-control pnum" id="billKwh" type="number" min="0" step="0.1"><span class="muted">optional</span></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="addBill">Check this bill</button></div>
+      <div id="bills"></div>
+    </div></div>
+    <div class="card2" id="card-weather" data-savecard data-foldwrap="weather"><h6 class="foldh" data-fold="weather" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Weather for the forecast <span class="muted foldnote" id="wxNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Off unless you turn it on. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Daily temperatures (and, with a solar clamp, sunshine for tomorrow's solar) come from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, and then that town's position to about 10 km. It needs a couple of weeks of readings to learn how your use follows the weather.</div></details></div>
+        <div class="pr"><label class="l" for="wxTown">Town</label><div class="pc"><input class="form-control pwide" id="wxTown" maxlength="60" placeholder="Your town or city" autocomplete="off"> <button class="btn btn-outline-primary btn-sm" id="wxFind">Find</button></div></div>
+        <div class="pr"><label class="l" for="wxPlace">Place</label><div class="pc"><select class="form-control pwide" id="wxPlace"></select></div></div>
+        <div class="pr"><label class="l" for="wxOn">Weather</label><div class="pc"><label><input type="checkbox" id="wxOn"> Use it in the forecast</label></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveWeather">Save</button><span class="unsaved-note">Not saved yet</span><span id="wxMsg" class="muted"></span></div>
+    </div></div>
+    <div class="card2" id="card-solar" data-savecard data-foldwrap="solar"><h6 class="foldh" data-fold="solar" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Solar <span class="muted foldnote" id="solarNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Power going back to the grid is counted and credited. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>A clamp on the inverter's output also shows what the panels made and how much of it you used, and lets appliances be recognised while the sun is out. It must be the other clamp on the same meter. Without it, appliances switched while you're sending power back aren't seen.</div></details></div>
+        <div class="pr"><label class="l" for="solRate">Buy-back rate</label><div class="pc"><input class="form-control pnum" id="solRate" type="number" min="0" step="0.001"><span class="muted">per kWh sent back, as on your bill</span></div></div>
+        <div class="pr"><label class="l" for="solGen">Solar clamp</label><div class="pc"><select class="form-control pwide" id="solGen"></select></div></div>
+        <div class="pr"><label class="l" for="solFlip">Main clamp</label><div class="pc"><label><input type="checkbox" id="solFlip"> It's fitted backwards (use shows as sent back)</label></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveSolar">Save</button><span class="unsaved-note">Not saved yet</span></div>
+    </div></div>
+    <h5 class="setgrp">Devices</h5>
+    <div class="card2" id="card-hw" data-foldwrap="hw"><h6 class="foldh" data-fold="hw" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Shellys and Matter devices <span class="muted foldnote" id="hwNote" style="font-weight:400;font-size:var(--f1)"></span></h6>
       <div class="foldbody">
       <p class="help" style="margin-top:0">The hardware this plugin reads, and whether it's connected.</p>
       <div id="matterSys"></div>
@@ -76,9 +120,9 @@
       <div style="margin-top:.8rem"><button class="btn btn-outline-primary btn-sm" data-adddev>+ Add a device</button></div>
     </div>
     </div>
-    <div class="card2" id="card-plan" data-savecard data-foldwrap="plan"><h6 class="foldh" data-fold="plan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Electricity plan <span class="muted foldnote" style="font-weight:400;font-size:.85em">· hidden</span></h6><div class="foldbody" id="plan"></div></div>
-    <div class="card2" data-foldwrap="web"><h6 class="foldh" data-fold="web" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Web page <span class="muted foldnote" style="font-weight:400;font-size:.85em">· hidden</span></h6><div class="foldbody" id="webcard"></div></div>
-    <div class="card2" data-foldwrap="data"><h6 class="foldh" data-fold="data" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Data <span class="muted foldnote" style="font-weight:400;font-size:.85em">· hidden</span></h6><div class="foldbody"><div id="health"></div><div id="data"></div></div></div>
+    <h5 class="setgrp">System</h5>
+    <div class="card2" id="card-web" data-foldwrap="web"><h6 class="foldh" data-fold="web" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Web page <span class="muted foldnote" id="webNote" style="font-weight:400"></span></h6><div class="foldbody" id="webcard"></div></div>
+    <div class="card2" data-foldwrap="data"><h6 class="foldh" data-fold="data" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Data <span class="muted foldnote" id="dataNote" style="font-weight:400"></span></h6><div class="foldbody"><div id="health"></div><div id="data"></div></div></div>
   </div></details>
   <div class="help" id="foot"></div>
 </div>
