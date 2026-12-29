@@ -16,6 +16,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - test: count every step when replaying a recording, not only the newest 2,000
 - fix: list the devices the recognition check couldn't learn
 - fix: try a name's other addresses, and show more clearly what a name lookup is doing
+- test: wait for a recording's file to be complete before reading it
 
 ## v1.1.2 (2026-12-28)
 
