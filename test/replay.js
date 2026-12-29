@@ -105,8 +105,7 @@ export function replay(buf, { threshold } = {}) {
         Math.abs(ev.t - s.t) <= 10e3
         && Math.sign(ev.d) === Math.sign(s.d)
         && Math.abs(Math.abs(ev.d) - Math.abs(s.d)) <= Math.max(30, Math.abs(s.d) * 0.2),
-    ),
-  )
+    ))
   const steps = found.filter(ev => !ev.metered)
   return {
     hours: first
