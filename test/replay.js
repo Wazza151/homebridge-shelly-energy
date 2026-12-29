@@ -39,6 +39,13 @@ export function replay(buf, { threshold } = {}) {
   if (threshold ?? head.threshold) {
     e.setSettings({ threshold: threshold ?? head.threshold })
   }
+  // noted as they happen: the engine's own list only keeps the newest 2,000
+  const found = []
+  e.on('event', (ev) => {
+    if (!ev.run) {
+      found.push(ev)
+    }
+  })
   const devs = new Map()
   const switches = []
   let first = null
@@ -93,14 +100,14 @@ export function replay(buf, { threshold } = {}) {
   const th = e.settings.threshold
   const big = switches.filter(s => Math.abs(s.d) >= th * 1.5)
   const caught = big.filter(s =>
-    e.events.some(
+    found.some(
       ev =>
         Math.abs(ev.t - s.t) <= 10e3
         && Math.sign(ev.d) === Math.sign(s.d)
         && Math.abs(Math.abs(ev.d) - Math.abs(s.d)) <= Math.max(30, Math.abs(s.d) * 0.2),
     ),
   )
-  const steps = e.events.filter(ev => !ev.metered)
+  const steps = found.filter(ev => !ev.metered)
   return {
     hours: first
       ? Math.round((last - first) / 360e3) / 10
