@@ -15,6 +15,7 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
   - `recorder.test.js`: recording readings (Settings → Data → Record readings) and replaying one.
   - `shelly-devices.test.js`: home-network addresses, the Shelly EM poller, the HomeKit-firmware, Gen1 and Gen2+ readers,
     offline and back, the live connection (WebSocket) and falling back to reading every few seconds.
+  - `names.test.js`: devices and the whole-house meter listed by name: slow, missing and changed names.
   - `matter-devices.test.js`: Matter devices through `test/fake-matter-worker.js` and the real `lib/matter-hub.js`
     (GRILLPLATS mirror rule, pairing, reconnecting after a restart, controller restarts).
   - `tiles.test.js`: Matter outlets and HAP tiles against `test/fake-homebridge.js` (identities, copies, Cheap Power Now,

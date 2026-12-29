@@ -13,6 +13,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page (#11) (@Wazza151)
 - fix: use Homebridge's own name for the child bridge settings
 - docs: add the certified by homebridge badge to the readme
+- fix: a slow or missing device name no longer stops the other Shellys being read (#13) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 
