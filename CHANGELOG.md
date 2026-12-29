@@ -13,6 +13,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - docs: add the certified by homebridge badge to the readme
 - fix: a slow or missing device name no longer stops the other Shellys being read
 - fix: look up the whole-house meter's name apart from its readings too
+- test: count every step when replaying a recording, not only the newest 2,000
 
 ## v1.1.2 (2026-12-28)
 
