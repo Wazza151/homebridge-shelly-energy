@@ -11,6 +11,9 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page (#11) (@Wazza151)
 - fix: use Homebridge's own name for the child bridge settings
 - docs: add the certified by homebridge badge to the readme
+- fix: a slow or missing device name no longer stops the other Shellys being read
+  - Names such as `shelly-abc.local` are looked up one at a time, apart from the readings, and the last address found is kept while a name fails
+  - The whole-house meter is no longer counted twice when a device is listed by name and the meter by IP address
 
 ## v1.1.2 (2026-12-28)
 
