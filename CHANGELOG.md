@@ -15,6 +15,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - docs: add the certified by homebridge badge to the readme
 - fix: a slow or missing device name no longer stops the other Shellys being read (#13) (@Wazza151)
 - chore(deps): update the antfu eslint config to v11
+- test: wait for the recording file to close before reading it, not for a fixed time
 
 ## v1.1.2 (2026-12-28)
 
