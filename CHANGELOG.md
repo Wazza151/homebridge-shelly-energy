@@ -15,6 +15,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: look up the whole-house meter's name apart from its readings too
 - test: count every step when replaying a recording, not only the newest 2,000
 - fix: list the devices the recognition check couldn't learn
+- fix: try a name's other addresses, and show more clearly what a name lookup is doing
 
 ## v1.1.2 (2026-12-28)
 
