@@ -9,6 +9,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
 
 [![npm](https://img.shields.io/npm/v/@homebridge-plugins/homebridge-shelly-energy/latest?label=latest)](https://www.npmjs.com/package/@homebridge-plugins/homebridge-shelly-energy)
 [![npm](https://img.shields.io/npm/v/@homebridge-plugins/homebridge-shelly-energy/beta?label=beta)](https://github.com/homebridge-plugins/homebridge-shelly-energy/wiki/Beta-Version)<br>
+[![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/@homebridge-plugins/homebridge-shelly-energy.json&style=flat)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)<br>
 [![npm](https://img.shields.io/npm/dt/@homebridge-plugins/homebridge-shelly-energy)](https://www.npmjs.com/package/@homebridge-plugins/homebridge-shelly-energy)
 [![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=hb-discord)](https://discord.gg/bHjKNkN)
 
