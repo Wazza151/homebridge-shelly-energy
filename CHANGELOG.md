@@ -11,14 +11,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: Solar, week-ahead forecast, teach mode, gap filling and a tidier settings page (#11) (@Wazza151)
 - fix: use Homebridge's own name for the child bridge settings
 - docs: add the certified by homebridge badge to the readme
-- fix: a slow or missing device name no longer stops the other Shellys being read
-- fix: look up the whole-house meter's name apart from its readings too
-- test: count every step when replaying a recording, not only the newest 2,000
-- fix: list the devices the recognition check couldn't learn
-- fix: try a name's other addresses, and show more clearly what a name lookup is doing
-- test: wait for a recording's file to be complete before reading it
-- fix: keep to the same Shelly when its name also leads to another one
-- fix: remember which Shelly each name is over a restart
+- fix: a slow or missing device name no longer stops the other Shellys being read (#13) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 
