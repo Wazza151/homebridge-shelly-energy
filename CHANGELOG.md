@@ -17,6 +17,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: list the devices the recognition check couldn't learn
 - fix: try a name's other addresses, and show more clearly what a name lookup is doing
 - test: wait for a recording's file to be complete before reading it
+- fix: keep to the same Shelly when its name also leads to another one
 
 ## v1.1.2 (2026-12-28)
 
