@@ -96,6 +96,17 @@ it('starts, works through the settings page link, and shuts down cleanly', async
     await assert.rejects(call('setSettings', { shellyHosts: '8.8.8.8' }), /home network/)
     await call('setSettings', { shellyHosts: '127.0.0.1:18802' })
     await until(async () => (await call('view')).devices.some(d => d.name === 'Dryer'))
+    // the meter set by name: its clamp is still known as the meter's when the same Shelly is listed by address
+    await call('setSettings', {
+      em: { host: 'localhost:18801', channel: 'em1:0' },
+    })
+    await until(async () => (await call('view')).em.ok)
+    assert.equal(platform.shelly.isMain('127.0.0.1:18801', 'em1:0'), true)
+    assert.equal(platform.shelly.isMain('127.0.0.1:18801', 'em1:1'), false, 'the spare clamp can be a device')
+    assert.equal(platform.shelly.isMain('127.0.0.1:18802', 'em1:0'), false)
+    await call('setSettings', {
+      em: { host: '127.0.0.1:18801', channel: 'em1:0' },
+    })
     // a Matter device
     await assert.rejects(call('matterAdd', { name: 'X', code: 'hello' }), /pairing code/)
     const mid = await call('matterAdd', { name: 'Grill plug', code: '12345678901' })
