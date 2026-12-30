@@ -16,6 +16,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - test: wait for the recording file to close before reading it, not for a fixed time
 - fix: say what to do when a named Shelly is replaced, and take one added again as new
 - feat: clean power, what each appliance is doing, better learning, and a home meter that survives restarts
+- fix: show the names of devices behind a Matter bridge
 
 ## v1.1.2 (2026-12-28)
 
