@@ -62,10 +62,14 @@ fs.copyFileSync(path.join(HERE, 'fixtures', 'backup.json'), path.join(files, 'sa
     ],
   }
   x.energy = {}
+  // its region's hours, cleaner around midday
+  x.settings.clean = { zone: 'NZ', name: 'New Zealand' }
+  x.carbon = {}
   for (let i = 1; i <= 30; i++) {
     const h = Array.from({ length: 24 }).fill(0.3)
     const ah = Array.from({ length: 24 }).fill(0)
     ah[18] = 1.5
+    x.carbon[key(Date.now() - i * 86400e3)] = Array.from({ length: 24 }, (_, c) => Math.round(200 - 110 * Math.exp(-(((c - 13) / 3) ** 2)) + 60 * Math.exp(-(((c - 18.5) / 2) ** 2))))
     h[18] += 1.5
     x.energy[key(Date.now() - i * 86400e3)] = {
       total: h.reduce((a, b) => a + b, 0),
@@ -102,6 +106,27 @@ fs.writeFileSync(
     platforms: config,
   }),
 )
+// Electricity Maps, pretended: no test asks the real one. The key "wrong-key-0000" is refused
+{
+  const real = globalThis.fetch
+  globalThis.fetch = (url, o) => {
+    if (!String(url).startsWith('https://api.electricitymaps.com/')) {
+      return real(url, o)
+    }
+    if (String(url).endsWith('/zones')) {
+      return Promise.resolve(Response.json({
+        'NZ': { zoneName: 'New Zealand' },
+        'AU-NSW': { zoneName: 'New South Wales', countryName: 'Australia' },
+      }))
+    }
+    return Promise.resolve(o.headers['auth-token'] === 'wrong-key-0000'
+      ? Response.json({ status: 'error', code: 'api_key_not_found' }, { status: 401 })
+      : Response.json({
+          status: 'ok',
+          data: { carbonIntensity: 84, fossilFuelPercentage: 12 },
+        }))
+  }
+}
 const em = startFakeEm(port + 1)
 const plug = startFakeGen2(port + 2, { name: 'Dryer' })
 const relay = startFakeShelly(port + 3, { name: 'Garage heater' })
@@ -183,6 +208,7 @@ window.homebridge = {
   async request(route, payload) { const r = await fetch('/hb', { method: 'POST', body: JSON.stringify({ route, payload }) }); const j = await r.json(); if (j.error) throw new Error(j.error); return j.result; },
   toast: { success: (m, t) => window.__toasts.push(['ok', m]), error: (m, t) => window.__toasts.push(['error', m]) },
   showSpinner() {}, hideSpinner() {},
+  disableSaveButton() { window.__save = false }, enableSaveButton() { window.__save = true },
   async getPluginConfig() { return (await fetch('/config')).json(); },
   async updatePluginConfig(c) { await fetch('/config', { method: 'POST', body: JSON.stringify(c) }); return c; },
   async savePluginConfig() {},

@@ -13,6 +13,7 @@
     <div id="today"></div>
     <div id="solar"></div>
     <div id="curve"><div id="curveHead"></div><div class="curve-row"><div id="gauge"></div><div id="curveSvg"></div></div><div id="curveTip" class="muted" style="font-size:var(--f1);min-height:1.3em"></div></div>
+    <div id="clean"></div>
     <div id="energyBox"><div id="summary"></div><div id="week"></div></div>
     <div id="forecast"></div>
     <div id="tips"></div>
@@ -54,6 +55,7 @@
       <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished" and "running too long" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fClean" data-feature="clean"> <span><b>Clean power</b> <span class="muted">· when your grid is cleanest, and the CO₂ yours makes; needs a free key</span></span></label>
     </div>
     <h5 class="setgrp">Home</h5>
     <div class="card2" id="card-meter" data-savecard data-foldwrap="meter"><h6 class="foldh" data-fold="meter" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-house meter <span class="muted foldnote" id="meterNote" style="font-weight:400"></span></h6><div class="foldbody">
@@ -67,7 +69,7 @@
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMeter">Save</button><span class="unsaved-note">Not saved yet</span><span id="meterMsg" class="muted"></span></div>
     </div></div>
     <div class="card2" id="card-mtr" data-savecard data-foldwrap="mtr"><h6 class="foldh" data-fold="mtr" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-home meter in Apple Home <span class="muted foldnote" id="mtrNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Shows the Shelly as the whole-home meter in Apple Home's Energy view. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; changing the name publishes it again under the new name. Its lifetime energy is kept either way.</div></details></div>
+      <div class="psec"><div class="help pdesc">Shows the Shelly as the whole-home meter in Apple Home's Energy view. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; its lifetime energy is kept. If Apple Home still shows the old name after you change it here, change it there too.</div></details></div>
         <div class="pr"><label class="l" for="mtrOn">On</label><div class="pc"><label><input type="checkbox" id="mtrOn"> Publish the whole-home meter</label></div></div>
         <div class="pr"><label class="l" for="mtrName">Name</label><div class="pc"><input class="form-control pwide" id="mtrName" maxlength="32" placeholder="Home Meter" autocomplete="off"></div></div>
         <div class="pr"><label class="l">Status</label><div class="pc" id="mtrStatus"></div></div>
@@ -106,6 +108,17 @@
         <div class="pr"><label class="l" for="solFlip">Main clamp</label><div class="pc"><label><input type="checkbox" id="solFlip"> It's fitted backwards (use shows as sent back)</label></div></div>
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveSolar">Save</button><span class="unsaved-note">Not saved yet</span></div>
+    </div></div>
+    <div class="card2" id="card-clean" data-savecard data-foldwrap="clean"><h6 class="foldh" data-fold="clean" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Clean power <span class="muted foldnote" id="czNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Shows when your grid's power is cleanest, and the CO₂ yours makes. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>The figures come from Electricity Maps with your own free key, for personal use at home. The plugin sends it only your region and that key, about three times an hour. A free key gives the hour you're in, for one region, and no forecast: the hours ahead are this plugin's own estimate, and need 3 days first.</div></details></div>
+        <ol class="help" style="margin:.2rem 0 .6rem 1.1rem;padding:0"><li>Make a free account at <a href="https://app.electricitymaps.com/" target="_blank" rel="noopener">electricitymaps.com</a>.</li><li>In its settings, turn on access for home automation (it's called Home Assistant there) and choose your region.</li><li>Copy the key, and paste it here.</li></ol>
+        <div class="pr"><label class="l" for="czName">Country or region</label><div class="pc"><input class="form-control pwide" id="czName" maxlength="60" placeholder="New Zealand" autocomplete="off"> <button class="btn btn-outline-primary btn-sm" id="czFind">Find</button></div></div>
+        <div class="pr"><label class="l" for="czZone">Region</label><div class="pc"><select class="form-control pwide" id="czZone"></select></div></div>
+        <div class="pr"><label class="l" for="czKey">Key</label><div class="pc"><input class="form-control pwide" id="czKey" type="password" maxlength="200" autocomplete="off" spellcheck="false"> <button class="btn btn-link btn-sm" id="czForget" style="display:none">Forget it</button></div></div>
+        <div class="pr"><label class="l" for="czTile">Apple Home</label><div class="pc"><label><input type="checkbox" id="czTile"> <b>Clean Power Now</b> tile <span class="muted">· on during the cleaner hours, for automations</span></label></div></div>
+        <div id="czStatus"></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveClean">Save</button><span class="unsaved-note">Not saved yet</span><span id="czMsg" class="muted"></span></div>
     </div></div>
     <h5 class="setgrp">Devices</h5>
     <div class="card2" id="card-hw" data-foldwrap="hw"><h6 class="foldh" data-fold="hw" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Shellys and Matter devices <span class="muted foldnote" id="hwNote" style="font-weight:400;font-size:var(--f1)"></span></h6>

@@ -20,7 +20,10 @@ export function makeMatter(api, { startingRefusals = 0, restored = [] } = {}) {
   for (const a of restored) {
     registered.set(a.UUID, {
       ...a,
-      state: structuredClone(a.clusters || {}),
+      state: {
+        ...structuredClone(a.clusters || {}),
+        bridgedDeviceBasicInformation: { reachable: true },
+      },
       partState: partStates(a),
       restored: true,
     })
@@ -28,6 +31,7 @@ export function makeMatter(api, { startingRefusals = 0, restored = [] } = {}) {
   const deviceTypes = {
     OnOffOutlet: { name: 'OnOffPlugInUnitDevice' },
     BridgedNode: { name: 'BridgedNodeEndpoint' },
+    ElectricalMeter: { name: 'ElectricalMeter' },
   }
   const matter = {
     uuid: api.hap.uuid,
@@ -76,7 +80,10 @@ export function makeMatter(api, { startingRefusals = 0, restored = [] } = {}) {
           ...a,
           state: existing?.restored
             ? existing.state
-            : structuredClone(a.clusters || {}),
+            : {
+                ...structuredClone(a.clusters || {}),
+                bridgedDeviceBasicInformation: { reachable: true },
+              },
           partState: existing?.restored
             ? existing.partState
             : partStates(a),

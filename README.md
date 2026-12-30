@@ -24,17 +24,19 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
   - reads Shelly plugs, relays and meters, and Matter plugs, for exact figures, and can find your Shellys on the network
   - keeps a **live connection** to Gen2 and newer Shellys, so each switch and change in watts arrives the moment it happens
   - learns each appliance's cycles (Eco, Quick…) and shows the time left in a run
+  - says what each appliance is doing: a washing machine heating or spinning, a fridge cooling or defrosting, an EV charging or topping up, a hot water cylinder heating or up to temperature, and more. The detail needs the appliance on its own Shelly or Matter plug, or a spare clamp of a Shelly on its circuit; one recognised from the whole house shows less, often one word such as Heating or Running
   - can combine devices into one appliance (two lamps, or a hob on two circuits), and tells similar appliances apart by their power factor and start spike
   - works out the cost per day and per hour, by appliance or by room, a forecast for the month or bill (from the bill day you set) against an optional budget, and money-saving tips from your own readings
   - fills gaps in the readings (a restart, Wi-Fi dropping out) from the meter's own energy count, so the day's total still adds up, and on Gen2 and later meters puts it in the right hours from the meter's stored records
   - on a new install, shows the past days the meter still has (up to 60, depending on the model) as **Other appliances**
   - for homes with solar (Settings → Features → **Solar**, off by default; its week of savings and solar tips show with **Costs** on too): counts power sent back and credits it at your buy-back rate. With a second clamp on the inverter it also shows what the panels made, how much you used, and the best hours to run things. With the weather on too, it estimates tomorrow's solar. Apple Home's Energy view gets what came from the grid and what was sent back
+  - shows when your grid's power is cleanest (Settings → Features → **Clean power**, off by default): today's cleaner hours, the CO₂ your power makes, what your solar kept off, tips, and a **Clean Power Now** tile for automations. The figures come from [Electricity Maps](https://www.electricitymaps.com/), which covers most countries, with your own free key for personal use. A free key gives only the current hour, so the hours ahead are the plugin's own estimate and need 3 days first
   - can show HomeKit tiles for when an appliance is running, a **Cheap Power Now** tile, and alert tiles for an appliance running long or the month going over budget
   - can record a day of readings to a file, so recognition can be checked on your real data
   - forecasts the cost of each of the next seven days and shows how last week's forecast compared with what you used. Optionally it allows for the weather, using [Open-Meteo](https://open-meteo.com/) (off by default, free for non-commercial use)
   - can tell you in Apple Home when an appliance finishes or runs too long, and checks its figures against your power bill
-  - keeps the extras in three groups you can switch on under Settings → Features: **Costs** (week ahead, weather, bill check, ways to save), **Alerts** (finished and running-too-long tiles) and **Advanced** (web page, recordings, recognition check). A new install starts with all three off. Solar is a fourth switch
-- No account and no cloud. Your readings stay on your home network, and the plugin only reads: it never switches anything. The one exception to staying local is the weather option: if you turn it on, the town you search for and its position (to about 10 km) go to Open-Meteo.
+  - keeps the extras in three groups you can switch on under Settings → Features: **Costs** (week ahead, weather, bill check, ways to save), **Alerts** (finished and running-too-long tiles) and **Advanced** (web page, recordings, recognition check). A new install starts with all three off. Solar and Clean power have switches of their own
+- No account and no cloud needed. Your readings stay on your home network, and the plugin only reads: it never switches anything. There are two exceptions to staying local, both off by default. With the weather on, the town you search for and its position (to about 10 km) go to Open-Meteo. With clean power on, your region and your own key go to Electricity Maps; the key is never shown again on the page or put in a backup. No readings are sent to either.
 - Everything is set up on the plugin's own page in the Homebridge UI. The same page can also be opened from a browser on your home network, behind a PIN, and can be set to view only.
 
 ### Prerequisites
@@ -43,7 +45,26 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
   - [Node](https://nodejs.org): latest version of `v22`, `v24` or `v26` - any other major version is not supported.
   - [Homebridge](https://homebridge.io): `v2.4` or above, with Matter turned on for the bridge this plugin runs on - refer to link for more information and installation instructions.
   - A Shelly energy meter for the whole house, without a device password.
-  - For live watts in the Home app: iOS `27` or above.
+  - For live watts in the Home app: iOS `27` or above. For each appliance to be listed in its Energy view: iOS `27.3` or above.
+  - For the whole-home meter in the Energy view: Homebridge `v2.5` or above.
+- North America: the supply is two 120 V halves, so put a clamp on each and choose **All clamps added together** under **Which reading** in the settings. With one clamp, half the home is missed. If a clamp's watts show with a minus, turn it round
+
+### Apple Home's Energy view
+
+| | iOS 27 to 27.2 | iOS 27.3 or above |
+| --- | --- | --- |
+| Live watts on each appliance's tile | Yes | Yes |
+| Whole-home use | Yes | Yes |
+| Each appliance listed on its own in the Energy view | No | Yes |
+
+- Homebridge accessories reach Apple Home through a bridge. Before iOS 27.3, the Energy view counted accessories behind a bridge in the home's total but didn't list them one by one. That was a limit in Apple Home, and nothing in the plugin needs changing: update your iPhone, and your home hub (Apple TV or HomePod) too.
+- Apple Home's history starts when you add the plugin, because the plugin doesn't send it earlier days. The plugin's own page shows the past days your meter still has.
+
+### Tips for Apple Home
+
+- If a new appliance doesn't appear after about 5 minutes, restart your home hub (Apple TV or HomePod).
+- An outlet can look like a light and still show its watts: in the Home app, open its settings and choose **Show As**, then **Light**.
+- Uninstalling the plugin with the option to remove its data also unpairs its bridge from Apple Home, which loses the rooms and automations you set up. To keep them, leave that option off.
 
 ### Setup
 
