@@ -2,7 +2,7 @@
 
 A guide for new users of `@homebridge-plugins/homebridge-shelly-energy`.
 
-> Written for **v1.2.0 (pending release, pull request #11)**. Some features here are not in earlier versions. Screenshots use made-up data.
+> Written for **v1.2.0 (pending release)**. Some features here are not in earlier versions. Screenshots use made-up data.
 
 ## Contents
 
@@ -17,11 +17,12 @@ A guide for new users of `@homebridge-plugins/homebridge-shelly-energy`.
 9. [Feature switches](#9-feature-switches)
 10. [Costs](#10-costs)
 11. [Solar](#11-solar)
-12. [Web page](#12-web-page)
-13. [Your data](#13-your-data)
-14. [Getting better accuracy](#14-getting-better-accuracy)
-15. [Troubleshooting](#15-troubleshooting)
-16. [Questions and answers](#16-questions-and-answers)
+12. [Clean power](#12-clean-power)
+13. [Web page](#13-web-page)
+14. [Your data](#14-your-data)
+15. [Getting better accuracy](#15-getting-better-accuracy)
+16. [Troubleshooting](#16-troubleshooting)
+17. [Questions and answers](#17-questions-and-answers)
 
 ---
 
@@ -30,9 +31,10 @@ A guide for new users of `@homebridge-plugins/homebridge-shelly-energy`.
 A Shelly energy meter on your main supply measures what the whole house is using. The plugin watches that one number. When it steps up or down, the plugin works out which appliance switched, then keeps each appliance's runs, energy and cost.
 
 - Each appliance appears in Apple Home as an outlet with watts and energy.
+- It says what an appliance is doing, such as heating, spinning or defrosting.
 - Whatever it can't place shows as **Other appliances**, so the parts add up to the whole.
 - It **only reads**. It never switches anything on or off.
-- There is no account and no cloud.
+- No account and no cloud are needed. Weather and clean power are optional extras that use the internet.
 
 **Be realistic about one meter.** The whole-house total comes straight from the meter. The split between appliances is an estimate. Appliances with their own Shelly or Matter plug are measured, not guessed.
 
@@ -46,16 +48,19 @@ A Shelly energy meter on your main supply measures what the whole house is using
 | Network | Meter and Homebridge on the same home network |
 | Whole-home meter in Apple Home | Homebridge 2.5 or later and iOS 27 |
 | Live watts in the Home app | iOS 27 or later |
+| Each appliance listed in the Energy view | iOS 27.3 or later, on your home hub too |
 | Running tiles and alerts | **HomeKit** on for this plugin's bridge too |
+
+**North America:** the supply is two 120 V halves. Put a clamp on each and choose **All clamps added together** under **Which reading**. With one clamp, half the home is missed. If a clamp's watts show with a minus, have it turned round.
 
 Have the meter fitted by a qualified electrician. Give it a fixed IP address in your router so it doesn't move.
 
 ## 3. Install and first set-up
 
 1. In the Homebridge UI, open **Plugins**, search for **Shelly Energy** and install `@homebridge-plugins/homebridge-shelly-energy`.
-2. Open the plugin's page. Press **Set up the plugin** (or **Save**) so it is added to `config.json`.
+2. Open the plugin's page. Press **Set up the plugin** so it is added to `config.json`.
 3. **Restart Homebridge.**
-4. On the Plugins tab, open the plugin's **⋮** menu → **Bridge Settings**. Turn on its child bridge and **Matter** (and **HomeKit** if you want running tiles or alerts). Save.
+4. On the Plugins tab, open the plugin's **⋮** menu → **Child Bridge Config**. Turn on its child bridge and **Matter** (and **HomeKit** if you want running tiles or alerts). Save.
 5. **Restart Homebridge** again.
 6. In the Home app choose **+ → Add Accessory** and use the pairing code shown for the bridge in Homebridge.
 7. Back on the plugin's page: **Settings → Whole-house meter**.
@@ -66,22 +71,25 @@ Have the meter fitted by a qualified electrician. Give it a fixed IP address in 
 
 On Gen2 and later meters, a new install also shows past days the meter still holds (up to 60, depending on the model) as **Other appliances**.
 
+The **Save** at the bottom of the Homebridge window is greyed out while the plugin is running. Each card on the page has its own **Save**.
+
 ## 4. Finding your way around
 
 The page has three sections.
 
 | Section | What's in it |
 |---|---|
-| **Today** | Things needing attention, getting started list, today's figures, live power, energy history, week ahead, ways to save |
+| **Today** | Things needing attention, getting started list, today's figures, live power, cleaner hours, energy history, week ahead, ways to save |
 | **Appliances** | Add a device, Learn an appliance, Refine its guesses, things found but not set up, your appliances |
 | **Settings** | Feature switches, then Home, Costs, Devices and System |
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/flow/today.png" alt="Today section" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/today-top.png" alt="Today section" width="600">
 
 **Today** includes:
 - **Needs attention** and **Next steps:** tap a line to go to it, or ✕ to dismiss it.
 - **Figures:** cost and kWh today, this month so far, "always on" power and what's unexplained now.
 - **Power today:** a live dial and graph, with yesterday for comparison.
+- **Cleaner hours today:** with Clean power on ([section 12](#12-clean-power)).
 - **Energy:** Day, Week, Month, 6 months or Year. **Where it went** can be shown by appliance, by room, or as a flow diagram.
 - **Last 7 days by hour:** darker squares mean more use or cost.
 
@@ -120,6 +128,8 @@ Press **Learn an appliance**, give it a name, icon and room, then choose:
 
 While teaching, try not to switch anything else big. **Name the fridge first** if you can, so its starts aren't recorded as part of a wash cycle.
 
+One cycle is enough: a drum that turns differently each time no longer stops it being recognised.
+
 An appliance taught by a whole cycle is recognised after it finishes. It has no live watts and no outlet in Apple Home, but it can have a "Finished" alert.
 
 <img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/flow/learn.png" alt="Learn an appliance" width="600">
@@ -131,6 +141,33 @@ The plugin lists power steps it keeps seeing, for example "1200 W, seen 16×". P
 ### Name heaters by what they are
 
 Include **kettle**, **toaster**, **microwave**, **oven**, **dryer** or **jug** in the name. The plugin then matches their size more closely. A kettle or toaster "run" over 20 minutes, or a microwave over 45, is treated as a mistake and returned to Other appliances. Similarly, names like **Heat pump**, **Air con** or **EV charger** are treated as loads that vary.
+
+### What it's doing
+
+Beside its watts, a running appliance shows what it's doing.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/appliances-doing.png" alt="Appliances showing what they are doing" width="600">
+
+| Appliance | What it can show |
+|---|---|
+| Washing machine | Heating, Washing, Spinning, Pausing |
+| Dishwasher | Heating, Washing, Pausing |
+| Dryer | Drying, Pausing |
+| Fridge, freezer | Cooling, Defrosting, Resting |
+| Oven | Preheating, At temperature |
+| Cooktop | Cooking, Simmering |
+| Bread maker | Kneading, Rising, Baking, Keeping warm |
+| EV charger | Charging, Topping up |
+| Hot water cylinder | Heating, Up to temperature |
+| Spa | Heating, Filtering |
+
+Coffee makers, microwaves, heat pumps, TVs, 3D printers and robot vacuums have their own words too.
+
+- **It goes by the name and icon,** so call a washing machine a washing machine, not "Bosch".
+- **The detail needs its own plug,** or a spare clamp on its circuit. One recognised from the whole house shows less, often one word such as Heating or Running.
+- **Spinning and defrosting are learned** from its first few runs.
+
+**Time left** shows once the plugin knows the cycle. A long pause, such as a dishwasher drying, no longer ends the run early.
 
 ### Refine its guesses
 
@@ -178,17 +215,25 @@ Then, under **Found, not set up yet**, press **Track** (or **Hide** if it isn't 
 | "Finished" sensor | On for 5 minutes after a run | HomeKit, Alerts on |
 | "Running long" sensor | On at twice the usual run and at least 30 minutes over | HomeKit, Alerts on |
 | Cheap Power Now | On in your cheapest hours, or with spare solar | HomeKit |
+| Clean Power Now | On in the grid's cleaner hours | HomeKit, Clean power on |
 | Over Budget | On while the bill is heading over budget | HomeKit |
 
 **Notifications:** turn on a sensor under **Settings → Notifications**, then in the Home app open that sensor's settings and switch its notifications on.
 
 A "Finished" alert waits five quiet minutes, so an oven or heater clicking on and off doesn't notify you repeatedly. Kettle, toaster and microwave alerts are immediate.
 
-**Automations:** Cheap Power Now can start your own automations, for example a plug or a scene. The plugin itself switches nothing.
+**If the Shelly can't be read,** outlets show no watts after about 15 seconds and **No Response** after about 90, rather than old readings. They come back when it answers.
+
+**Tips**
+- If a new appliance hasn't appeared after 5 minutes, restart your home hub.
+- An outlet can look like a light and keep its watts: open its settings in the Home app, then **Show As** → **Light**.
+- Uninstalling the plugin with the option to remove its data also unpairs its bridge, and you lose its rooms and automations.
+
+**Automations:** Cheap Power Now and Clean Power Now can start your own automations, for example a plug or a scene. The plugin itself switches nothing.
 
 ## 9. Feature switches
 
-**Settings → Features.** A new install starts with all four off. Turning one off hides it and keeps its settings.
+**Settings → Features.** A new install starts with all five off. Turning one off hides it and keeps its settings.
 
 | Switch | Adds |
 |---|---|
@@ -196,8 +241,9 @@ A "Finished" alert waits five quiet minutes, so an oven or heater clicking on an
 | **Alerts** | "Finished" and "running too long" tiles |
 | **Advanced** | Web page, recordings, recognition check |
 | **Solar** | Power sent back, buy-back credit, self-use |
+| **Clean power** | The grid's cleaner hours, the CO₂ your power makes |
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/flow/settings.png" alt="Settings section" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/features.png" alt="The Features switches" width="600">
 
 ## 10. Costs
 
@@ -251,7 +297,43 @@ A solar clamp is strongly recommended if you want appliance figures during the d
 
 **Cheap Power Now with solar:** it turns on after about 500 W has been going back for 2 minutes, and off after you've drawn more than 200 W from the grid for 5 minutes.
 
-## 12. Web page
+## 12. Clean power
+
+Shows when the power on your grid makes the least CO₂, so you can run things then. It's off by default and needs a free key.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/cleaner-hours.png" alt="Cleaner hours today" width="600">
+
+### Set it up
+
+1. Make a free account with [Electricity Maps](https://app.electricitymaps.com/).
+2. In its settings, turn on access for home automation (it's called **Home Assistant** there) and choose your region.
+3. Copy the key.
+4. On the plugin page, turn on **Settings → Features → Clean power**, then open **Settings → Clean power**.
+5. Type your country, press **Find**, and choose the region shown beside your key.
+6. Paste the key. Tick **Clean Power Now** if you want the Apple Home tile, then **Save**.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/clean-power-settings.png" alt="Clean power settings" width="600">
+
+### What you get
+
+| Where | What |
+|---|---|
+| Today | Today's cleaner hours, CO₂ per kWh now, and whether to run things or wait |
+| Energy | The CO₂ from your grid power, and your biggest appliances |
+| Solar | The CO₂ your panels kept off (needs a solar clamp) |
+| Week ahead | Estimated CO₂ for the week (needs Costs) |
+| Ways to save | Tips to move an appliance to cleaner hours, and what that does to the cost (needs Costs) |
+| Apple Home | The **Clean Power Now** tile |
+
+### Good to know
+
+- **It needs three days first.** A free key gives only the hour you're in, so the plugin learns your grid's usual day. Faded bars are its own estimate.
+- **Some grids hardly change** through the day. It then says there's no better time to wait for.
+- **Cleaner isn't always cheaper.** The tips tell you when the two differ.
+- **The key is for personal, non-commercial use,** and covers one region.
+- **Your key stays private.** It isn't shown again on the page or put in backups. **Forget it** removes it.
+
+## 13. Web page
 
 The same page in any browser on your home network. Turn on **Advanced**, then **Settings → Web page**.
 
@@ -265,23 +347,25 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 - It is for your home network only. Don't forward the port to the internet.
 - Set `webPort` in the plugin config to change the port (0 turns the page off).
 
-## 13. Your data
+## 14. Your data
 
 **Where it is:** on your Homebridge computer, in the `home-energy` folder of Homebridge's storage.
 
-**What leaves your home:** nothing, unless you turn weather on. Then the town you search for, and its position to about 10 km, go to Open-Meteo.
+**What leaves your home:** nothing, unless you turn on one of these. Your readings are never sent.
+- **Weather:** the town you search for, and its position to about 10 km, go to Open-Meteo.
+- **Clean power:** your region and your key go to Electricity Maps.
 
 **Saving:** readings are saved every few minutes, and changes you make within half a minute. Copies up to a day old are kept in case a file is damaged.
 
 **Gaps:** after a restart or Wi-Fi drop, the missed energy is filled in from the meter's own count. Gen2 and later meters also let it be placed in the right hours.
 
-**Backups:** Settings → Data → **Download a backup** or **Import a backup file**. The newest 10 are kept. A backup doesn't include the web PIN.
+**Backups:** Settings → Data → **Download a backup** or **Import a backup file**. The newest 10 are kept. A backup doesn't include the web PIN or the Electricity Maps key.
 
 **Recordings (Advanced):** **Record 24 hours** captures readings for checking recognition. **Check recognition** scores how often switches went to the right appliance, using your plugs as the answer key.
 
-## 14. Getting better accuracy
+## 15. Getting better accuracy
 
-1. **Measure the big and awkward ones with a plug or their own clamp:** heat pump, dishwasher, fridge. This helps most.
+1. **Put plugs or clamps on the big heating machines first:** dishwasher, washing machine and dryer. This helps most, and not only for them: their heaters are easily taken for a kettle or an iron.
 2. **Teach appliances** rather than waiting for them to be found.
 3. **Teach the other big ones too.** An unnamed oven or dryer can be mistaken for something else.
 4. Use **Refine its guesses** for the first week or two.
@@ -290,18 +374,34 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 **Harder cases**
 - **Heat pumps and air conditioners** change power constantly and are often missed or misread.
 - **Dishwashers** tend to read low.
-- **Similar wattages** (for example oven and dryer) can be swapped.
+- **Similar wattages** (for example a coffee maker and a cooktop) can be swapped.
+- **Microwaves** switch on and off as they cook, and tend to read low.
 - **Very small loads** below the smallest step aren't seen.
 
-In simulations with a made-up household, whole-house totals matched exactly, while appliance figures were often close and sometimes well out. Real homes will differ.
+**What to expect.** In a 13-week test built from recordings of real appliances, energy shown as a share of what each really used (100% is perfect):
 
-## 15. Troubleshooting
+| Appliance | Meter only | With the fridge, dishwasher, washing machine and dryer on plugs |
+|---|---|---|
+| Those four | 43% to 83% | 99% to 100% |
+| Kettle | 162% | 100% |
+| Toaster | 118% | 96% |
+| Cooktop | 83% | 87% |
+| TV | 85% | 86% |
+| Freezer | 96% | 77% |
+| Coffee maker | 207% | 172% |
+| Microwave | 21% | 15% |
+
+The whole-house total isn't affected. The recordings are from Germany and were used without a real Shelly, so your home will differ.
+
+## 16. Troubleshooting
 
 | Problem | Try |
 |---|---|
 | Page says the plugin isn't running | Press **Set up the plugin**, restart Homebridge, turn on the child bridge |
 | Meter not connected | Check the address, that it has no password, and that it's on the same network |
 | Nothing appears in Apple Home | Turn **Matter** on for the plugin's bridge, restart, add the bridge in the Home app |
+| Page says Matter didn't start | Another program is often using its port. Look for the Matter error in the Homebridge log, then restart |
+| Outlets say No Response | The Shelly can't be read: check it's on and at the same address |
 | No running tiles or alerts | Turn **HomeKit** on for the bridge; for alerts turn on **Alerts** |
 | Outlet shows no watts | Needs iOS 27; then **Edit → Refresh in Apple Home** |
 | No Home Meter | Needs Homebridge 2.5, Matter on, and **Publish the whole-home meter** ticked |
@@ -310,21 +410,26 @@ In simulations with a made-up household, whole-house totals matched exactly, whi
 | An appliance reads too low | Teach it again while little else is on, or measure it with a plug |
 | Recorded cycle not recognised | Forget it, name the fridge first, then record again |
 | "Teaching has timed out" or "Not enough yet" | Start again, and switch at least twice with 10 seconds or more between |
+| It doesn't say what an appliance is doing | Name it for what it is and choose its icon. The detail needs its own plug |
+| No cleaner hours | They need three days. Check **Settings → Clean power** for a message |
+| Clean power: the key isn't for that region | Choose the region shown beside your key at Electricity Maps |
 | No week-ahead forecast | Turn on **Costs**; it needs 14 days of readings |
 
 For help, check the Homebridge log first, then open an issue on GitHub. Remove addresses and other private details before posting logs or screenshots.
 
-## 16. Questions and answers
+## 17. Questions and answers
 
 **Does it control my appliances?** No. It only reads.
 
 **Do I need smart plugs?** No, but they make the appliances they're on exact.
 
-**Does it work without internet?** Yes. Only the optional weather needs it.
+**Does it work without internet?** Yes. Only the optional weather and clean power need it.
 
 **Why is "Other appliances" so large?** It holds everything not yet named: lights, standby, chargers and small items. It shrinks as you teach more.
 
 **Do Apple Home automations still work if I rename an appliance?** Renaming keeps the tile. **Forget** removes it, along with automations that use it.
+
+**Does it work in any country?** Yes. It reads the mains voltage from the Shelly and adjusts its guesses for 100–127 V or 220–240 V homes. The test recordings are all from a 230 V country, so guesses in 100–127 V homes are less proven.
 
 **Does Apple Home show my past usage?** No. The plugin's own page shows the history.
 
