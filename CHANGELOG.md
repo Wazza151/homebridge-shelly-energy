@@ -17,6 +17,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: say what to do when a named Shelly is replaced, and take one added again as new
 - feat: clean power, what each appliance is doing, better learning, and a home meter that survives restarts
 - fix: show the names of devices behind a Matter bridge
+- feat: add a tap with the time left for washing machines and dishwashers, and follow a dishwasher to its real end
 
 ## v1.1.2 (2026-12-28)
 

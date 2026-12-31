@@ -24,6 +24,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
   - reads Shelly plugs, relays and meters, and Matter plugs, for exact figures, and can find your Shellys on the network
   - keeps a **live connection** to Gen2 and newer Shellys, so each switch and change in watts arrives the moment it happens
   - learns each appliance's cycles (Eco, Quick…) and shows the time left in a run
+  - gives a washing machine or dishwasher a **tap that counts down the time left** (a HomeKit tile), and suggests a matching tile for others
   - says what each appliance is doing: a washing machine heating or spinning, a fridge cooling or defrosting, an EV charging or topping up, a hot water cylinder heating or up to temperature, and more. The detail needs the appliance on its own Shelly or Matter plug, or a spare clamp of a Shelly on its circuit; one recognised from the whole house shows less, often one word such as Heating or Running
   - can combine devices into one appliance (two lamps, or a hob on two circuits), and tells similar appliances apart by their power factor and start spike
   - works out the cost per day and per hour, by appliance or by room, a forecast for the month or bill (from the bill day you set) against an optional budget, and money-saving tips from your own readings

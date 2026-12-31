@@ -184,6 +184,12 @@ with sync_playwright() as p:
     except Exception: print('unnamed steps were:', pg.inner_text('#pat')); raise
     pg.evaluate(f"{row}.querySelector('button[data-name]').click()"); pg.wait_for_selector('#nmName')
     check('the new room is offered next time', 'Laundry' in pg.inner_text('[data-roompick="nm"] [data-roomsel]'))
+    # a tap with the time left, by itself for a dishwasher or washing machine
+    pg.fill('#nmName', 'Dishwasher'); pg.wait_for_selector('[data-tapfor="nmName nmIcon"] input', timeout=5000)
+    check('naming a dishwasher: a tap with the time left is ticked', pg.is_checked('[data-tapfor="nmName nmIcon"] input'))
+    screenshot('tap-name.png')
+    pg.fill('#nmName', 'Dryer'); time.sleep(.5)
+    check('naming a dryer: nothing added by itself', not pg.query_selector('[data-tapfor="nmName nmIcon"] input'))
     pg.fill('#nmName', 'Toaster'); pg.select_option('[data-roompick="nm"] [data-roomsel]', 'Kitchen'); pg.click('#pat button[data-doname]'); time.sleep(.8)
     check('steps named', 'Toaster' in pg.inner_text('#appl'))
     check('imported Matter devices connect', 'Connecting' not in pg.inner_text('#dev'))
@@ -386,6 +392,20 @@ with sync_playwright() as p:
     time.sleep(.5); check('shown again', pg.is_visible('#appl') and pg.is_visible('#dev') and pg.is_visible('#pat .found-card'))
     # a to-do item can be dismissed with its ✕
     pg.evaluate("document.querySelector('#sec-today').open = true"); time.sleep(.3)
+    # one set up before this version: offered the tap under Next steps, and added with one press
+    wid = pg.evaluate("[...document.querySelectorAll('#appl .arow')].find(r => /Dryer/.test(r.querySelector('.aname')?.textContent || '') && !/via/.test(r.textContent))?.querySelector('[data-edit]')?.dataset.edit")
+    form = f'[data-form="{wid}"]'
+    def rename(name):
+        pg.evaluate("document.querySelector('#sec-appl').open = true")
+        pg.click(f'button[data-edit="{wid}"]'); pg.wait_for_selector(form); pg.fill(f'{form} [data-f="name"]', name); time.sleep(.6)
+    rename('Dryer'); check('a dryer: the tap is suggested, not chosen', 'Suits it: a tap with the time left' in pg.inner_text(f'{form} [data-tilehint]') and pg.input_value(f'{form} [data-f="status"]') == 'none')
+    pg.fill(f'{form} [data-f="name"]', 'Washing machine'); pg.click(f'button[data-save="{wid}"]')
+    pg.wait_for_selector(f'#todo [data-addtap="{wid}"]', timeout=8000)
+    screenshot('tap-next.png')
+    pg.click(f'#todo [data-addtap="{wid}"]'); pg.wait_for_function(f"!document.querySelector('#todo [data-addtap=\"{wid}\"]')", timeout=8000)
+    rename('Dryer'); check('the tap added from Next steps', pg.input_value(f'{form} [data-f="status"]') == 'faucet')
+    screenshot('tap-edit.png')
+    pg.select_option(f'{form} [data-f="status"]', 'none'); pg.click(f'button[data-save="{wid}"]'); time.sleep(.8)
     if pg.query_selector('#todo [data-todogone]'):
         first = pg.get_attribute('#todo [data-todogone]', 'data-todogone'); pg.click(f'#todo [data-todogone="{first}"]'); time.sleep(.5)
         check('a to-do item dismissed with its ✕', not pg.query_selector(f'#todo [data-todogone="{first}"]'))
