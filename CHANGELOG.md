@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 ### Changed
 
 - test: wait for the recording file to close before checking it has stopped
+- docs: remove the dark corners around the app icon in the logo
 
 ## v1.1.2 (2026-12-28)
 
