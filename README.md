@@ -44,7 +44,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
 
 - To use this plugin, you will need to already have:
   - [Node](https://nodejs.org): latest version of `v22`, `v24` or `v26` - any other major version is not supported.
-  - [Homebridge](https://homebridge.io): `v2.4` or above, with Matter turned on for the bridge this plugin runs on - refer to link for more information and installation instructions.
+  - [Homebridge](https://homebridge.io): `v2.4` or above, with Matter turned on for the bridge this plugin runs on (**Set up the plugin** does this on a new install) - refer to link for more information and installation instructions.
   - A Shelly energy meter for the whole house, without a device password.
   - For live watts in the Home app: iOS `27` or above. For each appliance to be listed in its Energy view: iOS `27.3` or above.
   - For the whole-home meter in the Energy view: Homebridge `v2.5` or above.
