@@ -20,6 +20,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: clean power, what appliances are doing, and a home meter that survives restarts (#14) (@Wazza151)
 - fix: keep the home meter without an export count, and say when there's no internet (#15) (@Wazza151)
 - chore(github): use the default code scanning of github, without a workflow file
+- chore(deps): dependency updates
 
 ## v1.1.2 (2026-12-28)
 
