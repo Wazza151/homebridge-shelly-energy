@@ -153,7 +153,7 @@ Beside its watts, a running appliance shows what it's doing.
 | Appliance | What it can show |
 |---|---|
 | Washing machine | Heating, Washing, Spinning, Pausing |
-| Dishwasher | Heating, Washing, Pausing |
+| Dishwasher | Heating, Washing, Pausing, Drying |
 | Dryer | Drying, Pausing |
 | Fridge, freezer | Cooling, Defrosting, Resting |
 | Oven | Preheating, At temperature |
