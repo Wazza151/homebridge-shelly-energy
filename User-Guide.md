@@ -28,6 +28,10 @@ A guide for new users of `@homebridge-plugins/homebridge-shelly-energy`.
 
 ## 1. What it does
 
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/what-it-does.png" alt="The plugin reads your meter and plugs, works out what's on, what it's doing, the time left, energy and cost, and shows it in Apple Home and on its own page" width="700">
+
+Costs, alerts, solar and clean power are optional and start switched off: see [Feature switches](#9-feature-switches).
+
 A Shelly energy meter on your main supply measures what the whole house is using. The plugin watches that one number. When it steps up or down, the plugin works out which appliance switched, then keeps each appliance's runs, energy and cost.
 
 - Each appliance appears in Apple Home as an outlet with watts and energy.
