@@ -18,6 +18,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - test: wait for the recording file to close before reading it, not for a fixed time
 - fix: say what to do when a named Shelly is replaced, and take one added again as new
 - feat: clean power, what appliances are doing, and a home meter that survives restarts (#14) (@Wazza151)
+- fix: keep the home meter without an export count, and say when there's no internet (#15) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 
