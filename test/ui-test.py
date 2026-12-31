@@ -188,6 +188,8 @@ with sync_playwright() as p:
     pg.fill('#nmName', 'Dishwasher'); pg.wait_for_selector('[data-tapfor="nmName nmIcon"] input', timeout=5000)
     check('naming a dishwasher: a tap with the time left is ticked', pg.is_checked('[data-tapfor="nmName nmIcon"] input'))
     screenshot('tap-name.png')
+    pg.fill('#nmName', 'Fridge'); time.sleep(.4); pg.fill('#nmName', 'Geschirrspüler'); pg.wait_for_selector('[data-tapfor="nmName nmIcon"] input', timeout=5000)
+    check('and in another language', True)
     pg.fill('#nmName', 'Dryer'); time.sleep(.5)
     check('naming a dryer: nothing added by itself', not pg.query_selector('[data-tapfor="nmName nmIcon"] input'))
     pg.fill('#nmName', 'Toaster'); pg.select_option('[data-roompick="nm"] [data-roomsel]', 'Kitchen'); pg.click('#pat button[data-doname]'); time.sleep(.8)

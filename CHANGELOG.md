@@ -19,6 +19,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: show the names of devices behind a Matter bridge
 - feat: add a tap with the time left for washing machines and dishwashers, and follow a dishwasher to its real end
 - feat: turn on Matter and HomeKit when the plugin is first set up
+- feat: know appliances named in nine more languages
 
 ## v1.1.2 (2026-12-28)
 
