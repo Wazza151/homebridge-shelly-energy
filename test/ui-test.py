@@ -33,10 +33,11 @@ with sync_playwright() as p:
         if shots: page.screenshot(path=f'{shots}/{name}', full_page=True)
     pg.wait_for_function("document.querySelector('#gauge .gval') && /W/.test(document.querySelector('#gauge .gval').textContent)", timeout=15000)
     check('live watts shown', True)
+    check('the window\'s own Save is off: each card saves itself', pg.evaluate('window.__save') is False)
     for d in pg.query_selector_all('details.sec'): d.evaluate('d => d.open = true')
     check('Settings cards start closed, each with a summary', not pg.is_visible('#threshold') and not pg.is_visible('#addPer') and pg.inner_text('#meterNote').startswith('·') and 'not set' in pg.inner_text('#planNote'))
     # the optional groups: off on a new install, and switched on for the checks below
-    check('Features: all off on a new install', not any(pg.is_checked(f'#{i}') for i in ('fCosts', 'fAlerts', 'fAdvanced', 'fSolar')))
+    check('Features: all off on a new install', not any(pg.is_checked(f'#{i}') for i in ('fCosts', 'fAlerts', 'fAdvanced', 'fSolar', 'fClean')))
     check('Solar off: nothing about solar is shown', not pg.is_visible('#card-solar') and pg.inner_text('#solar').strip() == '')
     pg.click('#fSolar'); pg.wait_for_selector('#card-solar', state='visible'); pg.wait_for_function("document.querySelector('#solar').textContent.includes('from the grid')", timeout=8000)
     pg.click('#card-solar .foldh'); pg.wait_for_function("document.querySelectorAll('#solGen option').length >= 2")
@@ -55,7 +56,8 @@ with sync_playwright() as p:
         pg.click(f'#{i}'); time.sleep(1.2)
     check('switched on: their cards show', all(pg.is_visible(s) for s in ('#card-bill', '#card-weather', '#card-notify', '#card-web')))
     pg.wait_for_function("document.querySelectorAll('#sec-set [data-foldwrap].folded').length >= 9")
-    for h in pg.query_selector_all('#sec-set [data-foldwrap].folded > .foldh'): h.click()
+    for h in pg.query_selector_all('#sec-set [data-foldwrap].folded > .foldh'):
+        if h.is_visible(): h.click()  # not the cards of a group that's off
     toasts = lambda: pg.evaluate('window.__toasts')
     # the Edit panel's "How it's recognised" group starts folded; open it for the checks that use its fields
     check('How it\'s recognised starts folded', pg.evaluate("localStorage.getItem('home-energy-recog')") is None); pg.evaluate("localStorage.setItem('home-energy-recog', '1')")
@@ -170,7 +172,7 @@ with sync_playwright() as p:
     check('the appliance shows what measures it', 'via Dryer' in pg.inner_text('#appl'))
     pg.click(f'button[data-edit="{lamp}"]'); pg.wait_for_selector(f'[data-form="{lamp}"]')
     form = pg.inner_text(f'[data-form="{lamp}"]'); folded_text = pg.evaluate("f => [...document.querySelectorAll(`[data-form='${f}'] details.more`)].map(d => d.textContent).join(' ')", lamp)
-    check('a measured appliance explains its cycles', 'Cycles learned' in form and 'time left' in folded_text and 'time left' not in form)
+    check('a measured lamp has no cycles or time left', 'Cycles learned' not in form and 'time left' not in folded_text)
     pg.click(f'button[data-edit="{lamp}"]'); time.sleep(.3)
     check('a tracked reading leaves Found', not pg.query_selector(f'#pat button[data-hide="{dryer_id}"]'))
     check('to-do no longer lists it', 'measured through Homebridge' not in pg.inner_text('#todo'))
@@ -182,6 +184,14 @@ with sync_playwright() as p:
     except Exception: print('unnamed steps were:', pg.inner_text('#pat')); raise
     pg.evaluate(f"{row}.querySelector('button[data-name]').click()"); pg.wait_for_selector('#nmName')
     check('the new room is offered next time', 'Laundry' in pg.inner_text('[data-roompick="nm"] [data-roomsel]'))
+    # a tap with the time left, by itself for a dishwasher or washing machine
+    pg.fill('#nmName', 'Dishwasher'); pg.wait_for_selector('[data-tapfor="nmName nmIcon"] input', timeout=5000)
+    check('naming a dishwasher: a tap with the time left is ticked', pg.is_checked('[data-tapfor="nmName nmIcon"] input'))
+    screenshot('tap-name.png')
+    pg.fill('#nmName', 'Fridge'); time.sleep(.4); pg.fill('#nmName', 'Geschirrspüler'); pg.wait_for_selector('[data-tapfor="nmName nmIcon"] input', timeout=5000)
+    check('and in another language', True)
+    pg.fill('#nmName', 'Dryer'); time.sleep(.5)
+    check('naming a dryer: nothing added by itself', not pg.query_selector('[data-tapfor="nmName nmIcon"] input'))
     pg.fill('#nmName', 'Toaster'); pg.select_option('[data-roompick="nm"] [data-roomsel]', 'Kitchen'); pg.click('#pat button[data-doname]'); time.sleep(.8)
     check('steps named', 'Toaster' in pg.inner_text('#appl'))
     check('imported Matter devices connect', 'Connecting' not in pg.inner_text('#dev'))
@@ -249,6 +259,23 @@ with sync_playwright() as p:
     pg.click('#tips button[data-tipsall]'); time.sleep(1)
     check('hidden tips shown again', 'cheaper hours' in pg.inner_text('#tips'))
     screenshot('4-tips.png')
+    # Clean power: off until a region and key are given (the backup above brought the region); a wrong key said plainly
+    check('clean power is off: nothing about it on Today', pg.inner_text('#clean').strip() == '' and not pg.is_visible('#card-clean'))
+    pg.click('#fClean'); pg.wait_for_selector('#card-clean', state='visible', timeout=8000); time.sleep(1)
+    check('clean power: switched on, it waits for a key', 'not set up' in pg.evaluate("document.querySelector('#czNote').textContent"))
+    if not pg.is_visible('#czName'): pg.click('#card-clean .foldh')
+    pg.fill('#czName', 'new zea'); pg.click('#czFind')
+    pg.wait_for_function("document.querySelector('#czZone').textContent.includes('New Zealand (NZ)')", timeout=8000)
+    pg.fill('#czKey', 'wrong-key-0000'); pg.check('#czTile'); pg.click('#saveClean')
+    pg.wait_for_function("document.querySelector('#czStatus').textContent.includes(\"didn't accept the key\")", timeout=10000)
+    check('clean power: a key it refuses is said plainly', 'needs a look' in pg.evaluate("document.querySelector('#czNote').textContent"))
+    pg.fill('#czKey', 'made-up-key-1234'); pg.click('#saveClean')
+    pg.wait_for_function("document.querySelector('#clean').textContent.includes('84 g')", timeout=10000); time.sleep(1)
+    clean = pg.inner_text('#clean')
+    check('clean power: the grid now, 24 hours and the cleanest ones', 'Cleaner hours today' in clean and 'cleanest hours today' in clean and len(pg.query_selector_all('.cbars i')) == 24 and pg.query_selector('.cbars i.low') is not None)
+    check('clean power: its card sits right under Power today', pg.evaluate("document.querySelector('#curve').nextElementSibling.id") == 'clean')
+    check('clean power: the key is kept out of the page', pg.input_value('#czKey') == '' and 'Saved' in pg.get_attribute('#czKey', 'placeholder') and 'made-up-key' not in pg.content())
+    screenshot('6-clean.png')
     # Where it went: by room, and 7 days against the 7 before; this month so far and where it's heading; a budget
     pg.click('#summary button[data-days="7"]'); pg.wait_for_function("document.querySelector('#summary').textContent.includes('vs last week')", timeout=10000)
     check('7 days: each line against last week', 'vs last week' in pg.inner_text('#summary'))
@@ -367,6 +394,23 @@ with sync_playwright() as p:
     time.sleep(.5); check('shown again', pg.is_visible('#appl') and pg.is_visible('#dev') and pg.is_visible('#pat .found-card'))
     # a to-do item can be dismissed with its ✕
     pg.evaluate("document.querySelector('#sec-today').open = true"); time.sleep(.3)
+    # one set up before this version: offered the tap under Next steps, and added with one press
+    wid = pg.evaluate("[...document.querySelectorAll('#appl .arow')].find(r => /Dryer/.test(r.querySelector('.aname')?.textContent || '') && !/via/.test(r.textContent))?.querySelector('[data-edit]')?.dataset.edit")
+    form = f'[data-form="{wid}"]'
+    def rename(name):
+        pg.evaluate("document.querySelector('#sec-appl').open = true")
+        pg.click(f'button[data-edit="{wid}"]'); pg.wait_for_selector(form); pg.fill(f'{form} [data-f="name"]', name); time.sleep(.6)
+    rename('Dryer'); check('a dryer: the tap is suggested, not chosen', 'Suits it: a tap with the time left' in pg.inner_text(f'{form} [data-tilehint]') and pg.input_value(f'{form} [data-f="status"]') == 'none')
+    pg.fill(f'{form} [data-f="name"]', 'Washing machine'); pg.click(f'button[data-save="{wid}"]')
+    pg.wait_for_selector(f'#todo [data-addtap="{wid}"]', timeout=8000)
+    screenshot('tap-next.png')
+    pg.click(f'#todo [data-addtap="{wid}"]'); pg.wait_for_function(f"!document.querySelector('#todo [data-addtap=\"{wid}\"]')", timeout=8000)
+    rename('Dryer'); check('the tap added from Next steps', pg.input_value(f'{form} [data-f="status"]') == 'faucet')
+    screenshot('tap-edit.png')
+    pg.select_option(f'{form} [data-f="status"]', 'none'); pg.click(f'button[data-save="{wid}"]'); time.sleep(.8)
+    links = lambda box: pg.eval_on_selector_all(f'{box} a[target="_blank"][rel="noopener"]', 'x => x.map(a => a.href.split("homebridge-shelly-energy/")[1])')
+    check('help links at the bottom of the page', links('#foot') == ['wiki/User-Guide', 'wiki/Common-Errors', 'issues/new/choose'])
+    if pg.query_selector('#attention.warn'): check('and under Needs attention', links('#fixhelp') == ['wiki/User-Guide', 'wiki/Common-Errors'])
     if pg.query_selector('#todo [data-todogone]'):
         first = pg.get_attribute('#todo [data-todogone]', 'data-todogone'); pg.click(f'#todo [data-todogone="{first}"]'); time.sleep(.5)
         check('a to-do item dismissed with its ✕', not pg.query_selector(f'#todo [data-todogone="{first}"]'))

@@ -17,6 +17,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - chore(deps): update the antfu eslint config to v11
 - test: wait for the recording file to close before reading it, not for a fixed time
 - fix: say what to do when a named Shelly is replaced, and take one added again as new
+- feat: clean power, what appliances are doing, and a home meter that survives restarts (#14) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 

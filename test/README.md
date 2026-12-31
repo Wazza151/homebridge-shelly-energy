@@ -21,6 +21,11 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
   - `tiles.test.js`: Matter outlets and HAP tiles against `test/fake-homebridge.js` (identities, copies, Cheap Power Now,
     never removing tiles this plugin didn't publish).
   - `discover.test.js`: Find Shellys: which addresses are asked (home network only), each kind of Shelly found, .local names.
+  - `programmes.test.js`: appliances on their own plug: long pauses, starts, finishing, time left and what they're doing.
+  - `steps.test.js`: whole-house steps that aren't one clean jump (surges, slow switch-ons, a compressor's switch-off).
+  - `one-matter.test.js`: the Matter reader uses one copy of matter.js, however npm laid them out.
+  - `clean.test.js`: clean power: asking Electricity Maps (a pretend one), the cleaner hours, CO₂, the tile, tips, and the key kept out
+    of the page and backups.
   - `cycles.test.js`: learning an appliance's cycles from runs that vary like real ones, and matching a run part-way through.
   - `import.test.js`: backups: saving, listing and restoring. `test/fixtures/backup.json` is a made-up backup in this
     plugin's own format.
@@ -34,6 +39,19 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
     nothing secret sent, the web page can't change its own PIN.
   - `boot.test.js`: starts the real plugin on a stand-in Homebridge and drives it through the settings-page link.
   - `config-schema.test.js`: keeps `config.schema.json` valid for the Homebridge UI and Homebridge verification.
+- `test/real/`: checks on recordings of real appliances, run by hand before a release (not by `npm test`, and not in the
+  package). `node test/real/prepare.js` gets the recordings the first time (about 300 MB, 3 GB unpacked, kept in
+  `test/real/data`, which git ignores). Then:
+  - `node test/real/names.js`: how often it guesses right what each appliance is.
+  - `node test/real/cycles.js`: machines taught by one whole cycle: how many of their later runs it recognises.
+  - `node test/real/plugs.js`: each appliance on its own plug: runs counted once, finishing on time, time left.
+  - `node test/real/home.js [--plugs] [--reactive]`: a home of them for thirteen weeks: energy, on and off, what each is
+    doing.
+
+  `--code <folder>` runs all but `prepare.js` on another copy of the plugin, such as the last release, to compare. The
+  recordings are from Germany (230 V), so they say nothing about homes on 100-127 V. Contains information from the
+  tracebase data set, which is made available at http://www.tracebase.org under the Open Database License (ODbL). Don't
+  put the recordings, or anything made up of them, in this repo.
 - `node test/replay.js <file> [--json]` replays a real recording and reports how the engine did, including how many of the
   measured devices' switches the whole-house meter caught.
 

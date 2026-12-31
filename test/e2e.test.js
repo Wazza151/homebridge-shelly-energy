@@ -30,8 +30,12 @@ function cfg(extra = {}) {
 }
 
 /** Starts the plugin with Matter on, and waits for its first whole-house reading. */
-async function start(config = cfg(), { restored = [], cached = [] } = {}) {
+async function start(config = cfg(), { restored = [], cached = [], meterTotals } = {}) {
   fs.rmSync(path.join(storage, 'home-energy'), { recursive: true, force: true })
+  if (meterTotals) {
+    fs.mkdirSync(path.join(storage, 'home-energy'), { recursive: true })
+    fs.writeFileSync(path.join(storage, 'home-energy', 'home-meter-totals.json'), JSON.stringify(meterTotals))
+  }
   let m
   run = boot(config, {
     cached,
@@ -137,6 +141,20 @@ describe('bridge checks', () => {
       fs.rmSync(path.join(storage, 'config.json'))
     }
   })
+
+  it('says so when Matter is on but did not start (Homebridge 2.6.1), and registers nothing', async () => {
+    let matter
+    run = boot(cfg(), {
+      setup: (api) => {
+        matter = makeMatter(api)
+        withMatter(matter)(api)
+        api.getMatterServerState = () => 'failed'
+      },
+    })
+    expect(run.log.lines.some(l => /didn't start/.test(l))).toBe(true)
+    expect(run.log.lines.some(l => /Turn on Matter/i.test(l))).toBe(false)
+    expect(run.log.lines.some(l => /Couldn't publish/.test(l))).toBe(false)
+  })
 })
 
 describe('tiles and outlets the plugin no longer has', () => {
@@ -160,6 +178,47 @@ describe('tiles and outlets the plugin no longer has', () => {
     await vi.waitFor(() => expect(run.m.log.unregistered).toContain('Old dryer'), { timeout: 3000 })
     expect(run.m.registered.has(outlet.UUID)).toBe(false)
     expect(run.unregistered.map(a => a.UUID)).toContain(tile.UUID)
+  })
+})
+
+describe('whole-home meter', () => {
+  const meter = {
+    displayName: 'Home Meter',
+    clusters: {
+      electricalPowerMeasurement: { activePower: 1500000 },
+      electricalEnergyMeasurement: {
+        cumulativeEnergyImported: { energy: 900000 },
+      },
+    },
+  }
+  const meterTotals = {
+    import: { source: 's', raw: 1000, total: 1000 },
+    name: 'Home Meter',
+  }
+
+  it('is still the same one after a restart, with live watts again', async () => {
+    const UUID = hapUuid.generate('shelly-home-energy:home-meter')
+    await start(cfg(), {
+      restored: [
+        { ...meter, UUID },
+      ],
+      meterTotals,
+    })
+    await vi.waitFor(() => expect(run.m.registered.get(UUID)?.state.electricalPowerMeasurement.activePower).toBe(350000), { timeout: 8000 })
+    expect(run.m.log.unregistered).toEqual([])
+    expect(run.m.log.errors).toEqual([])
+  }, 15000) // the meter sends its watts every 5 s
+
+  it('is removed at start when it is switched off in the config', async () => {
+    const UUID = hapUuid.generate('shelly-home-energy:home-meter')
+    await start(cfg({ homeMeter: false }), {
+      restored: [
+        { ...meter, UUID },
+      ],
+      meterTotals,
+    })
+    await vi.waitFor(() => expect(run.m.registered.has(UUID)).toBe(false), { timeout: 3000 })
+    expect(run.m.log.errors).toEqual([])
   })
 })
 

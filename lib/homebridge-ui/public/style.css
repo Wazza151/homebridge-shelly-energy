@@ -143,6 +143,16 @@
 .ebars { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid rgba(128,128,128,.35); }
 .ebars i { flex: 1 1 0; min-width: 0; background: var(--accent, #673ab7); border-radius: 3px 3px 0 0; box-sizing: border-box; }
 .ebars i.before { background: transparent; border: 1.5px solid var(--accent, #673ab7); border-bottom: 0; }
+/* the cleaner hours: green is cleaner, faded is an estimate, a line on top is the hour it is now */
+.cbars { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid rgba(128,128,128,.35); padding-top: 6px; }
+.cbars i { flex: 1 1 0; min-width: 0; background: rgba(127,127,127,.8); border-radius: 3px 3px 0 0; }
+.cbars i.low { background: var(--ok, #1f9d63); }
+.cbars i.est { opacity: .5; }
+.cbars i.now { position: relative; }
+.cbars i.now::before { content: ''; position: absolute; left: 0; right: 0; top: -5px; height: 2px; background: currentColor; }
+.ckey { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: var(--f1); margin: .4rem 0; }
+.ckey i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; background: rgba(127,127,127,.8); margin-right: .35em; vertical-align: -.05em; }
+.ckey i.low { background: var(--ok, #1f9d63); } .ckey i.est { opacity: .5; } .ckey i.nowkey { height: 2px; background: currentColor; vertical-align: .3em; }
 .eaxis { display: flex; justify-content: space-between; font-size: var(--f1); opacity: .7; }
 .etotal { font-size: var(--f4); font-weight: 700; }
 .emeter { display: flex; flex-direction: column; margin-top: .8rem; }
@@ -237,11 +247,11 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he label.field > span { display: block; margin-bottom: .2rem; }
 .he label.field > .form-control { width: 100%; box-sizing: border-box; }
 /* Week ahead is a card on Today, like the others */
-.he #forecast:not(:empty), .he #solar:not(:empty) { background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
+.he #forecast:not(:empty), .he #solar:not(:empty), .he #clean:not(:empty) { background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he .foldnote { font-size: var(--f1); font-weight: 400; }
 
 /* one font everywhere: the Homebridge UI's own (Bootstrap's system font stack), also in boxes, buttons and charts */
 .he { font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif); }
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
-.he.nocosts #forecast, .he.nocosts #tips, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar { display: none !important; }
+.he.nocosts #forecast, .he.nocosts #tips, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
