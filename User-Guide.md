@@ -231,6 +231,36 @@ Then, under **Found, not set up yet**, press **Track** (or **Hide** if it isn't 
 
 ## 8. In Apple Home
 
+### Your energy in Apple Home
+
+The plugin sends your energy to Apple Home's **Energy view**, so you can see the whole house and each appliance there.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/energy-flow.png" alt="How energy goes from your meter and plugs, through the plugin, into Apple Home" width="800">
+
+| In the Energy view | What it means |
+|---|---|
+| Home Meter | The whole house, straight from your Shelly meter: watts now and energy used. With Solar on, also the energy sent back to the grid |
+| Each appliance | Its watts now and energy used. Exact if it has its own plug, otherwise the plugin's estimate |
+| Other appliances | Everything the plugin hasn't matched to an appliance |
+
+**What you need**
+
+| To see | You need |
+|---|---|
+| Live watts on each appliance's tile | iOS 27 or later |
+| The whole house | iOS 27 or later, and Homebridge 2.5 or later |
+| Each appliance listed on its own in the Energy view | iOS 27.3 or later, on your iPhone and your home hub |
+
+**Good to know**
+- **Before iOS 27.3,** the Energy view counts your appliances in the home's total but doesn't list them one by one.
+- **Apple Home's history starts the day you add the plugin.** Earlier days your meter still holds are on the plugin's own page.
+- **Costs, CO₂ and the cleaner hours graph** are on the plugin's page only.
+- **A plug you track starts without an outlet,** because it may already be in Apple Home. If it isn't there, open **Edit** and set **Matter outlet** to Yes. If it is, leave it at No so it isn't there twice.
+- **An appliance taught by a whole cycle** isn't in the Energy view, as it has no live watts. Its use is part of Other appliances there until it has its own plug.
+- **It comes over Matter,** so add the plugin's bridge with its **Matter** code ([section 3](#3-install-and-first-set-up)).
+
+### Everything it adds
+
 | Item | What it is | Needs |
 |---|---|---|
 | One outlet per appliance | On while running, with watts and energy | Matter |
@@ -462,6 +492,6 @@ For help, check the Homebridge log first, then open an issue on GitHub. Remove a
 
 **Is it in my language?** The page is in English. Appliance names work in ten languages: see [Names in your language](#names-in-your-language).
 
-**Does Apple Home show my past usage?** No. The plugin's own page shows the history.
+**Does Apple Home show my past usage?** Not from before you added the plugin ([section 8](#your-energy-in-apple-home)). The plugin's own page shows the history.
 
 **What happens if Homebridge is off?** Nothing is lost from the meter's count. The gap is filled in when it starts again.
