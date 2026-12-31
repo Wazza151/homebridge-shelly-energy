@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 
 - test: wait for the recording file to close before checking it has stopped
 - docs: remove the dark corners around the app icon in the logo
+- chore(github): let Dependabot check for updates once a month, with small updates together
 
 ## v1.1.2 (2026-12-28)
 
