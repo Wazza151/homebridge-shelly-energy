@@ -58,16 +58,18 @@ Have the meter fitted by a qualified electrician. Give it a fixed IP address in 
 ## 3. Install and first set-up
 
 1. In the Homebridge UI, open **Plugins**, search for **Shelly Energy** and install `@homebridge-plugins/homebridge-shelly-energy`.
-2. Open the plugin's page. Press **Set up the plugin** so it is added to `config.json`.
+2. Open the plugin's page and press **Set up the plugin**. It gets a bridge of its own, with **Matter** and **HomeKit** both on.
 3. **Restart Homebridge.**
-4. On the Plugins tab, open the plugin's **⋮** menu → **Child Bridge Config**. Turn on its child bridge and **Matter** (and **HomeKit** if you want running tiles or alerts). Save.
-5. **Restart Homebridge** again.
-6. In the Home app choose **+ → Add Accessory** and use the pairing code shown for the bridge in Homebridge.
-7. Back on the plugin's page: **Settings → Whole-house meter**.
+4. In the Home app choose **+ → Add Accessory** and add the plugin's bridge **twice**, with the two pairing codes Homebridge shows for it:
+   - the **Matter** code, for the outlets with watts
+   - the **HomeKit** code, for the taps with the time left, and alerts
+5. Back on the plugin's page: **Settings → Whole-house meter**.
    - **Address:** the meter's IP address or `.local` name, for example `192.168.1.50`.
    - **Which reading:** the clamp on your main incoming supply, or all clamps added together.
    - **Smallest step:** leave at 40 W to begin with. Lower finds more, but picks up more noise.
-8. Press **Save**. The line at the top of the page should show the meter connected.
+6. Press **Save**. The line at the top of the page should show the meter connected.
+
+To turn Matter or HomeKit off or on later: Plugins tab → the plugin's **⋮** menu → **Child Bridge Config**. An install from before version 1.2 keeps the settings it had.
 
 On Gen2 and later meters, a new install also shows past days the meter still holds (up to 60, depending on the model) as **Other appliances**.
 
@@ -163,11 +165,11 @@ Beside its watts, a running appliance shows what it's doing.
 
 Coffee makers, microwaves, heat pumps, TVs, 3D printers and robot vacuums have their own words too.
 
-- **It goes by the name and icon,** so call a washing machine a washing machine, not "Bosch".
+- **It goes by the name and icon,** so call a washing machine a washing machine, not "Bosch". Names in German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Norwegian and Danish work too. In any other language, choose the icon.
 - **The detail needs its own plug,** or a spare clamp on its circuit. One recognised from the whole house shows less, often one word such as Heating or Running.
 - **Spinning and defrosting are learned** from its first few runs.
 
-**Time left** shows once the plugin knows the cycle. A long pause, such as a dishwasher drying, no longer ends the run early.
+**Time left** shows once the plugin knows the cycle. A long pause, such as a dishwasher drying, no longer ends the run early. If your dishwasher dries quietly and then pumps out, it learns that ending after about three runs. No time is shown for appliances that don't run programmes, or whose runs are all different.
 
 ### Refine its guesses
 
@@ -182,7 +184,7 @@ Press **Edit** on any appliance.
 | Name, icon, room | How it shows here and in Apple Home |
 | Matter outlet | Show it in Apple Home with watts and energy, or not |
 | Outlet shows On | While running, through short pauses, or always (fridge, freezer) |
-| Running tile (HomeKit) | An extra tile that shows when it runs: faucet, switch, light, fan and others |
+| Running tile (HomeKit) | An extra tile that shows when it runs: faucet (with the time left), switch, light, fan and others. The one that suits it is suggested |
 | Copies of the running tile | One for each room you want it in |
 | Alert | When it finishes, or runs far longer than usual |
 | Varies while it runs | For heat pumps, air conditioners and EV chargers |
@@ -211,12 +213,15 @@ Then, under **Found, not set up yet**, press **Track** (or **Hide** if it isn't 
 | One outlet per appliance | On while running, with watts and energy | Matter |
 | Other appliances outlet | Everything not explained | Matter |
 | Home Meter | The whole house in the Energy view; with Solar, also energy sent back | Matter, Homebridge 2.5, iOS 27 |
-| Running tiles | A visual "it's running" tile | HomeKit |
+| Tap with the time left | A faucet tile that counts down the run, up to 4 hours. Added by itself for a washing machine or dishwasher | HomeKit |
+| Running tiles | A visual "it's running" tile for any appliance | HomeKit |
 | "Finished" sensor | On for 5 minutes after a run | HomeKit, Alerts on |
 | "Running long" sensor | On at twice the usual run and at least 30 minutes over | HomeKit, Alerts on |
 | Cheap Power Now | On in your cheapest hours, or with spare solar | HomeKit |
 | Clean Power Now | On in the grid's cleaner hours | HomeKit, Clean power on |
 | Over Budget | On while the bill is heading over budget | HomeKit |
+
+**The tap with the time left:** when you name a washing machine or dishwasher, untick it if you don't want it. For ones you already have, press the offer under **Next steps**. It can't start or stop the machine, and it only says "running" until the plugin has seen the cycle about twice.
 
 **Notifications:** turn on a sensor under **Settings → Notifications**, then in the Home app open that sensor's settings and switch its notifications on.
 
@@ -397,12 +402,13 @@ The whole-house total isn't affected. The recordings are from Germany and were u
 
 | Problem | Try |
 |---|---|
-| Page says the plugin isn't running | Press **Set up the plugin**, restart Homebridge, turn on the child bridge |
+| Page says the plugin isn't running | Press **Set up the plugin**, then restart Homebridge |
 | Meter not connected | Check the address, that it has no password, and that it's on the same network |
 | Nothing appears in Apple Home | Turn **Matter** on for the plugin's bridge, restart, add the bridge in the Home app |
 | Page says Matter didn't start | Another program is often using its port. Look for the Matter error in the Homebridge log, then restart |
 | Outlets say No Response | The Shelly can't be read: check it's on and at the same address |
-| No running tiles or alerts | Turn **HomeKit** on for the bridge; for alerts turn on **Alerts** |
+| No tap, running tiles or alerts | Turn **HomeKit** on for the bridge, and add it in the Home app with its HomeKit code too; for alerts turn on **Alerts** |
+| The tap shows no time | It hasn't learned that cycle yet, or the appliance's runs are too different |
 | Outlet shows no watts | Needs iOS 27; then **Edit → Refresh in Apple Home** |
 | No Home Meter | Needs Homebridge 2.5, Matter on, and **Publish the whole-home meter** ticked |
 | Use shows as "sent back" | Tick **It's fitted backwards** under Settings → Solar |
@@ -430,6 +436,8 @@ For help, check the Homebridge log first, then open an issue on GitHub. Remove a
 **Do Apple Home automations still work if I rename an appliance?** Renaming keeps the tile. **Forget** removes it, along with automations that use it.
 
 **Does it work in any country?** Yes. It reads the mains voltage from the Shelly and adjusts its guesses for 100–127 V or 220–240 V homes. The test recordings are all from a 230 V country, so guesses in 100–127 V homes are less proven.
+
+**Is it in my language?** The page is in English. Appliance names work in ten languages (see above), and the name you type is always the one shown.
 
 **Does Apple Home show my past usage?** No. The plugin's own page shows the history.
 
