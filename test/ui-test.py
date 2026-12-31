@@ -408,6 +408,9 @@ with sync_playwright() as p:
     rename('Dryer'); check('the tap added from Next steps', pg.input_value(f'{form} [data-f="status"]') == 'faucet')
     screenshot('tap-edit.png')
     pg.select_option(f'{form} [data-f="status"]', 'none'); pg.click(f'button[data-save="{wid}"]'); time.sleep(.8)
+    links = lambda box: pg.eval_on_selector_all(f'{box} a[target="_blank"][rel="noopener"]', 'x => x.map(a => a.href.split("homebridge-shelly-energy/")[1])')
+    check('help links at the bottom of the page', links('#foot') == ['wiki/User-Guide', 'wiki/Common-Errors', 'issues/new/choose'])
+    if pg.query_selector('#attention.warn'): check('and under Needs attention', links('#fixhelp') == ['wiki/User-Guide', 'wiki/Common-Errors'])
     if pg.query_selector('#todo [data-todogone]'):
         first = pg.get_attribute('#todo [data-todogone]', 'data-todogone'); pg.click(f'#todo [data-todogone="{first}"]'); time.sleep(.5)
         check('a to-do item dismissed with its ✕', not pg.query_selector(f'#todo [data-todogone="{first}"]'))

@@ -71,6 +71,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
 ### Setup
 
 - [Installation](https://github.com/homebridge-plugins/homebridge-shelly-energy/wiki/Installation)
+- [User Guide](https://github.com/homebridge-plugins/homebridge-shelly-energy/wiki/User-Guide)
 - [Configuration](https://github.com/homebridge-plugins/homebridge-shelly-energy/wiki/Configuration)
 - [Beta Version](https://github.com/homebridge-plugins/homebridge-shelly-energy/wiki/Beta-Version)
 - [Node Version](https://github.com/homebridge-plugins/homebridge-shelly-energy/wiki/Node-Version)
