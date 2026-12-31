@@ -165,11 +165,34 @@ Beside its watts, a running appliance shows what it's doing.
 
 Coffee makers, microwaves, heat pumps, TVs, 3D printers and robot vacuums have their own words too.
 
-- **It goes by the name and icon,** so call a washing machine a washing machine, not "Bosch". Names in German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Norwegian and Danish work too. In any other language, choose the icon.
+- **It goes by the name and icon,** so call a washing machine a washing machine, not "Bosch". Other languages work too: see [Names in your language](#names-in-your-language).
 - **The detail needs its own plug,** or a spare clamp on its circuit. One recognised from the whole house shows less, often one word such as Heating or Running.
 - **Spinning and defrosting are learned** from its first few runs.
 
 **Time left** shows once the plugin knows the cycle. A long pause, such as a dishwasher drying, no longer ends the run early. If your dishwasher dries quietly and then pumps out, it learns that ending after about three runs. No time is shown for appliances that don't run programmes, or whose runs are all different.
+
+### Names in your language
+
+Name an appliance in your own language and the plugin still knows what it is. The name always stays as you typed it.
+
+It knows appliance names in **English, German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Norwegian and Danish**.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/languages.png" alt="Appliances named in six languages" width="600">
+
+(The rooms in this picture are named after languages only to show which is which.)
+
+| You type | It's treated as | It can show |
+|---|---|---|
+| Geschirrspüler | Dishwasher | Heating, Washing, Drying, and a tap with the time left |
+| Lavadora | Washing machine | Heating, Washing, Spinning, and a tap with the time left |
+| Koelkast | Fridge | Cooling, Defrosting, Resting |
+| Kühlschranklicht | A light, not a fridge | On |
+
+- **There's no setting for it.** All ten languages work at once, so you can mix them.
+- **Nothing is sent online.** The word list is part of the plugin.
+- **Choose the icon yourself.** It isn't changed to match the name.
+- **It only says "Running"?** It may not know that word. Choose the matching icon, such as the washing machine, and it works the same. This is also the way for any other language.
+- **The page itself is in English,** including words such as Washing and Drying.
 
 ### Refine its guesses
 
@@ -437,7 +460,7 @@ For help, check the Homebridge log first, then open an issue on GitHub. Remove a
 
 **Does it work in any country?** Yes. It reads the mains voltage from the Shelly and adjusts its guesses for 100–127 V or 220–240 V homes. The test recordings are all from a 230 V country, so guesses in 100–127 V homes are less proven.
 
-**Is it in my language?** The page is in English. Appliance names work in ten languages (see above), and the name you type is always the one shown.
+**Is it in my language?** The page is in English. Appliance names work in ten languages: see [Names in your language](#names-in-your-language).
 
 **Does Apple Home show my past usage?** No. The plugin's own page shows the history.
 
