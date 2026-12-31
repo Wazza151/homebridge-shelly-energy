@@ -38,7 +38,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
   - forecasts the cost of each of the next seven days and shows how last week's forecast compared with what you used. Optionally it allows for the weather, using [Open-Meteo](https://open-meteo.com/) (off by default, free for non-commercial use)
   - can tell you in Apple Home when an appliance finishes or runs too long, and checks its figures against your power bill
   - keeps the extras in three groups you can switch on under Settings → Features: **Costs** (week ahead, weather, bill check, ways to save), **Alerts** (finished and running-too-long tiles) and **Advanced** (web page, recordings, recognition check). A new install starts with all three off. Solar and Clean power have switches of their own
-- No account and no cloud needed. Your readings stay on your home network, and the plugin only reads: it never switches anything. There are two exceptions to staying local, both off by default. With the weather on, the town you search for and its position (to about 10 km) go to Open-Meteo. With clean power on, your region and your own key go to Electricity Maps; the key is never shown again on the page or put in a backup. No readings are sent to either.
+- No account and no cloud needed. Your readings stay on your home network, and the plugin only reads: it never switches anything. There are two exceptions to staying local, both off by default. With the weather on, the town you search for and its position (to about 10 km) go to Open-Meteo. With clean power on, your region and your own key go to Electricity Maps; the key is never shown again on the page or put in the plugin's own backups. A full Homebridge backup holds all of the plugin's saved data, so it does include the key: keep those backups private. No readings are sent to either.
 - Everything is set up on the plugin's own page in the Homebridge UI. The same page can also be opened from a browser on your home network, behind a PIN, and can be set to view only.
 
 ### Prerequisites
@@ -65,6 +65,7 @@ Homebridge plugin that learns your appliances from a Shelly whole-house energy m
 ### Tips for Apple Home
 
 - If a new appliance doesn't appear after about 5 minutes, restart your home hub (Apple TV or HomePod).
+- **No Response** on an outlet or the home meter means the whole-house Shelly hasn't answered for more than about 90 seconds, so no old readings are shown. Check that it's on and connected to your network: they come back when it answers.
 - An outlet can look like a light and still show its watts: in the Home app, open its settings and choose **Show As**, then **Light**.
 - Uninstalling the plugin with the option to remove its data also unpairs its bridge from Apple Home, which loses the rooms and automations you set up. To keep them, leave that option off.
 
