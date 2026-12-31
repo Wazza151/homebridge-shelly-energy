@@ -393,7 +393,7 @@ Shows when the power on your grid makes the least CO₂, so you can run things t
 - **Some grids hardly change** through the day. It then says there's no better time to wait for.
 - **Cleaner isn't always cheaper.** The tips tell you when the two differ.
 - **The key is for personal, non-commercial use,** and covers one region.
-- **Your key stays private.** It isn't shown again on the page or put in backups. **Forget it** removes it.
+- **Your key stays private.** It isn't shown again on the page or put in the plugin's own backups. A full Homebridge backup does include it, so keep those private. **Forget it** removes it.
 
 ## 13. Web page
 
@@ -421,7 +421,7 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 
 **Gaps:** after a restart or Wi-Fi drop, the missed energy is filled in from the meter's own count. Gen2 and later meters also let it be placed in the right hours.
 
-**Backups:** Settings → Data → **Download a backup** or **Import a backup file**. The newest 10 are kept. A backup doesn't include the web PIN or the Electricity Maps key.
+**Backups:** Settings → Data → **Download a backup** or **Import a backup file**. The newest 10 are kept. A backup doesn't include the web PIN or the Electricity Maps key. A full Homebridge backup holds all of the plugin's saved data, so it includes the key: keep it private.
 
 **Recordings (Advanced):** **Record 24 hours** captures readings for checking recognition. **Check recognition** scores how often switches went to the right appliance, using your plugs as the answer key.
 
