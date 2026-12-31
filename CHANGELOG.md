@@ -19,7 +19,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: say what to do when a named Shelly is replaced, and take one added again as new
 - feat: clean power, what appliances are doing, and a home meter that survives restarts (#14) (@Wazza151)
 - chore(deps): dependency updates
-- fix: keep the same home meter over a restart when a Shelly has no count of the energy sent back, and say when there's no internet
+- fix: keep the home meter without an export count, and say when there's no internet (#15) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 
