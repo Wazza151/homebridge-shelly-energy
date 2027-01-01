@@ -22,21 +22,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - chore(github): use the default code scanning of github, without a workflow file
 - chore(deps): dependency updates
 - fix: recognise a cycle's heater more often, and count an easing switch-on once
-- feat: what it cost against the period before, last month in short, and what another plan would cost
-- feat: see whether a tip worked, and a tip when two big appliances run together in dear hours
-- feat: alerts for an appliance left on, and for a fridge or freezer that has stopped running
-- feat: record a week of readings, carried on after a restart
-- feat: compare with a usage file from the power company (New Zealand's EIEP 13A, Green Button or another CSV)
-- feat: say "Confident" only when the figures have earned it
-- feat: whether solar or a battery would pay off, from the home's own readings and a year of real sunshine
-- feat: lights for the Shelly, Matter and Apple Home, today's solar in At a glance, and notes tucked behind "More about this"
-- feat: an alert when too much is on at once, and your readings as a spreadsheet file
-- feat: a live picture of the house in At a glance, in place of the dial and the graph
-- feat: a shorter Today, with one Energy card in tabs, and Settings in the order they are set up
-- feat: the web page can show only Today and Energy, laid out for an iPad or Apple HomeView
-- feat: ways to save is a tab of the Energy card
-- feat: an appliance's icon follows its name as it is typed, and every table fits a phone
-- fix: many PINs sent at once no longer get past the limit on wrong ones, and less work to refresh the page and save
+- feat: savings in money, whether solar would pay, alerts for things left on, and a shorter page with a live picture of the house
 
 ## v1.1.2 (2026-12-28)
 
