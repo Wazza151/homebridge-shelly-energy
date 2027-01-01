@@ -140,7 +140,6 @@
 /* the Energy card */
 .ebars { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid rgba(128,128,128,.35); }
 .ebars i { flex: 1 1 0; min-width: 0; background: var(--accent, #673ab7); border-radius: 3px 3px 0 0; box-sizing: border-box; }
-.ebars i.before { background: transparent; border: 1.5px solid var(--accent, #673ab7); border-bottom: 0; }
 /* the cleaner hours: green is cleaner, faded is an estimate, a line on top is the hour it is now */
 .cbars { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid rgba(128,128,128,.35); padding-top: 6px; }
 .cbars i { flex: 1 1 0; min-width: 0; background: rgba(127,127,127,.8); border-radius: 3px 3px 0 0; }
@@ -153,7 +152,6 @@
 .ckey i.low { background: var(--ok, #1f9d63); } .ckey i.est { opacity: .5; } .ckey i.nowkey { height: 2px; background: currentColor; vertical-align: .3em; }
 .eaxis { display: flex; justify-content: space-between; font-size: var(--f1); opacity: .7; }
 .etotal { font-size: var(--f4); font-weight: 700; }
-.emeter { display: flex; flex-direction: column; margin-top: .8rem; }
 @media (max-width: 480px) { .he .barcol { display: none; } }
 
 /* ---------- the accent: the colour chosen in the Homebridge UI (it puts a class for it on this page's body) ---------- */
@@ -190,10 +188,9 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he #nowBox, .he #energyBox:has(> #summary:not(:empty)), .he #tips:not(:empty), .he #outcomes:not(:empty) {
   background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he #sec-today h6.sub2 { margin: 0 0 var(--s2); }
-/* the week grid is part of the Energy card, and folds away with it */
-.he #week:not(:empty) { margin-top: var(--s4); }
-.he .wkhead { display: block; margin-bottom: var(--s2); }
-.he #energyBox:has(> #summary > .foldh[aria-expanded="false"]) > #week { display: none; }
+/* the week grid, last month and the week ahead are parts of the Energy card, and fold away with it */
+.he #week:not(:empty), .he #lastMonth:not(:empty), .he #forecast:not(:empty) { margin-top: var(--s4); }
+.he #energyBox:has(> #summary > .foldh[aria-expanded="false"]) > :not(#summary) { display: none; }
 .he #sec-today h6.sub2:last-child { margin-bottom: 0; }
 .he .pr.wide { grid-template-columns: 1fr; gap: .2rem; }
 .he #sec-set .pr.wide td .form-control { width: 100%; min-width: 4.5rem; max-width: 9rem; box-sizing: border-box; }
@@ -244,15 +241,13 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he label.field { display: block; flex: 1; min-width: 9rem; margin: 0; }
 .he label.field > span { display: block; margin-bottom: .2rem; }
 .he label.field > .form-control { width: 100%; box-sizing: border-box; }
-/* Week ahead is a card on Today, like the others */
-.he #forecast:not(:empty), .he #lastMonth:not(:empty), .he #solar:not(:empty), .he #clean:not(:empty) { background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he .foldnote { font-size: var(--f1); font-weight: 400; }
 
 /* one font everywhere: the Homebridge UI's own (Bootstrap's system font stack), also in boxes, buttons and charts */
 .he { font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif); }
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
-.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #card-sunplan, .he:not(.nosolar) #card-sunplan, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
+.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #card-sunplan, .he:not(.nosolar) #card-sunplan, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean, .he.noalerts .galerts, .he.nosolar.noclean.nocosts .gsun { display: none !important; }
 .he .usebars { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-top: .6rem; }
 .he .usebars span { flex: 1 1 0; display: flex; align-items: flex-end; gap: 1px; height: 100%; min-width: 4px; }
 .he .usebars i { flex: 1 1 0; background: rgba(127,127,127,.7); border-radius: 2px 2px 0 0; }
@@ -312,3 +307,18 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he #houseSay { margin-bottom: var(--s3); } .he #running .running { justify-content: flex-start; }
 .he .hleaf path { fill: var(--ok); } .he .hleaf .vein { fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: 1.6; stroke-linecap: round; } .he [data-cleaner].now { color: var(--ok); font-weight: 600; }
 .he #running .pill { max-width: 100%; white-space: normal; }
+/* the Energy card: one tab at a time */
+.he .etabs { display: flex; margin-bottom: var(--s3); } .he .etabs .btn { flex: 1 1 0; min-width: 0; padding-left: .2rem; padding-right: .2rem; }
+.he #energyBox:not([data-tab="over"]) .eover, .he #energyBox:not([data-tab="appl"]) .eappl, .he #energyBox:is([data-tab="clean"], [data-tab="month"], [data-tab="ahead"]) .eperiod,
+.he #energyBox:not([data-tab="clean"]) > #clean, .he #energyBox:not([data-tab="over"]) > #week, .he #energyBox:not([data-tab="month"]) > #lastMonth, .he #energyBox:not([data-tab="ahead"]) > #forecast { display: none; }
+.he #energyBox[data-tab] > :is(#week, #lastMonth, #forecast) { margin-top: 0; }
+@media (max-width: 560px) { .he .etabs { flex-wrap: wrap; gap: 5px; } .he .etabs .btn.btn { flex: 1 1 30%; border-radius: 8px; border-left-width: 1px; } }
+/* last month as a picture */
+.he .lmrows { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: .45rem .7rem; align-items: center; margin-top: .6rem; }
+.he .lmrows > b { text-align: right; } .he .lmtrack { display: block; height: 1rem; }
+.he .lmtrack i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; } .he .lmtrack i.was { opacity: .4; }
+.he .lmhead { margin: 1.1rem 0 .4rem; } .he .ebars { height: 90px; } .he .ebars i { max-width: 9rem; } .he .ebars i { opacity: .55; } .he .ebars i.peak { opacity: 1; }
+.he .lmdiff .lmtrack { background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; background-blend-mode: normal; }
+.he .lmdiff .lmtrack i.up { margin-left: 50%; background: var(--warn); } .he .lmdiff .lmtrack i.down { margin-right: 50%; margin-left: auto; background: var(--ok); border-radius: 4px 0 0 4px; }
+/* getting started: a line until it's opened */
+.he .note.setup { padding-top: .35rem; padding-bottom: .35rem; } .he .setuph { background: none; border: 0; padding: .3rem 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }

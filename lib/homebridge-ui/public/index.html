@@ -12,11 +12,7 @@
     <div id="todo"></div>
     <div id="today"></div>
     <div id="nowBox" style="display:none"><div id="house"></div><div><div id="houseSay"></div><div id="running"></div></div></div>
-    <div id="solar"></div>
-    <div id="clean"></div>
-    <div id="energyBox"><div id="summary"></div><div id="week"></div></div>
-    <div id="lastMonth"></div>
-    <div id="forecast"></div>
+    <div id="energyBox" data-tab="over"><div id="summary"></div><div id="clean"></div><div id="week"></div><div id="lastMonth"></div><div id="forecast"></div></div>
     <div id="tips"></div>
     <div id="outcomes"></div>
   </div></details>
@@ -60,7 +56,7 @@
       <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
     </div>
-    <h5 class="setgrp">Home</h5>
+    <h5 class="setgrp">Your home</h5>
     <div class="card2" id="card-meter" data-savecard data-foldwrap="meter"><h6 class="foldh" data-fold="meter" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-house meter <span class="muted foldnote" id="meterNote" style="font-weight:400"></span></h6><div class="foldbody">
       <div class="psec"><div class="ph">Connection</div><div class="help pdesc">The Shelly EM on your main incoming supply. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Its IP address or .local name on your home network. Give it a fixed address in your router so it doesn't change. Which reading: the clamp on the main incoming supply, or all clamps added together.</div></details></div>
         <div class="pr"><label class="l" for="emHost">Address</label><div class="pc"><input class="form-control pwide" id="emHost" placeholder="192.168.1.50" autocomplete="off"></div></div>
@@ -71,6 +67,18 @@
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMeter">Save</button><span class="unsaved-note">Not saved yet</span><span id="meterMsg" class="muted"></span></div>
     </div></div>
+    <div class="card2" id="card-hw" data-foldwrap="hw"><h6 class="foldh" data-fold="hw" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Shellys and Matter devices <span class="muted foldnote" id="hwNote" style="font-weight:400;font-size:var(--f1)"></span></h6>
+      <div class="foldbody">
+      <p class="help" style="margin-top:0">The hardware this plugin reads, and whether it's connected.</p>
+      <div id="matterSys"></div>
+      <div class="filters" id="devFilters">
+        <input class="form-control" id="dq" type="search" placeholder="Search devices or addresses" autocomplete="off" spellcheck="false">
+        <select class="form-control" id="dshow"><option value="">Show all</option><option value="problem">Not connected</option><option value="shelly">Shellys</option><option value="matter">Matter devices</option></select>
+        <span class="count" id="dcount"></span></div>
+      <div id="dev"></div>
+      <div style="margin-top:.8rem"><button class="btn btn-outline-primary btn-sm" data-adddev>+ Add a device</button></div>
+    </div>
+    </div>
     <div class="card2" id="card-mtr" data-savecard data-foldwrap="mtr"><h6 class="foldh" data-fold="mtr" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-home meter in Apple Home <span class="muted foldnote" id="mtrNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="pdesc"><details class="more"><summary>More about this</summary><div>Shows the Shelly as the whole-home meter in Apple Home's Energy view. Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; its lifetime energy is kept. If Apple Home still shows the old name after you change it here, change it there too.</div></details></div>
         <div class="pr"><label class="l" for="mtrOn">On</label><div class="pc"><label><input type="checkbox" id="mtrOn"> Publish the whole-home meter</label></div></div>
@@ -79,14 +87,23 @@
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMtr">Save</button><span class="unsaved-note">Not saved yet</span><span id="mtrMsg" class="muted"></span></div>
     </div></div>
-    <div class="card2" id="card-notify" data-foldwrap="notify"><h6 class="foldh" data-fold="notify" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Notifications <span class="muted foldnote" id="notifyNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Each tick adds a sensor tile in Apple Home. In the Home app, open the tile's settings and turn on its notifications. "Finished" stays on for 5 minutes. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>"Running too long" turns on when a run reaches twice its usual length and at least 30 minutes over. Changes here are saved at once. The tiles need HomeKit on for this plugin's bridge.</div></details></div>
-        <div id="notify"></div>
-        <div id="notifyHouse" style="margin-top:.6rem"></div>
-      </div>
-    </div></div>
     <h5 class="setgrp">Costs</h5>
     <div class="card2" id="card-plan" data-savecard data-foldwrap="plan"><h6 class="foldh" data-fold="plan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Electricity plan <span class="muted foldnote" id="planNote" style="font-weight:400"></span></h6><div class="foldbody" id="plan"></div></div>
+    <div class="card2" id="card-bill" data-savecard data-foldwrap="bill"><h6 class="foldh" data-fold="bill" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Bill check <span class="muted foldnote" id="billNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Type in a bill to see how close the plugin came, using your electricity plan as it is now.</div>
+        <div class="pr"><label class="l" for="billFrom">First day</label><div class="pc"><input class="form-control pwide" id="billFrom" type="date"></div></div>
+        <div class="pr"><label class="l" for="billTo">Last day</label><div class="pc"><input class="form-control pwide" id="billTo" type="date"></div></div>
+        <div class="pr"><label class="l" for="billCost">Amount</label><div class="pc"><input class="form-control pnum" id="billCost" type="number" min="0" step="0.01"><span class="muted">charges for this period, with tax</span></div></div>
+        <div class="pr"><label class="l" for="billKwh">kWh used</label><div class="pc"><input class="form-control pnum" id="billKwh" type="number" min="0" step="0.1"><span class="muted">optional</span></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="addBill">Check this bill</button></div>
+      <div id="bills"></div>
+      <div class="psec" style="margin-top:1rem"><div class="ph">Usage file</div><div class="help pdesc">Compare day by day with your power company's own figures. Most let you download your usage as a CSV or Green Button file. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>New Zealand's standard file (EIEP 13A), Green Button, and most other CSVs with a date and kWh on each row. Hourly or half-hourly is best. Only the kWh for each day and hour is kept: the file isn't, nor any name, address or account number in it. Nothing is sent over the internet.</div></details></div>
+        <div class="gap"><label class="btn btn-outline-secondary btn-sm" style="margin:0">Choose a usage file…<input type="file" id="useFile" accept=".csv,.xml,.json,.txt,text/csv,text/xml,application/xml" hidden></label><span id="useMsg" class="muted"></span></div>
+        <div id="usePreview"></div>
+        <div id="useResult"></div>
+      </div>
+    </div></div>
     <div class="card2" id="card-trial" data-foldwrap="trial"><h6 class="foldh" data-fold="trial" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would another plan be cheaper? <span class="muted foldnote" id="trialNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody" id="trial"></div></div>
     <div class="card2" id="card-sunplan" data-savecard data-foldwrap="sunplan"><h6 class="foldh" data-fold="sunplan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would solar or a battery pay off? <span class="muted foldnote" id="spNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div id="spHow"></div>
@@ -114,20 +131,14 @@
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="spGo">Work it out</button><button class="btn btn-link btn-sm" id="spOff" style="display:none">Turn this off</button><span class="unsaved-note">Not saved yet</span><span id="spMsg" class="muted"></span></div>
       <div id="spOut"></div>
     </div></div>
-    <div class="card2" id="card-bill" data-savecard data-foldwrap="bill"><h6 class="foldh" data-fold="bill" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Bill check <span class="muted foldnote" id="billNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Type in a bill to see how close the plugin came, using your electricity plan as it is now.</div>
-        <div class="pr"><label class="l" for="billFrom">First day</label><div class="pc"><input class="form-control pwide" id="billFrom" type="date"></div></div>
-        <div class="pr"><label class="l" for="billTo">Last day</label><div class="pc"><input class="form-control pwide" id="billTo" type="date"></div></div>
-        <div class="pr"><label class="l" for="billCost">Amount</label><div class="pc"><input class="form-control pnum" id="billCost" type="number" min="0" step="0.01"><span class="muted">charges for this period, with tax</span></div></div>
-        <div class="pr"><label class="l" for="billKwh">kWh used</label><div class="pc"><input class="form-control pnum" id="billKwh" type="number" min="0" step="0.1"><span class="muted">optional</span></div></div>
+    <h5 class="setgrp gsun">Solar, weather and clean power</h5>
+    <div class="card2" id="card-solar" data-savecard data-foldwrap="solar"><h6 class="foldh" data-fold="solar" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Solar <span class="muted foldnote" id="solarNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Power going back to the grid is counted and credited. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>A clamp on the inverter's output also shows what the panels made and how much of it you used, and lets appliances be recognised while the sun is out. It must be the other clamp on the same meter. Without it, appliances switched while you're sending power back aren't seen.</div></details></div>
+        <div class="pr"><label class="l" for="solRate">Buy-back rate</label><div class="pc"><input class="form-control pnum" id="solRate" type="number" min="0" step="0.001"><span class="muted">per kWh sent back, as on your bill</span></div></div>
+        <div class="pr"><label class="l" for="solGen">Solar clamp</label><div class="pc"><select class="form-control pwide" id="solGen"></select></div></div>
+        <div class="pr"><label class="l" for="solFlip">Main clamp</label><div class="pc"><label><input type="checkbox" id="solFlip"> It's fitted backwards (use shows as sent back)</label></div></div>
       </div>
-      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="addBill">Check this bill</button></div>
-      <div id="bills"></div>
-      <div class="psec" style="margin-top:1rem"><div class="ph">Usage file</div><div class="help pdesc">Compare day by day with your power company's own figures. Most let you download your usage as a CSV or Green Button file. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>New Zealand's standard file (EIEP 13A), Green Button, and most other CSVs with a date and kWh on each row. Hourly or half-hourly is best. Only the kWh for each day and hour is kept: the file isn't, nor any name, address or account number in it. Nothing is sent over the internet.</div></details></div>
-        <div class="gap"><label class="btn btn-outline-secondary btn-sm" style="margin:0">Choose a usage file…<input type="file" id="useFile" accept=".csv,.xml,.json,.txt,text/csv,text/xml,application/xml" hidden></label><span id="useMsg" class="muted"></span></div>
-        <div id="usePreview"></div>
-        <div id="useResult"></div>
-      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveSolar">Save</button><span class="unsaved-note">Not saved yet</span></div>
     </div></div>
     <div class="card2" id="card-weather" data-savecard data-foldwrap="weather"><h6 class="foldh" data-fold="weather" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Weather for the forecast <span class="muted foldnote" id="wxNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Off unless you turn it on. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Daily temperatures (and, with a solar clamp, sunshine for tomorrow's solar) come from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, and then that town's position to about 10 km. It needs a couple of weeks of readings to learn how your use follows the weather. "Would solar or a battery pay off?" is separate, with its own town.</div></details></div>
@@ -136,14 +147,6 @@
         <div class="pr"><label class="l" for="wxOn">Weather</label><div class="pc"><label><input type="checkbox" id="wxOn"> Use it in the forecast</label></div></div>
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveWeather">Save</button><span class="unsaved-note">Not saved yet</span><span id="wxMsg" class="muted"></span></div>
-    </div></div>
-    <div class="card2" id="card-solar" data-savecard data-foldwrap="solar"><h6 class="foldh" data-fold="solar" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Solar <span class="muted foldnote" id="solarNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Power going back to the grid is counted and credited. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>A clamp on the inverter's output also shows what the panels made and how much of it you used, and lets appliances be recognised while the sun is out. It must be the other clamp on the same meter. Without it, appliances switched while you're sending power back aren't seen.</div></details></div>
-        <div class="pr"><label class="l" for="solRate">Buy-back rate</label><div class="pc"><input class="form-control pnum" id="solRate" type="number" min="0" step="0.001"><span class="muted">per kWh sent back, as on your bill</span></div></div>
-        <div class="pr"><label class="l" for="solGen">Solar clamp</label><div class="pc"><select class="form-control pwide" id="solGen"></select></div></div>
-        <div class="pr"><label class="l" for="solFlip">Main clamp</label><div class="pc"><label><input type="checkbox" id="solFlip"> It's fitted backwards (use shows as sent back)</label></div></div>
-      </div>
-      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveSolar">Save</button><span class="unsaved-note">Not saved yet</span></div>
     </div></div>
     <div class="card2" id="card-clean" data-savecard data-foldwrap="clean"><h6 class="foldh" data-fold="clean" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Clean power <span class="muted foldnote" id="czNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Shows when your grid's power is cleanest, and the CO₂ yours makes. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>The figures come from Electricity Maps with your own free key, for personal use at home. The plugin sends it only your region and that key, about three times an hour. A free key gives the hour you're in, for one region, and no forecast: the hours ahead are this plugin's own estimate, and need 3 days first.</div></details></div>
@@ -156,19 +159,13 @@
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveClean">Save</button><span class="unsaved-note">Not saved yet</span><span id="czMsg" class="muted"></span></div>
     </div></div>
-    <h5 class="setgrp">Devices</h5>
-    <div class="card2" id="card-hw" data-foldwrap="hw"><h6 class="foldh" data-fold="hw" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Shellys and Matter devices <span class="muted foldnote" id="hwNote" style="font-weight:400;font-size:var(--f1)"></span></h6>
-      <div class="foldbody">
-      <p class="help" style="margin-top:0">The hardware this plugin reads, and whether it's connected.</p>
-      <div id="matterSys"></div>
-      <div class="filters" id="devFilters">
-        <input class="form-control" id="dq" type="search" placeholder="Search devices or addresses" autocomplete="off" spellcheck="false">
-        <select class="form-control" id="dshow"><option value="">Show all</option><option value="problem">Not connected</option><option value="shelly">Shellys</option><option value="matter">Matter devices</option></select>
-        <span class="count" id="dcount"></span></div>
-      <div id="dev"></div>
-      <div style="margin-top:.8rem"><button class="btn btn-outline-primary btn-sm" data-adddev>+ Add a device</button></div>
-    </div>
-    </div>
+    <h5 class="setgrp galerts">Alerts</h5>
+    <div class="card2" id="card-notify" data-foldwrap="notify"><h6 class="foldh" data-fold="notify" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Notifications <span class="muted foldnote" id="notifyNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Each tick adds a sensor tile in Apple Home. In the Home app, open the tile's settings and turn on its notifications. "Finished" stays on for 5 minutes. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>"Running too long" turns on when a run reaches twice its usual length and at least 30 minutes over. Changes here are saved at once. The tiles need HomeKit on for this plugin's bridge.</div></details></div>
+        <div id="notify"></div>
+        <div id="notifyHouse" style="margin-top:.6rem"></div>
+      </div>
+    </div></div>
     <h5 class="setgrp">System</h5>
     <div class="card2" id="card-web" data-foldwrap="web"><h6 class="foldh" data-fold="web" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Web page <span class="muted foldnote" id="webNote" style="font-weight:400"></span></h6><div class="foldbody" id="webcard"></div></div>
     <div class="card2" data-foldwrap="data"><h6 class="foldh" data-fold="data" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Data <span class="muted foldnote" id="dataNote" style="font-weight:400"></span></h6><div class="foldbody"><div id="health"></div><div id="data"></div></div></div>

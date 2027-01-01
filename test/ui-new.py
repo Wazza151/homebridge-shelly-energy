@@ -65,7 +65,7 @@ with sync_playwright() as p:
     pg.click('#summary button[data-days="365"]'); pg.wait_for_function("document.querySelectorAll('#summary .ebars i').length === 12", timeout=20000)
     check('Year: a bar for each of 12 months', True)
     shot('#summary', 'year.png')
-    pg.click('#summary button[data-days="7"]'); pg.wait_for_function("document.querySelectorAll('#summary .ebars i').length === 7", timeout=10000)
+    pg.click('#summary button[data-days="7"]'); pg.click('#summary [data-etab="appl"]'); pg.wait_for_function("document.querySelectorAll('#summary .ebars i').length === 7", timeout=10000)
     check('Week: 7 bars, compared with the week before', 'vs last week' in pg.inner_text('#summary'))
     shot('#summary', 'week.png')
     page.set_viewport_size({'width': 390, 'height': 800}); time.sleep(1)

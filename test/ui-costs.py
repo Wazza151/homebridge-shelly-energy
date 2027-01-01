@@ -64,11 +64,27 @@ with sync_playwright() as p:
 
     # what it cost against the period before
     pg.click('#summary [data-days="7"]'); wait('#summary', 'Last 7 days')
-    pg.wait_for_function("/at today's prices|cost is about the same/.test(document.querySelector('#summary').textContent)", timeout=20000); shot('#summary', 'costs-energy.png')
+    pg.wait_for_selector('#summary .lmdiff', timeout=20000); shot('#summary', 'costs-energy.png')
+    check('Overview is the same picture as Last month: two bars, its days with the biggest named, and what changed', len(pg.query_selector_all('#summary .lmrows:not(.lmdiff) .lmtrack')) == 2 and len(pg.query_selector_all('#summary .ebars i')) == 7 and len(pg.query_selector_all('#summary .ebars i.peak')) == 1 and '$' in pg.inner_text('#summary .lmrows'))
+    for d, k in ((1, 'hour'), (30, 'day'), (182, 'month'), (365, 'month'), (7, 'day')): pg.click(f'#summary [data-days="{d}"]'); pg.wait_for_function("([d, k]) => document.querySelector(`#summary [data-days='${d}']`).classList.contains('btn-primary') && document.querySelector('#summary .lmhead')?.textContent.startsWith(`Each ${k}`)", arg=[str(d), k], timeout=20000); time.sleep(.5); shot('#energyBox', f'period-{d}.png')
+    check('and so is every other period', True)
+    def rows(d, n): pg.click(f'#summary [data-days="{d}"]'); pg.wait_for_function("([d, n]) => document.querySelector(`#summary [data-days='${d}']`).classList.contains('btn-primary') && document.querySelectorAll('#week .wk .d').length === n", arg=[str(d), n], timeout=20000)
+    rows(1, 1); rows(30, int(time.strftime('%d'))); pg.click('#summary [data-days="182"]'); pg.wait_for_function("document.querySelector('#week').textContent.includes('the average day in each month')", timeout=20000); rows(7, 7)
+    check('by hour: a row for today, for each day of a week or month, and for each month of a longer period', True)
     check('the last 7 days: what it cost more or less than the 7 before', 'less' in text('#summary') or 'more' in text('#summary') or 'about the same' in text('#summary'))
     # last month
-    wait('#lastMonth', 'Last month'); shot('#lastMonth', 'costs-month.png')
-    check('last month in short', 'Best tip now' in text('#lastMonth') and 'At today' in text('#lastMonth'))
+    wait('#energyBox #forecast', 'Week ahead'); check('Week ahead is in the Energy card, and is only its bars', len(pg.query_selector_all('#forecast .fbars > div')) >= 7 and not pg.query_selector('#forecast table') and 'than forecast' not in text('#forecast'))
+    shown = lambda: [i for i in ('.eover', '.eappl', '#week', '#lastMonth', '#forecast') if pg.is_visible(i)]
+    def etab(k): pg.click(f'#summary [data-etab="{k}"]'); time.sleep(.6)
+    check('Energy opens on its Overview, with the hours under it', shown() == ['.eover', '#week'])
+    got = {}
+    for k in ('appl', 'month', 'ahead'): etab(k); got[k] = shown(); shot('#energyBox', f'costs-tab-{k}.png')
+    check(f'each tab shows its own part {got}', got == {'appl': ['.eappl'], 'month': ['#lastMonth'], 'ahead': ['#forecast']})
+    time.sleep(4); check('and it stays there when the card is drawn again', shown() == ['#forecast'])
+    pg.click('#summary .foldh'); time.sleep(2); check('Energy folds away with everything in it', shown() == [])
+    pg.click('#summary .foldh'); time.sleep(2); check('and opens again where it was', shown() == ['#forecast'])
+    etab('month'); wait('#lastMonth', 'Last month'); shot('#lastMonth', 'costs-month.png')
+    check('last month as a picture: against the month before, each day, and what changed', len(pg.query_selector_all('#lastMonth .lmrows:not(.lmdiff) .lmtrack')) == 2 and len(pg.query_selector_all('#lastMonth .ebars i')) >= 28 and len(pg.query_selector_all('#lastMonth .lmdiff .lmtrack')) >= 1 and 'At today' in text('#lastMonth'))
 
     # tips
     wait('#tips', 'run together'); pg.evaluate("document.querySelector('[data-tipsmore]')?.click()"); time.sleep(.5)
