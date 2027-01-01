@@ -20,6 +20,7 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
     (GRILLPLATS mirror rule, pairing, reconnecting after a restart, controller restarts).
   - `tiles.test.js`: Matter outlets and HAP tiles against `test/fake-homebridge.js` (identities, copies, Cheap Power Now,
     never removing tiles this plugin didn't publish).
+  - `overload.test.js`, `readings-csv.test.js`: too much on at once, and the spreadsheet file.
   - `apple-home.test.js`: whether Apple Home has added the bridge, from made-up Homebridge records.
   - `discover.test.js`: Find Shellys: which addresses are asked (home network only), each kind of Shelly found, .local names.
   - `programmes.test.js`: appliances on their own plug: long pauses, starts, finishing, time left and what they're doing.

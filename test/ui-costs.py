@@ -48,6 +48,20 @@ with sync_playwright() as p:
     for h in pg.query_selector_all('#sec-set [data-foldwrap].folded > .foldh'):
         if h.is_visible(): h.click()
 
+    # too much on at once, and the spreadsheet file
+    pg.fill('#overKw', '0.5'); pg.press('#overKw', 'Tab'); wait('#notifyHouse', 'Too much on at once'); time.sleep(1)
+    check('a limit for the whole house', pg.input_value('#overKw') == '0.5')
+    pg.fill('#overKw', ''); pg.press('#overKw', 'Tab'); time.sleep(1); check('and off again', pg.input_value('#overKw') == '')
+    # opened by itself: the test's frame blocks downloads, as older Homebridge UIs do
+    own = page.context.browser.new_page(); own.goto(f'http://127.0.0.1:{port}/inner'); own.wait_for_selector('#gauge .gval', timeout=15000)
+    own.evaluate("document.querySelector('#sec-set').open = true"); time.sleep(1.5)
+    if not own.is_visible('[data-csv="day"]'): own.click('[data-fold="data"]'); time.sleep(.5)
+    for by in ('day', 'hour'):
+        with own.expect_download(timeout=15000) as d: own.click(f'[data-csv="{by}"]')
+        got = open(d.value.path(), encoding='utf-8-sig', newline='').read().split('\r\n')
+        check(f'a spreadsheet by {by}', d.value.suggested_filename.startswith(f'shelly-energy-by-{by}-') and got[0].startswith('Date') and 'Whole house (kWh)' in got[0] and len(got) > (25 if by == 'day' else 500))
+    own.close()
+
     # what it cost against the period before
     pg.click('#summary [data-days="7"]'); wait('#summary', 'Last 7 days')
     pg.wait_for_function("/at today's prices|cost is about the same/.test(document.querySelector('#summary').textContent)", timeout=20000); shot('#summary', 'costs-energy.png')

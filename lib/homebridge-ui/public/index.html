@@ -55,7 +55,7 @@
       <p class="help" style="margin-top:0">Switch on what you want. Turning one off hides it and keeps its settings. Saved at once.</p>
       <!-- in alphabetical order: put a new one in its place (checked in homebridge-ui/more.test.js) -->
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
-      <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on" and "not running" tiles in Apple Home; turning this off removes them</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on", "not running" and "too much on" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk"><input type="checkbox" id="fClean" data-feature="clean"> <span><b>Clean power</b> <span class="muted">· when your grid is cleanest, and the CO₂ yours makes; needs a free key</span></span></label>
       <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
@@ -82,6 +82,7 @@
     <div class="card2" id="card-notify" data-foldwrap="notify"><h6 class="foldh" data-fold="notify" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Notifications <span class="muted foldnote" id="notifyNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Each tick adds a sensor tile in Apple Home. In the Home app, open the tile's settings and turn on its notifications. "Finished" stays on for 5 minutes. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>"Running too long" turns on when a run reaches twice its usual length and at least 30 minutes over. Changes here are saved at once. The tiles need HomeKit on for this plugin's bridge.</div></details></div>
         <div id="notify"></div>
+        <div id="notifyHouse" style="margin-top:.6rem"></div>
       </div>
     </div></div>
     <h5 class="setgrp">Costs</h5>
