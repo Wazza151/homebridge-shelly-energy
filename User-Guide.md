@@ -1,8 +1,8 @@
-# Shelly Home Energy: user guide
+## User Guide
 
-A guide for new users of `@homebridge-plugins/homebridge-shelly-energy`.
+A guide for new users of this plugin, written by [@Wazza151](https://github.com/Wazza151), who created it.
 
-> Written for **v1.2.0 (pending release)**. Some features here are not in earlier versions. Screenshots use made-up data.
+> This guide is for `v1.2.0` and above. Earlier versions don't have all of these features. The screenshots use made-up data.
 
 ## Contents
 
@@ -28,7 +28,7 @@ A guide for new users of `@homebridge-plugins/homebridge-shelly-energy`.
 
 ## 1. What it does
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/what-it-does.png" alt="The plugin reads your meter and plugs, works out what's on, what it's doing, the time left, energy and cost, and shows it in Apple Home and on its own page" width="700">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/what-it-does.png" alt="The plugin reads your meter and plugs, works out what's on, what it's doing, the time left, energy and cost, and shows it in Apple Home and on its own page" width="700">
 
 Costs, alerts, solar and clean power are optional and start switched off: see [Feature switches](#9-feature-switches).
 
@@ -71,7 +71,7 @@ Have the meter fitted by a qualified electrician. Give it a fixed IP address in 
    - **Address:** the meter's IP address or `.local` name, for example `192.168.1.50`.
    - **Which reading:** the clamp on your main incoming supply, or all clamps added together.
    - **Smallest step:** leave at 40 W to begin with. Lower finds more, but picks up more noise.
-6. Press **Save**. The line at the top of the page should show the meter connected.
+6. Press **Save**. The **Shelly** light at the top of the page should turn green.
 
 To turn Matter or HomeKit off or on later: Plugins tab → the plugin's **⋮** menu → **Child Bridge Config**. An install from before version 1.2 keeps the settings it had.
 
@@ -81,27 +81,51 @@ The **Save** at the bottom of the Homebridge window is greyed out while the plug
 
 ## 4. Finding your way around
 
+Along the top are three lights:
+
+| Light | Green | Amber | Red |
+|---|---|---|---|
+| **Shelly** | Readings are coming in | Connecting | It isn't answering |
+| **Matter** | On for this plugin's bridge | | Off, or it didn't start |
+| **Apple Home** | Apple Home has added this plugin's bridge | Only the HomeKit side is added, or it can't tell yet | Not added yet |
+
+Hold the pointer over **Apple Home** to see why. The same light is on **Settings → Whole-home meter in Apple Home**. It comes from Homebridge's own record of which apps have added the bridge, and follows it within about 10 seconds. It can't tell whether your home hub is switched off.
+
+**ⓘ More about this** opens a longer note wherever you see it.
+
 The page has three sections.
 
 | Section | What's in it |
 |---|---|
-| **Today** | Things needing attention, getting started list, today's figures, live power, cleaner hours, energy history, week ahead, ways to save |
+| **Today** | Things needing attention, getting started list, today's figures, live power, energy (with cleaner hours, the week ahead and ways to save) |
 | **Appliances** | Add a device, Learn an appliance, Refine its guesses, things found but not set up, your appliances |
-| **Settings** | Feature switches, then Home, Costs, Devices and System |
+| **Settings** | Feature switches, then Your home, Costs, Solar, weather and clean power, Alerts, and System |
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/today-top.png" alt="Today section" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/at-a-glance.png" alt="At a glance: cost today, this month so far, and a live picture of the house" width="600">
 
 **Today** includes:
 - **Needs attention** and **Next steps:** tap a line to go to it, or ✕ to dismiss it.
-- **Figures:** cost and kWh today, this month so far, "always on" power and what's unexplained now.
-- **Power today:** a live dial and graph, with yesterday for comparison.
-- **Cleaner hours today:** with Clean power on ([section 12](#12-clean-power)).
-- **Energy:** Day, Week, Month, 6 months or Year. **Where it went** can be shown by appliance, by room, or as a flow diagram.
-- **Last 7 days by hour:** darker squares mean more use or cost.
+- **Figures:** cost and kWh today, this month so far, "always on" power and what's unexplained now. With Solar on, also what your panels made today, or what went back to the grid if there's no clamp on the inverter.
+- **Your house right now:** a live picture, in At a glance.
+  - The dots move the way the power is going. A thicker line means more power.
+  - Green is from your panels, amber is power sent back, and your theme's colour is power you buy.
+  - A sentence says what's happening, such as "The sun is covering about 32%". Today's peak is under it.
+  - With Clean power on, a leaf on the pole means the grid is in one of its cleaner hours. Tap the line beside the house to see them.
+  - With Solar on, it also gives the best time to run things, and tomorrow's solar once the weather is on.
+  - With solar but no clamp on it, the picture can't tell what your panels make.
+  - A battery isn't shown, because the plugin can't read one yet.
+- **Energy**, with a tab for each part:
+  - **Overview:** a Day, Week, Month, 6 months or Year, beside the one before, with a bar for each hour, day or month, and which appliances went up (amber) or down (green).
+  - **By hour**, under it: darker squares mean more use or cost. It has a row for each day, or for 6 months and a year, a row for each month's average day.
+  - **Appliances:** where it went, by appliance, by room, or as a flow diagram.
+  - **Cleaner hours:** with Clean power on ([section 12](#12-clean-power)).
+  - **Week ahead** and **Ways to save:** with Costs on.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/energy.png" alt="The Energy card: a week beside the week before, each day, what changed, and the hours" width="600">
 
 ## 5. Your first two weeks
 
-The **Getting started** list on the Today section tracks these for you.
+The **Getting started** list on the Today section tracks these for you. Once you have figures it's one line: tap **Show** to open it.
 
 **Day 1**
 1. Connect the meter.
@@ -123,7 +147,7 @@ The **Getting started** list on the Today section tracks these for you.
 
 ## 6. Appliances
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/flow/appliances.png" alt="Appliances section" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/appliances.png" alt="Appliances section" width="600">
 
 ### Teach one (Learn an appliance)
 
@@ -138,7 +162,7 @@ One cycle is enough: a drum that turns differently each time no longer stops it 
 
 An appliance taught by a whole cycle is recognised after it finishes. It has no live watts and no outlet in Apple Home, but it can have a "Finished" alert.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/flow/learn.png" alt="Learn an appliance" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/learn.png" alt="Learn an appliance: the icon appears as the name is typed" width="600">
 
 ### Name a repeating step
 
@@ -152,7 +176,7 @@ Include **kettle**, **toaster**, **microwave**, **oven**, **dryer** or **jug** i
 
 Beside its watts, a running appliance shows what it's doing.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/appliances-doing.png" alt="Appliances showing what they are doing" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/appliances-doing.png" alt="Appliances showing what they are doing" width="600">
 
 | Appliance | What it can show |
 |---|---|
@@ -181,8 +205,6 @@ Name an appliance in your own language and the plugin still knows what it is. Th
 
 It knows appliance names in **English, German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Norwegian and Danish**.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/languages.png" alt="Appliances named in six languages" width="600">
-
 (The rooms in this picture are named after languages only to show which is which.)
 
 | You type | It's treated as | It can show |
@@ -194,7 +216,7 @@ It knows appliance names in **English, German, French, Spanish, Italian, Dutch, 
 
 - **There's no setting for it.** All ten languages work at once, so you can mix them.
 - **Nothing is sent online.** The word list is part of the plugin.
-- **Choose the icon yourself.** It isn't changed to match the name.
+- **The icon follows the name.** With Icon on **Automatic**, the picture appears as you type: "ket" is enough for a kettle. Choose one yourself and it stays as chosen.
 - **It only says "Running"?** It may not know that word. Choose the matching icon, such as the washing machine, and it works the same. This is also the way for any other language.
 - **The page itself is in English,** including words such as Washing and Drying.
 
@@ -239,7 +261,7 @@ Then, under **Found, not set up yet**, press **Track** (or **Hide** if it isn't 
 
 The plugin sends your energy to Apple Home's **Energy view**, so you can see the whole house and each appliance there.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/energy-flow.png" alt="How energy goes from your meter and plugs, through the plugin, into Apple Home" width="800">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/energy-flow.png" alt="How energy goes from your meter and plugs, through the plugin, into Apple Home" width="800">
 
 | In the Energy view | What it means |
 |---|---|
@@ -274,6 +296,8 @@ The plugin sends your energy to Apple Home's **Energy view**, so you can see the
 | Running tiles | A visual "it's running" tile for any appliance | HomeKit |
 | "Finished" sensor | On for 5 minutes after a run | HomeKit, Alerts on |
 | "Running long" sensor | On at twice the usual run and at least 30 minutes over | HomeKit, Alerts on |
+| "Left on" sensor | On when an appliance has been on past the minutes you set | HomeKit, Alerts on |
+| "Not running" sensor | On when a fridge or freezer on its own plug has been quiet far too long | HomeKit, Alerts on |
 | Cheap Power Now | On in your cheapest hours, or with spare solar | HomeKit |
 | Clean Power Now | On in the grid's cleaner hours | HomeKit, Clean power on |
 | Over Budget | On while the bill is heading over budget | HomeKit |
@@ -284,6 +308,13 @@ The plugin sends your energy to Apple Home's **Energy view**, so you can see the
 
 A "Finished" alert waits five quiet minutes, so an oven or heater clicking on and off doesn't notify you repeatedly. Kettle, toaster and microwave alerts are immediate.
 
+**Left on past a set time:** type the minutes beside an appliance under **Settings → Notifications**, such as 45 for an iron. Short pauses, like an iron's thermostat clicking, count as the same use. It's a reminder, not a safety device, and most reliable for an appliance on its own plug.
+
+**Fridge or freezer not running:** only for one measured by its own plug.
+- It watches for a week first, to learn how long the fridge rests. It then warns after three times its longest rest, and never sooner than 3 hours.
+- If the plug can't be read, it can't tell, so the tile shows as not active instead of guessing.
+- It doesn't measure the temperature.
+
 **If the Shelly can't be read,** outlets show no watts after about 15 seconds and **No Response** after about 90, rather than old readings. They come back when it answers.
 
 **Tips**
@@ -293,19 +324,25 @@ A "Finished" alert waits five quiet minutes, so an oven or heater clicking on an
 
 **Automations:** Cheap Power Now and Clean Power Now can start your own automations, for example a plug or a scene. The plugin itself switches nothing.
 
+### Too much on at once
+
+Under **Settings → Notifications**, type a limit in kW for the whole house. A **Too Much On** tile turns on in Apple Home once the house has stayed above it for 30 seconds, so a kettle starting doesn't set it off. It turns off once the house has been well under the limit for as long. Homebridge's log says what was using the most.
+
+With solar but no clamp on the inverter, it only sees what you buy, not the solar you use on top. It's an early warning only: it can't switch anything off or stand in for a breaker.
+
 ## 9. Feature switches
 
 **Settings → Features.** A new install starts with all five off. Turning one off hides it and keeps its settings.
 
 | Switch | Adds |
 |---|---|
-| **Costs** | Week ahead, weather, bill check, ways to save |
-| **Alerts** | "Finished" and "running too long" tiles |
 | **Advanced** | Web page, recordings, recognition check |
-| **Solar** | Power sent back, buy-back credit, self-use |
+| **Alerts** | "Finished", "running too long", "left on", "not running" and "too much on" tiles |
 | **Clean power** | The grid's cleaner hours, the CO₂ your power makes |
+| **Costs** | Week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save |
+| **Solar** | Power sent back, buy-back credit, self-use |
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/features.png" alt="The Features switches" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/features.png" alt="The Features switches" width="600">
 
 ## 10. Costs
 
@@ -317,21 +354,95 @@ A "Finished" alert waits five quiet minutes, so an oven or heater clicking on an
 - **Starts on day:** the day your bill period begins.
 - **Budget:** optional, per bill.
 
+### What it cost against last time
+
+With a plan set, the **Energy** card also says how much more or less a period cost than the one before it. Both are worked out at today's prices, with daily charges. It shows only when both have the same number of days of readings (6 months and a year may differ by a few).
+
+### Would another plan be cheaper?
+
+**Settings → Would another plan be cheaper?** Type in another company's prices and press **Compare**. It prices your own last 30 days on both plans, and your last 12 months once there are about 11 months of readings.
+
+- Nothing is looked up online, and your own plan isn't changed.
+- Days without readings are left out of both, and it says how many were used.
+- Exit fees, joining credits and price rises aren't counted.
+- If you switch, press **I've switched: make this my plan**. Your old plan is kept there, so you can go back.
+
 ### Week ahead
 
-A forecast of kWh and cost for the next seven days, once it has 14 days of readings. It also compares last week's forecast with what you used.
+A tab of the **Energy** card: a forecast of kWh and cost for the next seven days, once it has 14 days of readings. Under it, **How close was the last forecast?** sets the seven days just gone beside what had been forecast for them.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/week-ahead.png" alt="Week ahead, with last week's forecast beside what was used" width="600">
+
+### Would solar or a battery pay off? (optional, off by default)
+
+For a home without panels. Turn on **Costs**, then open **Settings → Would solar or a battery pay off?** The picture at the top shows how solar works.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/solar-or-battery.png" alt="Whether solar or a battery would pay off" width="600">
+
+1. Type your town, press **Find** and choose the place.
+2. Choose which way your roof faces and its slope, if you know them. Otherwise leave **Best for your town**.
+3. Say how power sent back counts, and your buy-back rate.
+4. If you have a quote, type its size in kW, its price and any rebate. Do the same for a battery if you're thinking of one.
+5. Press **Work it out**.
+
+**It doesn't need the weather setting.** This card and **Weather for the forecast** both use Open-Meteo, but each is turned on and off by itself:
+
+| | Weather for the forecast | Would solar or a battery pay off? |
+| --- | --- | --- |
+| How to turn it on | Tick **Use it in the forecast** and save | Press **Work it out** |
+| How to turn it off | Untick it and save | Press **Turn this off** |
+| What it gets | Recent and coming daily temperatures | The last 12 months of sunshine |
+| What it's for | The week ahead and "Did it work?" | The solar and battery figures |
+
+If you've already chosen a town for the weather, it's filled in here for you, and you can change it. Nothing is sent to Open-Meteo until you press **Find**, or turn one of them on.
+
+It takes the last year's real sunshine for your town and sets it beside what your home used in each hour, at the prices in your electricity plan. It doesn't look up live prices. You'll see:
+
+- how much 3, 5 and 8 kW of panels would make, how much of that you'd use, and what you'd save a year
+- how many years your quote would take to pay for itself, and the battery on its own
+- an average day, hour by hour: power from your panels, from the battery, still bought, and sent back. Switch between the whole year, the sunniest month and the dullest.
+
+Good to know:
+
+- It needs 7 days of readings. With less than about 11 months it's marked **Rough**, because your use changes with the seasons.
+- The answers are ranges, because nobody can know exactly. Shade, price rises, loans, upkeep, limits on sending power back and panels ageing aren't counted. Neither is charging a battery with cheap night power.
+- It works anywhere in the world. For shade and local prices, it links to a calculator for your country.
+- The sunshine comes from Open-Meteo, a free outside service, and always covers the last 12 months. If it stops, the card and the Homebridge log say so, and the rest of the plugin carries on.
+- If it says **Check the clock**, the computer Homebridge runs on is set to another time zone.
+- This is a guide, not financial advice.
 
 ### Weather (optional, off by default)
 
-**Settings → Weather for the forecast:** enter your town, press **Find**, choose the place, tick **Use it in the forecast** and save. It takes a couple of weeks to learn how your use follows the weather. Data comes from [Open-Meteo](https://open-meteo.com/), which is free for non-commercial use.
+**Settings → Weather for the forecast:** enter your town, press **Find**, choose the place, tick **Use it in the forecast** and save. It takes a couple of weeks to learn how your use follows the weather. Data comes from [Open-Meteo](https://open-meteo.com/), which is free for non-commercial use. This is separate from **Would solar or a battery pay off?**, which has its own town and its own off switch.
 
 ### Bill check
 
 Enter a bill's first and last day, its amount and (optionally) kWh. The plugin shows how close its own figure came, using your current plan.
 
+**Usage file.** You can also compare day by day with your power company's own figures. Most companies let you download your usage.
+
+1. Under **Settings → Bill check**, press **Choose a usage file**.
+2. Check what it found. For a file it doesn't know, choose which column is the date and which is the kWh.
+3. Press **Compare with the plugin**.
+
+- It reads New Zealand's standard file (EIEP 13A), Green Button, and most CSVs with a date and kWh on each row. Half-hourly is best: it can then say at what time of day the two disagree.
+- Excel files and zips need saving as CSV, or unzipping, first.
+- Only the kWh for each day and hour is kept. The file isn't, nor any name, address or account number in it.
+- Days with more than half an hour of readings missing are left out.
+- When you then enter a bill, its kWh fills in from the file.
+
 ### Ways to save
 
-Tips from your own readings, such as running an appliance in cheaper hours, or your "always on" power. ✕ hides a tip.
+A tab of the **Energy** card.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/ways-to-save.png" alt="Tips with the likely saving for each" width="600">
+
+Tips from your own readings, such as running an appliance in cheaper hours, two big appliances often on together in dear hours, or your "always on" power. ✕ hides a tip.
+
+**Did it work?** After acting on a tip, press **I've done this**. The plugin then sets the days after against the days before.
+- It needs two weeks of readings on each side, and uses up to four.
+- It says **No clear change yet** when the difference is within the usual ups and downs.
+- With the weather turned on, a colder or warmer spell is allowed for. Otherwise it says it isn't.
 
 ## 11. Solar
 
@@ -349,13 +460,15 @@ Turn on **Settings → Features → Solar**, then open **Settings → Solar**.
 | What the panels made, how much you used | No | Yes |
 | Best hours to run things | From power sent back | Yes |
 | Appliances recognised while sending power back | No | Yes |
-| Solar in the flow diagram and graph | Sent back only | Yes |
+| Solar in the flow diagram and house picture | Sent back only | Yes |
 | Tomorrow's solar (needs weather on) | No | Yes, after 7 days |
 | "What solar could save you" (needs Costs and weather) | No | Yes |
 
 A solar clamp is strongly recommended if you want appliance figures during the day.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/flow/solar-today.png" alt="Today with solar" width="600">
+**Where to see it:** solar made today is in At a glance, and the best time to run things is beside the house. Power sent back and bought is on the **Overview** tab of the **Energy** card.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/with-solar.png" alt="At a glance with solar" width="600">
 
 **Cheap Power Now with solar:** it turns on after about 500 W has been going back for 2 minutes, and off after you've drawn more than 200 W from the grid for 5 minutes.
 
@@ -363,7 +476,7 @@ A solar clamp is strongly recommended if you want appliance figures during the d
 
 Shows when the power on your grid makes the least CO₂, so you can run things then. It's off by default and needs a free key.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/cleaner-hours.png" alt="Cleaner hours today" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/cleaner-hours.png" alt="Cleaner hours today" width="600">
 
 ### Set it up
 
@@ -374,7 +487,7 @@ Shows when the power on your grid makes the least CO₂, so you can run things t
 5. Type your country, press **Find**, and choose the region shown beside your key.
 6. Paste the key. Tick **Clean Power Now** if you want the Apple Home tile, then **Save**.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/pr-images/clean/clean-power-settings.png" alt="Clean power settings" width="600">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/clean-power-settings.png" alt="Clean power settings" width="600">
 
 ### What you get
 
@@ -407,7 +520,21 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 - **View only** is on by default, and recommended for family.
 - A sign-in lasts 30 days. Five wrong PINs make that device wait 10 minutes.
 - It is for your home network only. Don't forward the port to the internet.
-- Set `webPort` in the plugin config to change the port (0 turns the page off).
+
+### On a wall screen: iPad or Apple HomeView
+
+1. Under **Settings → Web page**, set **Show** to **Today and Energy only**. Every browser that's signed in then shows only today's figures, the house and Energy, and can't change anything.
+2. Tick **Keep the screen on** if the device is plugged in.
+3. On the device, open the address in Safari, accept the certificate and type your PIN.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/wall-ipad.png" alt="Today and Energy side by side on an iPad" width="700">
+
+- It sizes itself: side by side on an iPad turned sideways, and the figures and house on one screen on a HomeView.
+- It updates by itself every few seconds.
+- You'll need to type the PIN again every 30 days.
+- **Keep the screen on** depends on the device. On an iPad you can also use **Settings → Display & Brightness → Auto-Lock → Never**. A HomeView may go back to its own home screen.
+
+**Changing the port:** set `webPort` in the plugin config to change the port (0 turns the page off).
 
 ## 14. Your data
 
@@ -415,6 +542,7 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 
 **What leaves your home:** nothing, unless you turn on one of these. Your readings are never sent.
 - **Weather:** the town you search for, and its position to about 10 km, go to Open-Meteo.
+- **Would solar or a battery pay off?** The town you search for, its position to about 10 km, and your roof's slope and direction go to Open-Meteo. Your readings don't.
 - **Clean power:** your region and your key go to Electricity Maps.
 
 **Saving:** readings are saved every few minutes, and changes you make within half a minute. Copies up to a day old are kept in case a file is damaged.
@@ -423,7 +551,13 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 
 **Backups:** Settings → Data → **Download a backup** or **Import a backup file**. The newest 10 are kept. A backup doesn't include the web PIN or the Electricity Maps key. A full Homebridge backup holds all of the plugin's saved data, so it includes the key: keep it private.
 
-**Recordings (Advanced):** **Record 24 hours** captures readings for checking recognition. **Check recognition** scores how often switches went to the right appliance, using your plugs as the answer key.
+**Recordings (Advanced):** **Record 24 hours** or **Record 7 days** captures readings for checking recognition. A recording carries on after Homebridge restarts, with the gap marked; a power cut loses at most the last 5 minutes. A week takes about 9 MB. **Check recognition** scores how often switches went to the right appliance, using your plugs as the answer key.
+
+### Your readings as a spreadsheet
+
+**Settings → Data → Spreadsheet** saves a CSV file for Excel, Numbers or Google Sheets, **by day** or **by hour**. It has a column for each appliance, one for everything else, and the cost of the energy at the prices in your electricity plan now. Anything that wasn't read is left empty. If nothing downloads from the Homebridge UI, use the plugin's [web page](#13-web-page).
+
+Anyone you give the file to can see when people are at home and when they're away.
 
 ## 15. Getting better accuracy
 
@@ -439,6 +573,17 @@ The same page in any browser on your home network. Turn on **Advanced**, then **
 - **Similar wattages** (for example a coffee maker and a cooktop) can be swapped.
 - **Microwaves** switch on and off as they cook, and tend to read low.
 - **Very small loads** below the smallest step aren't seen.
+
+**How sure it is.** Open an appliance's **Edit** panel to see one of these. The shares are from our tests, for energy within 30% of the truth.
+
+| It says | What it means | In our tests |
+|---|---|---|
+| **Exact** | Measured by its own plug or device | Exact |
+| **Confident** | Recognised from the house meter, for at least a week, with nothing else like it | About 3 in 4 |
+| **Rough figure** | A machine known by its whole cycle, such as a dishwasher | About 6 in 10 |
+| **Not sure yet** | Too new, too like another appliance, or its runs are hard to follow. It says why | About 1 in 3 |
+
+Some appliances stay at **Not sure yet** without a plug, such as a kettle the same size as a dishwasher's heater. That's normal.
 
 **What to expect.** In a 13-week test built from recordings of real appliances, energy shown as a share of what each really used (100% is perfect):
 
