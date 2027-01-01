@@ -178,6 +178,7 @@ export function fakeApi({ storage, configPath, matter = true, hap = true } = {})
     user: {
       storagePath: () => storage,
       configPath: () => configPath,
+      persistPath: () => `${storage}/persist`,
     },
     hap: hap
       ? { uuid, Service, Characteristic }

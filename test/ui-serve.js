@@ -262,6 +262,28 @@ if (fresh) {
   config = []
 }
 const api = fakeApi({ storage: dir, configPath: cfgPath })
+api.matter.deviceTypes.ElectricalMeter = 'ElectricalMeter' // Homebridge 2.5: the whole-home meter
+// who has added the plugin's bridge, as Homebridge records it. /pairing?matter=4937&homekit=1 changes it (4937 is Apple Home)
+function pairing(matter, homekit) {
+  const put = (file, o) => {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, JSON.stringify(o))
+  }
+  put(path.join(dir, 'matter', '0E0000000002', 'commissioning.json'), {
+    commissioned: !!matter,
+    fabrics: matter
+      ? [
+          { rootVendorId: matter },
+        ]
+      : [],
+  })
+  put(path.join(dir, 'persist', 'AccessoryInfo.0E0000000002.json'), {
+    pairedClients: homekit
+      ? { home: 'key' }
+      : {},
+  })
+}
+pairing(4937, true)
 const log = fakeLog()
 if (!fresh) {
   plugin(api)
@@ -298,6 +320,11 @@ http
     const json = (o, code = 200) => {
       res.writeHead(code, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify(o))
+    }
+    if (req.url.startsWith('/pairing?')) {
+      const q = new URL(req.url, 'http://x').searchParams
+      pairing(+q.get('matter'), q.get('homekit') === '1')
+      return json({})
     }
     // like the Homebridge UI: the page runs in a sandboxed frame without allow-modals or allow-downloads, so confirm(), prompt() and downloads are blocked
     if (req.url === '/app.js' || req.url === '/style.css') {

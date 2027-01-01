@@ -53,11 +53,12 @@
   <details class="sec" id="sec-set"><summary><span class="secico" data-secico="settings"></span>Settings <span class="sub" id="sum-set"></span></summary><div class="body">
     <div class="card2" id="card-features"><h6>Features</h6>
       <p class="help" style="margin-top:0">Switch on what you want. Turning one off hides it and keeps its settings. Saved at once.</p>
-      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
-      <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on" and "not running" tiles in Apple Home; turning this off removes them</span></span></label>
+      <!-- in alphabetical order: put a new one in its place (checked in homebridge-ui/more.test.js) -->
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
-      <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on" and "not running" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk"><input type="checkbox" id="fClean" data-feature="clean"> <span><b>Clean power</b> <span class="muted">· when your grid is cleanest, and the CO₂ yours makes; needs a free key</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
     </div>
     <h5 class="setgrp">Home</h5>
     <div class="card2" id="card-meter" data-savecard data-foldwrap="meter"><h6 class="foldh" data-fold="meter" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-house meter <span class="muted foldnote" id="meterNote" style="font-weight:400"></span></h6><div class="foldbody">
@@ -71,7 +72,7 @@
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveMeter">Save</button><span class="unsaved-note">Not saved yet</span><span id="meterMsg" class="muted"></span></div>
     </div></div>
     <div class="card2" id="card-mtr" data-savecard data-foldwrap="mtr"><h6 class="foldh" data-fold="mtr" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Whole-home meter in Apple Home <span class="muted foldnote" id="mtrNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Shows the Shelly as the whole-home meter in Apple Home's Energy view. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; its lifetime energy is kept. If Apple Home still shows the old name after you change it here, change it there too.</div></details></div>
+      <div class="psec"><div class="pdesc"><details class="more"><summary>More about this</summary><div>Shows the Shelly as the whole-home meter in Apple Home's Energy view. Needs Homebridge 2.5 or later, iOS 27, and Matter on for this plugin's bridge. Turning it off removes it from Apple Home; its lifetime energy is kept. If Apple Home still shows the old name after you change it here, change it there too.</div></details></div>
         <div class="pr"><label class="l" for="mtrOn">On</label><div class="pc"><label><input type="checkbox" id="mtrOn"> Publish the whole-home meter</label></div></div>
         <div class="pr"><label class="l" for="mtrName">Name</label><div class="pc"><input class="form-control pwide" id="mtrName" maxlength="32" placeholder="Home Meter" autocomplete="off"></div></div>
         <div class="pr"><label class="l">Status</label><div class="pc" id="mtrStatus"></div></div>

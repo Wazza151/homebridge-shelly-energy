@@ -75,7 +75,7 @@
   .he td.num, .he th.num { text-align: right; white-space: nowrap; }
   .he .scroll { overflow-x: auto; }
   .he .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); margin-right: 6px; vertical-align: middle; }
-  .he .dot.ok { background: var(--ok); } .he .dot.wait { background: var(--warn); }
+  .he .dot.ok { background: var(--ok); } .he .dot.wait { background: var(--warn); } .he .dot.off { background: var(--muted, #999); }
   .he .pill { display: inline-block; font-size: var(--f1); padding: .05rem .45rem; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); margin: 0 .2rem .1rem 0; white-space: nowrap; }
   .he .pill.on { border-color: var(--ok); }
   .he .wk { display: grid; grid-template-columns: 4.2em repeat(24, minmax(0, 1fr)) 4.5em; gap: 2px; font-size: var(--f1); align-items: center; }
@@ -295,3 +295,7 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .spbatf { fill: var(--spbat); } .he .spbatk { background: var(--spbat); } .he .spn.b5 { background: #2c66b3; } .he .spb.b5 circle { fill: #2c66b3; }
 .he .spbat rect { fill: var(--spbat); } .he .spbat path { stroke: #fff; stroke-width: 3; fill: none; }
 .he #sec-set .pc #spPrice, .he #sec-set .pc #spRebate, .he #sec-set .pc #spBatPrice { width: 8rem; }
+.he .morerow { display: flex; flex-wrap: wrap; gap: .1rem .9rem; align-items: baseline; margin-top: .25rem; font-size: var(--f1); }
+.he .morerow details.more { margin: 0; } .he .morerow details.more[open] { flex: 0 0 100%; }
+.he .morerow p { margin: 0 0 .4rem; } .he #flowPick:empty { display: none; }
+.he .kpis.five { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }

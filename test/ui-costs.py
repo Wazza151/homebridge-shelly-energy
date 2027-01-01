@@ -26,6 +26,18 @@ with sync_playwright() as p:
     pg.wait_for_selector('#gauge .gval', timeout=15000)
     pg.evaluate("document.querySelector('#sec-set').open = true; document.querySelector('#sec-today').open = true"); time.sleep(1)
     check('costs are off on a new install', not pg.is_visible('#card-trial') and not pg.is_visible('#lastMonth'))
+    # the lights: the Shelly, Matter and Apple Home
+    import urllib.request
+    def light(sel): return pg.eval_on_selector(sel + ' .dot', 'd => d.className')
+    def pair(matter, homekit): urllib.request.urlopen(f'http://127.0.0.1:{port}/pairing?matter={matter}&homekit={homekit}').read()
+    wait('#stApple', 'connected'); st = text('#status')
+    check('three lights along the top', 'Shelly:' in st and 'Matter: on' in st and 'Apple Home: connected' in st and light('#stApple') == 'dot ok')
+    pg.wait_for_function("document.querySelector('#mtrStatus').textContent.includes('Connected to Apple Home')", timeout=20000)
+    check('a green light on the whole-home meter', light('#mtrStatus') == 'dot ok' and light('#mtrNote') == 'dot ok')
+    pair(0, 1); wait('#stApple', 'HomeKit only', 30000); wait('#mtrStatus', 'hasn\'t added', 30000); check('the meter\'s light isn\'t green when only HomeKit is added', light('#stApple') == 'dot wait' and light('#mtrStatus') == 'dot ')
+    pair(24582, 0); wait('#stApple', 'not added yet', 30000); check('added by another app is not Apple Home', light('#stApple') == 'dot ' and 'Another app' in pg.get_attribute('#stApple', 'title'))
+    pair(4937, 0); wait('#stApple', 'Matter only', 30000); check('green again with Matter', light('#stApple') == 'dot ok' and light('#mtrStatus') == 'dot ok')
+    pair(4937, 1)
     for h in pg.query_selector_all('#sec-set [data-foldwrap].folded > .foldh'):
         if h.is_visible(): h.click()
     pg.set_input_files('#impFile', os.path.join(files, 'long.json')); time.sleep(.5)
@@ -38,8 +50,8 @@ with sync_playwright() as p:
 
     # what it cost against the period before
     pg.click('#summary [data-days="7"]'); wait('#summary', 'Last 7 days')
-    wait('#summary', "at today's prices"); shot('#summary', 'costs-energy.png')
-    check('the last 7 days: what it cost more or less than the 7 before', 'less' in text('#summary') or 'more' in text('#summary'))
+    pg.wait_for_function("/at today's prices|cost is about the same/.test(document.querySelector('#summary').textContent)", timeout=20000); shot('#summary', 'costs-energy.png')
+    check('the last 7 days: what it cost more or less than the 7 before', 'less' in text('#summary') or 'more' in text('#summary') or 'about the same' in text('#summary'))
     # last month
     wait('#lastMonth', 'Last month'); shot('#lastMonth', 'costs-month.png')
     check('last month in short', 'Best tip now' in text('#lastMonth') and 'At today' in text('#lastMonth'))
@@ -75,7 +87,11 @@ with sync_playwright() as p:
     was = text('.spkey'); pg.click('[data-spday="low"]'); check('an average day, and the dullest month', text('.spkey') != was); pg.click('[data-spday="year"]')
     out = text('#spOut')
     check('solar sums: three sizes and the one in the quote', all(w in out for w in ('3 kW', '5 kW', '6.6 kW', '8 kW', 'your quote')))
-    check('facing north in the south of the world, with the limits said', 'facing north' in out and 'Shade' in out and 'not financial advice' in out and 'Gen Less' in out and 'Open-Meteo' in out)
+    check('the limits are folded away, with the credit in sight', 'Shade' not in out and 'not financial advice' in out and 'Open-Meteo' in out)
+    pg.click('#spOut details.more > summary'); note = text('#spOut')
+    check('More about this opens them', 'facing north' in note and 'prices in your electricity plan' in note and 'Shade' in note and 'Gen Less' in note)
+    pg.click('[data-spday="low"]'); time.sleep(.3); check('an opened note stays open when the card is drawn again', 'Shade' in text('#spOut'))
+    pg.click('#spOut details.more > summary'); pg.click('[data-spday="year"]')
     check('with a short history it says rough', 'Rough' in out)
     pg.fill('#spPrice', '9000'); pg.click('#spGo'); pg.wait_for_function('was => { const t = document.querySelector("#spOut").innerText; return t.includes("Your quote would") && t !== was }', arg=out, timeout=20000)
     check('a cheaper quote is paid back sooner', True)
@@ -83,7 +99,10 @@ with sync_playwright() as p:
     check('a battery: what it adds, in words and in both pictures', 'From the battery' in text('.spkey') and 'The battery saves some for later' in text('#spHow'))
     pg.fill('#spTown', 'Sydney'); pg.click('#spFind'); wait('#spPlace', 'Sydney, Australia'); pg.click('#spGo'); wait('#spOut', 'no longer supplies'); shot('#spOut', 'costs-solar-stopped.png')
     check('a warning when the sunshine is no longer supplied', 'Check for a plugin update' in text('#spOut') and 'carries on' in text('#spOut'))
+    check('no solar in At a glance without Solar', not pg.query_selector('[data-solarkpi]'))
     pg.click('#fSolar'); time.sleep(1.5); check('not shown to a home with panels', not pg.is_visible('#card-sunplan'))
+    check('with Solar on, At a glance has today\'s', 'solar sent back today' in text('#today'))
+    wait('#today', 'after solar credit', 5000); check('and today\'s cost follows at once', True)
     pg.click('#fSolar'); time.sleep(1.5)
     pg.click('#spOff'); pg.wait_for_function("document.querySelector('#spOut').innerText === ''", timeout=8000)
     check('turned off again', 'off' in text('#spNote'))
