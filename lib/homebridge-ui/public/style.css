@@ -247,11 +247,11 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he label.field > span { display: block; margin-bottom: .2rem; }
 .he label.field > .form-control { width: 100%; box-sizing: border-box; }
 /* Week ahead is a card on Today, like the others */
-.he #forecast:not(:empty), .he #solar:not(:empty), .he #clean:not(:empty) { background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
+.he #forecast:not(:empty), .he #lastMonth:not(:empty), .he #solar:not(:empty), .he #clean:not(:empty) { background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he .foldnote { font-size: var(--f1); font-weight: 400; }
 
 /* one font everywhere: the Homebridge UI's own (Bootstrap's system font stack), also in boxes, buttons and charts */
 .he { font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif); }
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
-.he.nocosts #forecast, .he.nocosts #tips, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
+.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #tips, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }

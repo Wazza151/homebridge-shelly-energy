@@ -22,6 +22,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - chore(github): use the default code scanning of github, without a workflow file
 - chore(deps): dependency updates
 - fix: recognise a cycle's heater more often, and count an easing switch-on once
+- feat: what it cost against the period before, last month in short, and what another plan would cost
 
 ## v1.1.2 (2026-12-28)
 

@@ -15,6 +15,7 @@
     <div id="curve"><div id="curveHead"></div><div class="curve-row"><div id="gauge"></div><div id="curveSvg"></div></div><div id="curveTip" class="muted" style="font-size:var(--f1);min-height:1.3em"></div></div>
     <div id="clean"></div>
     <div id="energyBox"><div id="summary"></div><div id="week"></div></div>
+    <div id="lastMonth"></div>
     <div id="forecast"></div>
     <div id="tips"></div>
   </div></details>
@@ -51,7 +52,7 @@
   <details class="sec" id="sec-set"><summary><span class="secico" data-secico="settings"></span>Settings <span class="sub" id="sum-set"></span></summary><div class="body">
     <div class="card2" id="card-features"><h6>Features</h6>
       <p class="help" style="margin-top:0">Switch on what you want. Turning one off hides it and keeps its settings. Saved at once.</p>
-      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· week ahead, weather, bill check, ways to save</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, bill check, ways to save</span></span></label>
       <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished" and "running too long" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
@@ -83,6 +84,7 @@
     </div></div>
     <h5 class="setgrp">Costs</h5>
     <div class="card2" id="card-plan" data-savecard data-foldwrap="plan"><h6 class="foldh" data-fold="plan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Electricity plan <span class="muted foldnote" id="planNote" style="font-weight:400"></span></h6><div class="foldbody" id="plan"></div></div>
+    <div class="card2" id="card-trial" data-foldwrap="trial"><h6 class="foldh" data-fold="trial" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would another plan be cheaper? <span class="muted foldnote" id="trialNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody" id="trial"></div></div>
     <div class="card2" id="card-bill" data-savecard data-foldwrap="bill"><h6 class="foldh" data-fold="bill" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Bill check <span class="muted foldnote" id="billNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Type in a bill to see how close the plugin came, using your electricity plan as it is now.</div>
         <div class="pr"><label class="l" for="billFrom">First day</label><div class="pc"><input class="form-control pwide" id="billFrom" type="date"></div></div>
