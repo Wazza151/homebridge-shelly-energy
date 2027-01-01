@@ -14,6 +14,20 @@ import { fileURLToPath } from 'node:url'
 import { makeHandlers } from '../lib/homebridge-ui/handlers.js'
 import { fakeApi, fakeLog } from './fake-homebridge.js'
 import { startFakeEm, startFakeGen1, startFakeGen2, startFakeShelly } from './fake-shelly.js'
+import { fakeMeteo } from './fake-sun.js'
+
+// no internet: towns and sunshine are made up
+const realFetch = globalThis.fetch
+globalThis.fetch = (url, ...rest) => {
+  // latitude -33.9 (Sydney) stands for a place whose sunshine is no longer supplied
+  if (/archive-api\.open-meteo\.com\/.*latitude=-33\.9/.test(String(url))) {
+    return Promise.resolve({ ok: false, status: 404 })
+  }
+  const made = /open-meteo\.com\//.test(String(url)) && fakeMeteo(url)
+  return made
+    ? Promise.resolve(made)
+    : realFetch(url, ...rest)
+}
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const port = +(process.argv[2] || 8599)
@@ -84,6 +98,64 @@ fs.copyFileSync(path.join(HERE, 'fixtures', 'backup.json'), path.join(files, 'sa
     }
   }
   fs.writeFileSync(path.join(files, 'month.json'), JSON.stringify(x))
+  // eighty days of it, cheaper in the last month, with an oven on beside the dryer some evenings and a freezer; and the power
+  // company's own file for the last three weeks, half-hourly, in New Zealand's standard form (for ui-costs.py)
+  const long = JSON.parse(JSON.stringify(x))
+  long.sigs.push({
+    id: 'testoven0001',
+    name: 'Oven',
+    icon: 'oven',
+    watts: 2400,
+    kwh: 20,
+    runs: 20,
+    stages: [],
+  })
+  const p2 = n => String(n).padStart(2, '0')
+  const rows = ['HDR,ICPCONS,1.4,PWRCO,PWRC,CUST,01/01/2026,REQ1,1,01/01/2026,01/01/2026']
+  for (let i = 1; i <= 80; i++) {
+    const t = new Date()
+    t.setHours(12, 0, 0, 0)
+    t.setDate(t.getDate() - i)
+    const h = Array.from({ length: 24 }).fill(i > 30
+      ? 0.4
+      : 0.3)
+    const none = () => Array.from({ length: 24 }).fill(0)
+    const dry = none()
+    dry[18] = 1.5 + (i % 3) * 0.1
+    const oven = none()
+    oven[18] = i % 3
+      ? 0
+      : 1.2
+    const oh = [...h]
+    h[18] += dry[18] + oven[18]
+    const total = h.reduce((a, b) => a + b, 0)
+    long.energy[key(t.getTime())] = {
+      total,
+      apps: { testdryer01: dry[18], testoven0001: oven[18] },
+      other: total - dry[18] - oven[18],
+      peak: 2500,
+      peakT: 0,
+      h,
+      ah: { testdryer01: dry, testoven0001: oven },
+      oh,
+      base: 250,
+    }
+    if (i <= 21) {
+      const at = (n, sec) => {
+        const x = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 0, n * 30, sec)
+        return `${p2(x.getDate())}/${p2(x.getMonth() + 1)}/${x.getFullYear()} ${p2(x.getHours())}:${p2(x.getMinutes())}:${p2(x.getSeconds())}`
+      }
+      for (let n = 0; n < 48; n++) {
+        const v = h[n >> 1] / 2 + (n >= 34 && n < 40
+          ? 0.2
+          : 0)
+        rows.push(`DET,,0000000000XX000,000,,M1,X,UN,24,${at(n, 1)},${at(n + 1, 0)},RD,${v.toFixed(2)},`)
+      }
+    }
+  }
+  fs.writeFileSync(path.join(files, 'long.json'), JSON.stringify(long))
+  fs.writeFileSync(path.join(files, 'usage.csv'), rows.join('\r\n'))
+  fs.writeFileSync(path.join(files, 'other.csv'), `Name,A PERSON\nWhen,Reading,Used\n${[1, 2, 3].map(n => `${p2(n)}/04/2026,${900 + n},${5 + n}`).join('\n')}\n`)
 }
 let config = [
   {
@@ -137,10 +209,14 @@ startFakeGen2(port + 7, { password: true, id: 'shellyplus1-locked' })
 // a device whose name is HTML: must show as text, never run
 startFakeGen1(port + 8, { type: 'SHSW-1', name: '<img src=x onerror="window.__pwned=1">Evil', mac: 'A1B2C3D4E5F7' })
 const scanHosts = [1, 2, 3, 6, 7, 8].map(n => `127.0.0.1:${port + n}`)
+let held = false // /meter sets the clamps by hand
 // the house: 300 W, a 1.2 kW load on for 20 s every 70 s, so steps to name appear quickly
 let k = 0
 setInterval(() => {
   k = (k + 1) % 70
+  if (held) {
+    return
+  }
   em.st.w = 300 + (k < 20
     ? 1200
     : 0) + (relay.st.state ? 1500 : 0) + (plug.st.on[0] ? plug.st.w[0] : 0)
@@ -190,10 +266,33 @@ if (fresh) {
   config = []
 }
 const api = fakeApi({ storage: dir, configPath: cfgPath })
+api.matter.deviceTypes.ElectricalMeter = 'ElectricalMeter' // Homebridge 2.5: the whole-home meter
+// who has added the plugin's bridge, as Homebridge records it. /pairing?matter=4937&homekit=1 changes it (4937 is Apple Home)
+function pairing(matter, homekit) {
+  const put = (file, o) => {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, JSON.stringify(o))
+  }
+  put(path.join(dir, 'matter', '0E0000000002', 'commissioning.json'), {
+    commissioned: !!matter,
+    fabrics: matter
+      ? [
+          { rootVendorId: matter },
+        ]
+      : [],
+  })
+  put(path.join(dir, 'persist', 'AccessoryInfo.0E0000000002.json'), {
+    pairedClients: homekit
+      ? { home: 'key' }
+      : {},
+  })
+}
+pairing(4937, true)
 const log = fakeLog()
+let platform = null
 if (!fresh) {
   plugin(api)
-  const platform = new api.Platform(log, config[0], api)
+  platform = new api.Platform(log, config[0], api)
   platform.matterDevices.worker = path.join(HERE, 'fake-matter-worker.js')
   platform.scanAddresses = () => ({
     networks: ['test'],
@@ -226,6 +325,22 @@ http
     const json = (o, code = 200) => {
       res.writeHead(code, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify(o))
+    }
+    if (req.url.startsWith('/pairing?')) {
+      const q = new URL(req.url, 'http://x').searchParams
+      pairing(+q.get('matter'), q.get('homekit') === '1')
+      return json({})
+    }
+    // /meter?w=-2100&w2=3200&bat=1500: what the two clamps read from now on, and a battery's watts, which nothing measures yet
+    if (req.url.startsWith('/meter?')) {
+      const q = new URL(req.url, 'http://x').searchParams
+      held = true
+      em.st.w = +q.get('w')
+      em.st.w2 = +(q.get('w2') || 0)
+      platform.engine.batNow = q.has('bat')
+        ? +q.get('bat')
+        : null
+      return json({})
     }
     // like the Homebridge UI: the page runs in a sandboxed frame without allow-modals or allow-downloads, so confirm(), prompt() and downloads are blocked
     if (req.url === '/app.js' || req.url === '/style.css') {

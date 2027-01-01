@@ -52,6 +52,7 @@ const CHARS = [
   'SerialNumber',
   'On',
   'OccupancyDetected',
+  'StatusActive',
   'ContactSensorState',
   'MotionDetected',
   'Active',
@@ -177,6 +178,7 @@ export function fakeApi({ storage, configPath, matter = true, hap = true } = {})
     user: {
       storagePath: () => storage,
       configPath: () => configPath,
+      persistPath: () => `${storage}/persist`,
     },
     hap: hap
       ? { uuid, Service, Characteristic }

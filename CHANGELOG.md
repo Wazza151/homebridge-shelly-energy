@@ -21,6 +21,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: keep the home meter without an export count, and say when there's no internet (#15) (@Wazza151)
 - chore(github): use the default code scanning of github, without a workflow file
 - fix: recognise a cycle's heater more often, and count an easing switch-on once (#17) (@Wazza151)
+- feat: savings in money, whether solar would pay, and alerts for things left on (#18) (@Wazza151)
 
 ## v1.1.2 (2026-12-28)
 

@@ -20,8 +20,12 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
     (GRILLPLATS mirror rule, pairing, reconnecting after a restart, controller restarts).
   - `tiles.test.js`: Matter outlets and HAP tiles against `test/fake-homebridge.js` (identities, copies, Cheap Power Now,
     never removing tiles this plugin didn't publish).
+  - `overload.test.js`, `readings-csv.test.js`: too much on at once, and the spreadsheet file.
+  - `apple-home.test.js`: whether Apple Home has added the bridge, from made-up Homebridge records.
   - `discover.test.js`: Find Shellys: which addresses are asked (home network only), each kind of Shelly found, .local names.
   - `programmes.test.js`: appliances on their own plug: long pauses, starts, finishing, time left and what they're doing.
+  - `money.test.js`, `outcome.test.js`, `watch.test.js`, `usage-file.test.js`: the cost figures and another plan, whether a tip
+    worked, the left-on and not-running alerts, and usage files (all made up) from power companies.
   - `steps.test.js`: whole-house steps that aren't one clean jump (surges, slow switch-ons, a compressor's switch-off).
   - `one-matter.test.js`: the Matter reader uses one copy of matter.js, however npm laid them out.
   - `clean.test.js`: clean power: asking Electricity Maps (a pretend one), the cleaner hours, CO₂, the tile, tips, and the key kept out
@@ -56,7 +60,7 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
   measured devices' switches the whole-house meter caught.
 
 Browser test of the settings page, shown inside a sandboxed frame like the Homebridge UI (needs Python Playwright and Chrome
-at /usr/bin/google-chrome; takes about 2 minutes, because it waits for a repeating step to appear; `ui-new.py`, run the
+at /usr/bin/google-chrome; takes about 2 minutes, because it waits for a repeating step to appear; `fake-sun.js` makes up the towns and sunshine, so no test needs the internet; `ui-new.py`, run the
 same way on a freshly started `ui-serve.js`, checks the newer cards and takes about 8 minutes):
 
 ```
@@ -67,6 +71,10 @@ python3 -I -u test/ui-test.py 8599 /tmp/shots
 Stand-ins: `fake-shelly.js` (HomeKit firmware Shelly 1, Gen1 and Gen2 Shellys, Shelly EM Gen4, with a small WebSocket
 server for the live connection), `fake-matter-worker.js` (the Matter controller helper), `fake-homebridge.js` (HAP +
 api.matter, for the unit tests).
+
+`ui-costs.py`, run the same way on a freshly started `ui-serve.js`, checks the cost cards, tips, alerts, the usage file and a
+week's recording on made-up history (about a minute). `/meter?w=-2100&w2=3200&bat=1500` on `ui-serve.js`
+sets what the two clamps read, and a battery's watts, for the house picture.
 
 A fresh install (no block in config.json, plugin not running):
 
