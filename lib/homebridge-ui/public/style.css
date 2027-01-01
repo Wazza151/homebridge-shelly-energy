@@ -254,10 +254,44 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he { font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif); }
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
-.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
+.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #card-sunplan, .he:not(.nosolar) #card-sunplan, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
 .he .usebars { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-top: .6rem; }
 .he .usebars span { flex: 1 1 0; display: flex; align-items: flex-end; gap: 1px; height: 100%; min-width: 4px; }
 .he .usebars i { flex: 1 1 0; background: rgba(127,127,127,.7); border-radius: 2px 2px 0 0; }
 .he .usebars i.us { background: var(--accent); }
 .he .ckey i.usethem { background: rgba(127,127,127,.7); }
 .he .ckey i.useus { background: var(--accent); }
+/* "Would solar pay off?" */
+.he .spout { margin-top: .8rem; }
+.he .spanswer { font-size: 1.1em; margin: 0 0 .5rem; }
+.he .sprough { margin: 0 0 .5rem; }
+.he .spquote td { background: rgba(127,127,127,.1); }
+.he .sphow { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.2rem; align-items: center; margin-bottom: 1rem; --spself: #1f9d63; --spback: #c98500; --spbuy: #7d7d7d; --spbat: #3d7fd6; }
+@media (min-width: 720px) { .he .sphow { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
+.he .spday { --spself: #1f9d63; --spback: #c98500; --spbuy: rgba(127,127,127,.55); --spbat: #3d7fd6; }
+.he .sphow svg, .he .spday svg { width: 100%; max-width: 30rem; height: auto; display: block; }
+.he .spday svg { max-width: 42rem; margin: .5rem 0 .2rem; }
+.he .spday svg text { font-size: 10px; fill: currentColor; opacity: .7; }
+.he .spgrid { stroke: var(--line); stroke-width: 1; } .he .sphit { fill: transparent; } .he .spday g:hover .sphit { fill: var(--soft2); }
+.he .spselff { fill: var(--spself); } .he .spbackf { fill: var(--spback); } .he .spbuyf { fill: var(--spbuy); }
+.he .spkey { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: var(--f1); }
+.he .spkey i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .35rem; vertical-align: -.05em; }
+.he .spselfk { background: var(--spself); } .he .spbackk { background: var(--spback); } .he .spbuyk { background: var(--spbuy); }
+.he .sphow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: var(--f2); }
+.he .sphow li { display: flex; gap: .6rem; align-items: flex-start; }
+.he .spn { flex: none; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; color: #fff; }
+.he .spn.b1 { background: #f5b800; color: #111; } .he .spn.b2 { background: #167a4a; } .he .spn.b3 { background: #c98500; color: #111; } .he .spn.b4 { background: #666; }
+.he .spb circle { stroke: none; } .he .spb text { font-size: 12px; font-weight: 700; fill: #fff; } .he .spb.b1 text, .he .spb.b3 text { fill: #111; }
+.he .spb.b1 circle { fill: #f5b800; } .he .spb.b2 circle { fill: #167a4a; } .he .spb.b3 circle { fill: #c98500; } .he .spb.b4 circle { fill: #666; }
+.he .spsun circle { fill: #f5b800; } .he .spsun line, .he .spbeam line { stroke: #f5b800; stroke-width: 3; stroke-linecap: round; } .he .spbeam line { stroke-dasharray: 1 7; }
+.he .spground { stroke: currentColor; opacity: .35; stroke-width: 2; }
+.he .spwall { fill: rgba(127,127,127,.18); } .he .sproof { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.he .sppanel rect { fill: #24508f; stroke: #9db9e0; stroke-width: 1; }
+.he .spwin { fill: #ffd75e; } .he .spline { stroke: rgba(0,0,0,.45); stroke-width: 1.5; fill: none; } .he .spdoor { fill: currentColor; opacity: .4; }
+.he .sppole { stroke: currentColor; stroke-width: 4; stroke-linecap: round; opacity: .6; fill: none; }
+.he .spself, .he .spback, .he .spbuy { fill: none; stroke-width: 4; stroke-linecap: round; }
+.he .spself { stroke: var(--spself); } .he .spback { stroke: var(--spback); } .he .spbuy { stroke: var(--spbuy); }
+.he .spa2 { fill: var(--spself); } .he .spa3 { fill: var(--spback); } .he .spa4 { fill: var(--spbuy); }
+.he .spbatf { fill: var(--spbat); } .he .spbatk { background: var(--spbat); } .he .spn.b5 { background: #2c66b3; } .he .spb.b5 circle { fill: #2c66b3; }
+.he .spbat rect { fill: var(--spbat); } .he .spbat path { stroke: #fff; stroke-width: 3; fill: none; }
+.he #sec-set .pc #spPrice, .he #sec-set .pc #spRebate, .he #sec-set .pc #spBatPrice { width: 8rem; }

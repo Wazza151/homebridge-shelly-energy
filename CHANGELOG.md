@@ -28,6 +28,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: record a week of readings, carried on after a restart
 - feat: compare with a usage file from the power company (New Zealand's EIEP 13A, Green Button or another CSV)
 - feat: say "Confident" only when the figures have earned it
+- feat: whether solar or a battery would pay off, from the home's own readings and a year of real sunshine
 
 ## v1.1.2 (2026-12-28)
 

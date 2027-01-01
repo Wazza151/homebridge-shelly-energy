@@ -58,7 +58,7 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
   measured devices' switches the whole-house meter caught.
 
 Browser test of the settings page, shown inside a sandboxed frame like the Homebridge UI (needs Python Playwright and Chrome
-at /usr/bin/google-chrome; takes about 2 minutes, because it waits for a repeating step to appear; `ui-new.py`, run the
+at /usr/bin/google-chrome; takes about 2 minutes, because it waits for a repeating step to appear; `fake-sun.js` makes up the towns and sunshine, so no test needs the internet; `ui-new.py`, run the
 same way on a freshly started `ui-serve.js`, checks the newer cards and takes about 8 minutes):
 
 ```

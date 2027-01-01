@@ -53,7 +53,7 @@
   <details class="sec" id="sec-set"><summary><span class="secico" data-secico="settings"></span>Settings <span class="sub" id="sum-set"></span></summary><div class="body">
     <div class="card2" id="card-features"><h6>Features</h6>
       <p class="help" style="margin-top:0">Switch on what you want. Turning one off hides it and keeps its settings. Saved at once.</p>
-      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, bill and usage check, ways to save</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
       <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on" and "not running" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
@@ -86,6 +86,32 @@
     <h5 class="setgrp">Costs</h5>
     <div class="card2" id="card-plan" data-savecard data-foldwrap="plan"><h6 class="foldh" data-fold="plan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Electricity plan <span class="muted foldnote" id="planNote" style="font-weight:400"></span></h6><div class="foldbody" id="plan"></div></div>
     <div class="card2" id="card-trial" data-foldwrap="trial"><h6 class="foldh" data-fold="trial" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would another plan be cheaper? <span class="muted foldnote" id="trialNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody" id="trial"></div></div>
+    <div class="card2" id="card-sunplan" data-savecard data-foldwrap="sunplan"><h6 class="foldh" data-fold="sunplan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would solar or a battery pay off? <span class="muted foldnote" id="spNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div id="spHow"></div>
+      <div class="psec"><div class="help pdesc">For a home without panels: what they'd have made from the last year's real sunshine, beside what you used each hour. Off until you press the button. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>The sunshine comes from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, then that town's position to about 10 km and your roof's slope and direction. Your readings are never sent. It doesn't need Weather for the forecast switched on: each is turned on and off by itself.</div></details></div>
+        <div class="pr"><label class="l" for="spTown">Town</label><div class="pc"><input class="form-control pwide" id="spTown" maxlength="60" placeholder="Your town or city" autocomplete="off"> <button class="btn btn-outline-primary btn-sm" id="spFind">Find</button></div></div>
+        <div class="pr"><label class="l" for="spPlace">Place</label><div class="pc"><select class="form-control pwide" id="spPlace"></select></div></div>
+      </div>
+      <div class="psec"><div class="ph">Your roof</div>
+        <div class="pr"><label class="l" for="spFacing">Faces</label><div class="pc"><select class="form-control pwide" id="spFacing"><option value="">Best for your town</option><option value="N">North</option><option value="NE">North-east</option><option value="E">East</option><option value="SE">South-east</option><option value="S">South</option><option value="SW">South-west</option><option value="W">West</option><option value="NW">North-west</option></select></div></div>
+        <div class="pr"><label class="l" for="spTilt">Slope</label><div class="pc"><select class="form-control pwide" id="spTilt"><option value="5">Flat</option><option value="15">Gentle</option><option value="25">Usual</option><option value="40">Steep</option></select></div></div>
+      </div>
+      <div class="psec"><div class="ph">Power sent back</div>
+        <div class="pr"><label class="l" for="spNet">How it counts</label><div class="pc"><select class="form-control pwide" id="spNet"><option value="">You're paid for it</option><option value="1">It's taken off what you buy (net metering)</option></select></div></div>
+        <div class="pr"><label class="l" for="spSell">Buy-back rate</label><div class="pc"><input class="form-control pnum" id="spSell" type="number" min="0" step="0.001"><span class="muted">per kWh sent back</span></div></div>
+      </div>
+      <div class="psec"><div class="ph">A quote, if you have one</div>
+        <div class="pr"><label class="l" for="spSize">Size</label><div class="pc"><input class="form-control pnum" id="spSize" type="number" min="0.5" max="100" step="0.1"><span class="muted">kW of panels</span></div></div>
+        <div class="pr"><label class="l" for="spPrice">Price</label><div class="pc"><input class="form-control pnum" id="spPrice" type="number" min="0" step="1"><span class="muted">for everything, tax included</span></div></div>
+        <div class="pr"><label class="l" for="spRebate">Rebate</label><div class="pc"><input class="form-control pnum" id="spRebate" type="number" min="0" step="1"><span class="muted">if it isn't taken off the price already</span></div></div>
+      </div>
+      <div class="psec"><div class="ph">A battery, if you're thinking of one</div>
+        <div class="pr"><label class="l" for="spBat">Size</label><div class="pc"><input class="form-control pnum" id="spBat" type="number" min="1" max="200" step="0.1"><span class="muted">kWh</span></div></div>
+        <div class="pr"><label class="l" for="spBatPrice">Price</label><div class="pc"><input class="form-control pnum" id="spBatPrice" type="number" min="0" step="1"><span class="muted">for the battery alone, after any rebate</span></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="spGo">Work it out</button><button class="btn btn-link btn-sm" id="spOff" style="display:none">Turn this off</button><span class="unsaved-note">Not saved yet</span><span id="spMsg" class="muted"></span></div>
+      <div id="spOut"></div>
+    </div></div>
     <div class="card2" id="card-bill" data-savecard data-foldwrap="bill"><h6 class="foldh" data-fold="bill" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Bill check <span class="muted foldnote" id="billNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Type in a bill to see how close the plugin came, using your electricity plan as it is now.</div>
         <div class="pr"><label class="l" for="billFrom">First day</label><div class="pc"><input class="form-control pwide" id="billFrom" type="date"></div></div>
@@ -102,7 +128,7 @@
       </div>
     </div></div>
     <div class="card2" id="card-weather" data-savecard data-foldwrap="weather"><h6 class="foldh" data-fold="weather" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Weather for the forecast <span class="muted foldnote" id="wxNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Off unless you turn it on. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Daily temperatures (and, with a solar clamp, sunshine for tomorrow's solar) come from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, and then that town's position to about 10 km. It needs a couple of weeks of readings to learn how your use follows the weather.</div></details></div>
+      <div class="psec"><div class="help pdesc">Off unless you turn it on. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Daily temperatures (and, with a solar clamp, sunshine for tomorrow's solar) come from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, and then that town's position to about 10 km. It needs a couple of weeks of readings to learn how your use follows the weather. "Would solar or a battery pay off?" is separate, with its own town.</div></details></div>
         <div class="pr"><label class="l" for="wxTown">Town</label><div class="pc"><input class="form-control pwide" id="wxTown" maxlength="60" placeholder="Your town or city" autocomplete="off"> <button class="btn btn-outline-primary btn-sm" id="wxFind">Find</button></div></div>
         <div class="pr"><label class="l" for="wxPlace">Place</label><div class="pc"><select class="form-control pwide" id="wxPlace"></select></div></div>
         <div class="pr"><label class="l" for="wxOn">Weather</label><div class="pc"><label><input type="checkbox" id="wxOn"> Use it in the forecast</label></div></div>

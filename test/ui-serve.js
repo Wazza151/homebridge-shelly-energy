@@ -14,6 +14,20 @@ import { fileURLToPath } from 'node:url'
 import { makeHandlers } from '../lib/homebridge-ui/handlers.js'
 import { fakeApi, fakeLog } from './fake-homebridge.js'
 import { startFakeEm, startFakeGen1, startFakeGen2, startFakeShelly } from './fake-shelly.js'
+import { fakeMeteo } from './fake-sun.js'
+
+// no internet: towns and sunshine are made up
+const realFetch = globalThis.fetch
+globalThis.fetch = (url, ...rest) => {
+  // latitude -33.9 (Sydney) stands for a place whose sunshine is no longer supplied
+  if (/archive-api\.open-meteo\.com\/.*latitude=-33\.9/.test(String(url))) {
+    return Promise.resolve({ ok: false, status: 404 })
+  }
+  const made = /open-meteo\.com\//.test(String(url)) && fakeMeteo(url)
+  return made
+    ? Promise.resolve(made)
+    : realFetch(url, ...rest)
+}
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const port = +(process.argv[2] || 8599)
