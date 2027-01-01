@@ -256,7 +256,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#sec-set').open = true; document.querySelector('#sec-today').open = true")
     pg.set_input_files('#impFile', os.path.join(files, 'month.json')); answer()
     pg.wait_for_function("document.querySelector('#tips').textContent.includes('cheaper hours')", timeout=20000)
-    tips = pg.inner_text('#tips')
+    etab('save'); tips = pg.inner_text('#tips')
     check('a tip from the measured dryer, per week, month and year', 'Run the Dryer in cheaper hours' in tips and 'a week' in tips and 'a month' in tips and 'a year' in tips)
     pg.click('#tips .tip button[data-tipno^="shift:"]'); time.sleep(1)
     check('a tip can be hidden', 'cheaper hours' not in pg.inner_text('#tips') and 'hidden' in pg.inner_text('#tips'))
@@ -380,11 +380,11 @@ with sync_playwright() as p:
     screenshot('6-find.png')
     pg.evaluate("document.querySelector('#sec-today').open = true")
     # Ways to save and Where it went fold away (remembered); the house stays
-    pg.evaluate("document.querySelector('#sec-today').open = true"); pg.click('#tips [data-fold]'); pg.click('#summary [data-fold]'); time.sleep(.5)
-    check('Ways to save and Where it went can be hidden, the house stays', 'hidden' in pg.inner_text('#tips') and 'hidden' in pg.inner_text('#summary') and not pg.query_selector('#summary .seg') and pg.query_selector('#house svg'))
-    time.sleep(3.5); check('and stay hidden through the refresh', 'hidden' in pg.inner_text('#tips') and not pg.query_selector('#summary .seg'))
-    pg.click('#tips [data-fold]'); pg.click('#summary [data-fold]'); time.sleep(1.5)
-    check('shown again', 'hidden' not in pg.inner_text('#tips') and pg.query_selector('#summary .seg'))
+    pg.evaluate("document.querySelector('#sec-today').open = true"); pg.click('#summary [data-fold]'); time.sleep(.5)
+    check('Energy can be hidden, the house stays', not pg.is_visible('#tips') and 'hidden' in pg.inner_text('#summary') and not pg.query_selector('#summary .seg') and pg.query_selector('#house svg'))
+    time.sleep(3.5); check('and stays hidden through the refresh', not pg.is_visible('#tips') and not pg.query_selector('#summary .seg'))
+    pg.click('#summary [data-fold]'); time.sleep(1.5)
+    check('shown again', pg.query_selector('#summary .seg'))
     # Found, the appliance list and the Shellys and Matter devices card fold too, with a count left showing
     pg.evaluate("document.querySelector('#sec-appl').open = true; document.querySelector('#sec-set').open = true")
     for k in ('found', 'appl', 'hw'): pg.click(f'[data-fold="{k}"]')
@@ -470,11 +470,11 @@ with sync_playwright() as p:
     w.fill('#he-pin', '482617'); w.click('#he-go')
     w.wait_for_function("/W/.test(document.querySelector('#house [data-h=use]')?.textContent)", timeout=15000)
     w.evaluate("for (const d of document.querySelectorAll('details.sec')) d.open = true"); time.sleep(3.5)
-    check('web page: Today, Appliances, Devices and Settings work', 'Kettle' in w.inner_text('#appl') and 'Gen2+' in w.inner_text('#dev') and 'Ways to save' in w.inner_text('#tips'))
+    check('web page: Today, Appliances, Devices and Settings work', 'Kettle' in w.inner_text('#appl') and 'Gen2+' in w.inner_text('#dev') and 'Ways to save' in w.inner_text('#summary'))
     check('web page: no PIN controls on it', not w.query_selector('#saveWebPin'))
     # only Today and Energy, for a screen on the wall
     pg.select_option('#webShow', 'today'); pg.wait_for_selector('#webAwake', timeout=5000); pg.check('#webAwake')
-    w.wait_for_selector('#he.wall', timeout=10000); seen = lambda: [i for i in ('#sec-appl', '#sec-set', '#tips', '#he-signout', '#today', '#nowBox', '#energyBox') if w.is_visible(i)]
+    w.wait_for_selector('#he.wall', timeout=10000); seen = lambda: [i for i in ('#sec-appl', '#sec-set', '#he-signout', '#today', '#nowBox', '#energyBox') if w.is_visible(i)]
     check('web page: set to Today and Energy only, it shows just those', seen() == ['#today', '#nowBox', '#energyBox'])
     for name, width, height in (('HomeView', 544, 544), ('iPad', 1180, 820), ('iPad upright', 820, 1180)):
         w.set_viewport_size({'width': width, 'height': height}); time.sleep(.5); check(f'web page: fits {name}', w.evaluate('document.documentElement.scrollWidth') <= width)

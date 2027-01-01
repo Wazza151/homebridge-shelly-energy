@@ -185,11 +185,11 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .seg .btn:first-child { border-radius: 8px 0 0 8px; } .he .seg .btn:last-child { border-radius: 0 8px 8px 0; }
 .he .seg .btn-primary { border-color: var(--accent) !important; }
 /* every block on Today is a card, like those in Settings */
-.he #nowBox, .he #energyBox:has(> #summary:not(:empty)), .he #tips:not(:empty), .he #outcomes:not(:empty) {
+.he #nowBox, .he #energyBox:has(> #summary:not(:empty)) {
   background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he #sec-today h6.sub2 { margin: 0 0 var(--s2); }
-/* the week grid, last month and the week ahead are parts of the Energy card, and fold away with it */
-.he #week:not(:empty), .he #lastMonth:not(:empty), .he #forecast:not(:empty) { margin-top: var(--s4); }
+/* the cleaner hours, the hour grid and the week ahead are parts of the Energy card, and fold away with it */
+.he #week:not(:empty), .he #forecast:not(:empty) { margin-top: var(--s4); }
 .he #energyBox:has(> #summary > .foldh[aria-expanded="false"]) > :not(#summary) { display: none; }
 .he #sec-today h6.sub2:last-child { margin-bottom: 0; }
 .he .pr.wide { grid-template-columns: 1fr; gap: .2rem; }
@@ -247,7 +247,7 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he { font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif); }
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
-.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #card-sunplan, .he:not(.nosolar) #card-sunplan, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean, .he.noalerts .galerts, .he.nosolar.noclean.nocosts .gsun { display: none !important; }
+.he.nocosts #forecast, .he.nocosts #card-trial, .he.nocosts #card-sunplan, .he:not(.nosolar) #card-sunplan, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean, .he.noalerts .galerts, .he.nosolar.noclean.nocosts .gsun { display: none !important; }
 .he .usebars { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-top: .6rem; }
 .he .usebars span { flex: 1 1 0; display: flex; align-items: flex-end; gap: 1px; height: 100%; min-width: 4px; }
 .he .usebars i { flex: 1 1 0; background: rgba(127,127,127,.7); border-radius: 2px 2px 0 0; }
@@ -309,11 +309,11 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he #running .pill { max-width: 100%; white-space: normal; }
 /* the Energy card: one tab at a time */
 .he .etabs { display: flex; margin-bottom: var(--s3); } .he .etabs .btn { flex: 1 1 0; min-width: 0; padding-left: .2rem; padding-right: .2rem; }
-.he #energyBox:not([data-tab="over"]) .eover, .he #energyBox:not([data-tab="appl"]) .eappl, .he #energyBox:is([data-tab="clean"], [data-tab="month"], [data-tab="ahead"]) .eperiod,
-.he #energyBox:not([data-tab="clean"]) > #clean, .he #energyBox:not([data-tab="over"]) > #week, .he #energyBox:not([data-tab="month"]) > #lastMonth, .he #energyBox:not([data-tab="ahead"]) > #forecast { display: none; }
-.he #energyBox[data-tab] > :is(#week, #lastMonth, #forecast) { margin-top: 0; }
-@media (max-width: 560px) { .he .etabs { flex-wrap: wrap; gap: 5px; } .he .etabs .btn.btn { flex: 1 1 30%; border-radius: 8px; border-left-width: 1px; } }
-/* last month as a picture */
+.he #energyBox:not([data-tab="over"]) .eover, .he #energyBox:not([data-tab="appl"]) .eappl, .he #energyBox:is([data-tab="clean"], [data-tab="ahead"], [data-tab="save"]) .eperiod,
+.he #energyBox:not([data-tab="clean"]) > #clean, .he #energyBox:not([data-tab="over"]) > #week, .he #energyBox:not([data-tab="ahead"]) > #forecast, .he #energyBox:not([data-tab="save"]) > :is(#tips, #outcomes) { display: none; }
+.he #energyBox[data-tab] > :is(#week, #forecast) { margin-top: 0; }
+@media (max-width: 560px) { .he .eperiod .seg { display: flex; width: 100%; } .he .eperiod .seg, .he .etabs { flex-wrap: wrap; gap: 5px; } .he .eperiod .btn.btn, .he .etabs .btn.btn { flex: 1 1 30%; border-radius: 8px; border-left-width: 1px; } }
+/* a period as a picture */
 .he .lmrows { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: .45rem .7rem; align-items: center; margin-top: .6rem; }
 .he .lmrows > b { text-align: right; } .he .lmtrack { display: block; height: 1rem; }
 .he .lmtrack i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; } .he .lmtrack i.was { opacity: .4; }
@@ -323,7 +323,7 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 /* getting started: a line until it's opened */
 .he .note.setup { padding-top: .35rem; padding-bottom: .35rem; } .he .setuph { background: none; border: 0; padding: .3rem 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 /* the web page set to Today and Energy only: a screen on the wall, such as an iPad or Apple HomeView (544 x 544) */
-body:has(.he.wall) > .top, .he.wall #sec-appl, .he.wall #sec-set, .he.wall #sec-today > summary, .he.wall #tips, .he.wall #outcomes, .he.wall #foot, .he.wall #todo .note:not(.warn) { display: none !important; }
+body:has(.he.wall) > .top, .he.wall #sec-appl, .he.wall #sec-set, .he.wall #sec-today > summary, .he.wall #foot, .he.wall #todo .note:not(.warn) { display: none !important; }
 body:has(.he.wall) .wrap { max-width: 1400px; padding: .6rem; } .he.wall #sec-today { border: 0; background: none; margin: 0; } .he.wall #sec-today > .body { padding: 0; }
 .he.wall .status { background: none; padding: .1rem 0 .4rem; }
 @media (min-width: 1000px) {
@@ -338,3 +338,4 @@ body:has(.he.wall) .wrap { max-width: 1400px; padding: .6rem; } .he.wall #sec-to
   .he.wall .hn { font-size: 19px; } .he.wall .hbig { font-size: 26px; } .he.wall #house .hl { font-size: 15px; }
 }
 @media (pointer: coarse) { .he.wall .btn { min-height: 44px; } }
+.he #energyBox > #outcomes:not(:empty) { margin-top: var(--s4); }

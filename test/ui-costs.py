@@ -25,7 +25,7 @@ with sync_playwright() as p:
     def answer(): pg.wait_for_selector('.ask button.btn-primary, [data-ask] button.btn-primary, .askbox button.btn-primary', timeout=5000).click()
     pg.wait_for_selector('#house [data-h=use]', timeout=15000)
     pg.evaluate("document.querySelector('#sec-set').open = true; document.querySelector('#sec-today').open = true"); time.sleep(1)
-    check('costs are off on a new install', not pg.is_visible('#card-trial') and not pg.is_visible('#lastMonth'))
+    check('costs are off on a new install', not pg.is_visible('#card-trial'))
     # the lights: the Shelly, Matter and Apple Home
     import urllib.request
     def light(sel): return pg.eval_on_selector(sel + ' .dot', 'd => d.className')
@@ -65,29 +65,26 @@ with sync_playwright() as p:
     # what it cost against the period before
     pg.click('#summary [data-days="7"]'); wait('#summary', 'Last 7 days')
     pg.wait_for_selector('#summary .lmdiff', timeout=20000); shot('#summary', 'costs-energy.png')
-    check('Overview is the same picture as Last month: two bars, its days with the biggest named, and what changed', len(pg.query_selector_all('#summary .lmrows:not(.lmdiff) .lmtrack')) == 2 and len(pg.query_selector_all('#summary .ebars i')) == 7 and len(pg.query_selector_all('#summary .ebars i.peak')) == 1 and '$' in pg.inner_text('#summary .lmrows'))
+    check('Overview is a picture: two bars, its days with the biggest named, and what changed', len(pg.query_selector_all('#summary .lmrows:not(.lmdiff) .lmtrack')) == 2 and len(pg.query_selector_all('#summary .ebars i')) == 7 and len(pg.query_selector_all('#summary .ebars i.peak')) == 1 and '$' in pg.inner_text('#summary .lmrows'))
     for d, k in ((1, 'hour'), (30, 'day'), (182, 'month'), (365, 'month'), (7, 'day')): pg.click(f'#summary [data-days="{d}"]'); pg.wait_for_function("([d, k]) => document.querySelector(`#summary [data-days='${d}']`).classList.contains('btn-primary') && document.querySelector('#summary .lmhead')?.textContent.startsWith(`Each ${k}`)", arg=[str(d), k], timeout=20000); time.sleep(.5); shot('#energyBox', f'period-{d}.png')
     check('and so is every other period', True)
     def rows(d, n): pg.click(f'#summary [data-days="{d}"]'); pg.wait_for_function("([d, n]) => document.querySelector(`#summary [data-days='${d}']`).classList.contains('btn-primary') && document.querySelectorAll('#week .wk .d').length === n", arg=[str(d), n], timeout=20000)
     rows(1, 1); rows(30, int(time.strftime('%d'))); pg.click('#summary [data-days="182"]'); pg.wait_for_function("document.querySelector('#week').textContent.includes('the average day in each month')", timeout=20000); rows(7, 7)
     check('by hour: a row for today, for each day of a week or month, and for each month of a longer period', True)
     check('the last 7 days: what it cost more or less than the 7 before', 'less' in text('#summary') or 'more' in text('#summary') or 'about the same' in text('#summary'))
-    # last month
-    wait('#energyBox #forecast', 'Week ahead'); check('Week ahead is in the Energy card, and is only its bars', len(pg.query_selector_all('#forecast .fbars > div')) >= 7 and not pg.query_selector('#forecast table') and 'than forecast' not in text('#forecast'))
-    shown = lambda: [i for i in ('.eover', '.eappl', '#week', '#lastMonth', '#forecast') if pg.is_visible(i)]
+    wait('#energyBox #forecast', 'Week ahead'); check('Week ahead: its bars, the total, and last week\'s forecast against what was used', len(pg.query_selector_all('#forecast .fbars > div')) >= 7 and bool(pg.query_selector('#forecast .etotal')) and bool(pg.query_selector('#forecast table')) and 'forecast' in pg.evaluate("document.querySelector('#forecast').textContent"))
+    shown = lambda: [i for i in ('.eover', '.eappl', '#week', '#forecast', '#tips') if pg.is_visible(i)]
     def etab(k): pg.click(f'#summary [data-etab="{k}"]'); time.sleep(.6)
     check('Energy opens on its Overview, with the hours under it', shown() == ['.eover', '#week'])
     got = {}
-    for k in ('appl', 'month', 'ahead'): etab(k); got[k] = shown(); shot('#energyBox', f'costs-tab-{k}.png')
-    check(f'each tab shows its own part {got}', got == {'appl': ['.eappl'], 'month': ['#lastMonth'], 'ahead': ['#forecast']})
+    for k in ('appl', 'save', 'ahead'): etab(k); got[k] = shown(); shot('#energyBox', f'costs-tab-{k}.png')
+    check(f'each tab shows its own part {got}', got == {'appl': ['.eappl'], 'save': ['#tips'], 'ahead': ['#forecast']})
     time.sleep(4); check('and it stays there when the card is drawn again', shown() == ['#forecast'])
     pg.click('#summary .foldh'); time.sleep(2); check('Energy folds away with everything in it', shown() == [])
     pg.click('#summary .foldh'); time.sleep(2); check('and opens again where it was', shown() == ['#forecast'])
-    etab('month'); wait('#lastMonth', 'Last month'); shot('#lastMonth', 'costs-month.png')
-    check('last month as a picture: against the month before, each day, and what changed', len(pg.query_selector_all('#lastMonth .lmrows:not(.lmdiff) .lmtrack')) == 2 and len(pg.query_selector_all('#lastMonth .ebars i')) >= 28 and len(pg.query_selector_all('#lastMonth .lmdiff .lmtrack')) >= 1 and 'At today' in text('#lastMonth'))
 
     # tips
-    wait('#tips', 'run together'); pg.evaluate("document.querySelector('[data-tipsmore]')?.click()"); time.sleep(.5)
+    etab('save'); wait('#tips', 'run together'); pg.evaluate("document.querySelector('[data-tipsmore]')?.click()"); time.sleep(.5)
     shot('#tips', 'costs-tips.png')
     check('a tip about the dryer and oven', 'The Dryer and Oven often run together' in text('#tips'))
     pg.click('#tips [data-tipdone^="shift:"]'); wait('#outcomes', 'Too soon to say')
@@ -174,10 +171,10 @@ with sync_playwright() as p:
 
     # a phone's width: nothing runs off the side
     page.set_viewport_size({'width': 390, 'height': 800}); time.sleep(1)
-    wide = pg.evaluate("[...document.querySelectorAll('.card2, #lastMonth, #tips, #summary')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 2).map(e => e.id)")
+    wide = pg.evaluate("[...document.querySelectorAll('.card2, #tips, #summary')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 2).map(e => e.id)")
     check(f'fits a phone {wide}', not wide)
     if shots:
-        for s in ['#card-trial', '#card-sunplan', '#card-bill', '#card-notify', '#lastMonth']: shot(s, f'phone-{s[1:]}.png')
+        for s in ['#card-trial', '#card-sunplan', '#card-bill', '#card-notify']: shot(s, f'phone-{s[1:]}.png')
     check(f'no errors on the page {errors}', not errors)
     bad = pg.evaluate("window.__toasts.filter(t => t[0] === 'error')")
     check(f'no error messages {bad}', not bad)

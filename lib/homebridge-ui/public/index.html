@@ -12,9 +12,7 @@
     <div id="todo"></div>
     <div id="today"></div>
     <div id="nowBox" style="display:none"><div id="house"></div><div><div id="houseSay"></div><div id="running"></div></div></div>
-    <div id="energyBox" data-tab="over"><div id="summary"></div><div id="clean"></div><div id="week"></div><div id="lastMonth"></div><div id="forecast"></div></div>
-    <div id="tips"></div>
-    <div id="outcomes"></div>
+    <div id="energyBox" data-tab="over"><div id="summary"></div><div id="clean"></div><div id="week"></div><div id="forecast"></div><div id="tips"></div><div id="outcomes"></div></div>
   </div></details>
 
   <details class="sec" id="sec-appl"><summary><span class="secico" data-secico="home"></span>Appliances <span class="sub" id="sum-appl"></span></summary><div class="body">
@@ -53,7 +51,7 @@
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
       <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on", "not running" and "too much on" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk"><input type="checkbox" id="fClean" data-feature="clean"> <span><b>Clean power</b> <span class="muted">· when your grid is cleanest, and the CO₂ yours makes; needs a free key</span></span></label>
-      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· week ahead, weather, comparing plans, whether solar would pay, bill and usage check, ways to save</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
     </div>
     <h5 class="setgrp">Your home</h5>
@@ -105,6 +103,15 @@
       </div>
     </div></div>
     <div class="card2" id="card-trial" data-foldwrap="trial"><h6 class="foldh" data-fold="trial" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would another plan be cheaper? <span class="muted foldnote" id="trialNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody" id="trial"></div></div>
+    <h5 class="setgrp gsun">Solar, weather and clean power</h5>
+    <div class="card2" id="card-solar" data-savecard data-foldwrap="solar"><h6 class="foldh" data-fold="solar" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Solar <span class="muted foldnote" id="solarNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
+      <div class="psec"><div class="help pdesc">Power going back to the grid is counted and credited. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>A clamp on the inverter's output also shows what the panels made and how much of it you used, and lets appliances be recognised while the sun is out. It must be the other clamp on the same meter. Without it, appliances switched while you're sending power back aren't seen.</div></details></div>
+        <div class="pr"><label class="l" for="solRate">Buy-back rate</label><div class="pc"><input class="form-control pnum" id="solRate" type="number" min="0" step="0.001"><span class="muted">per kWh sent back, as on your bill</span></div></div>
+        <div class="pr"><label class="l" for="solGen">Solar clamp</label><div class="pc"><select class="form-control pwide" id="solGen"></select></div></div>
+        <div class="pr"><label class="l" for="solFlip">Main clamp</label><div class="pc"><label><input type="checkbox" id="solFlip"> It's fitted backwards (use shows as sent back)</label></div></div>
+      </div>
+      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveSolar">Save</button><span class="unsaved-note">Not saved yet</span></div>
+    </div></div>
     <div class="card2" id="card-sunplan" data-savecard data-foldwrap="sunplan"><h6 class="foldh" data-fold="sunplan" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Would solar or a battery pay off? <span class="muted foldnote" id="spNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div id="spHow"></div>
       <div class="psec"><div class="help pdesc">For a home without panels: what they'd have made from the last year's real sunshine, beside what you used each hour. Off until you press the button. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>The sunshine comes from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, then that town's position to about 10 km and your roof's slope and direction. Your readings are never sent. It doesn't need Weather for the forecast switched on: each is turned on and off by itself.</div></details></div>
@@ -130,15 +137,6 @@
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="spGo">Work it out</button><button class="btn btn-link btn-sm" id="spOff" style="display:none">Turn this off</button><span class="unsaved-note">Not saved yet</span><span id="spMsg" class="muted"></span></div>
       <div id="spOut"></div>
-    </div></div>
-    <h5 class="setgrp gsun">Solar, weather and clean power</h5>
-    <div class="card2" id="card-solar" data-savecard data-foldwrap="solar"><h6 class="foldh" data-fold="solar" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Solar <span class="muted foldnote" id="solarNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
-      <div class="psec"><div class="help pdesc">Power going back to the grid is counted and credited. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>A clamp on the inverter's output also shows what the panels made and how much of it you used, and lets appliances be recognised while the sun is out. It must be the other clamp on the same meter. Without it, appliances switched while you're sending power back aren't seen.</div></details></div>
-        <div class="pr"><label class="l" for="solRate">Buy-back rate</label><div class="pc"><input class="form-control pnum" id="solRate" type="number" min="0" step="0.001"><span class="muted">per kWh sent back, as on your bill</span></div></div>
-        <div class="pr"><label class="l" for="solGen">Solar clamp</label><div class="pc"><select class="form-control pwide" id="solGen"></select></div></div>
-        <div class="pr"><label class="l" for="solFlip">Main clamp</label><div class="pc"><label><input type="checkbox" id="solFlip"> It's fitted backwards (use shows as sent back)</label></div></div>
-      </div>
-      <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="saveSolar">Save</button><span class="unsaved-note">Not saved yet</span></div>
     </div></div>
     <div class="card2" id="card-weather" data-savecard data-foldwrap="weather"><h6 class="foldh" data-fold="weather" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Weather for the forecast <span class="muted foldnote" id="wxNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Off unless you turn it on. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Daily temperatures (and, with a solar clamp, sunshine for tomorrow's solar) come from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, and then that town's position to about 10 km. It needs a couple of weeks of readings to learn how your use follows the weather. "Would solar or a battery pay off?" is separate, with its own town.</div></details></div>
