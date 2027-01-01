@@ -222,7 +222,14 @@ it('a PIN set in the Homebridge UI; easy PINs refused; sign in; the page works',
   assert.equal(v.status, 200)
   assert.equal(v.json.result.ok, true)
   const w = v.json.result.result.settings.web
-  assert.deepEqual(Object.keys(w).sort(), ['on', 'pinSet', 'readOnly', 'sessions'])
+  assert.deepEqual(Object.keys(w).sort(), [
+    'awake',
+    'on',
+    'pinSet',
+    'readOnly',
+    'sessions',
+    'today',
+  ])
   assert.ok(!JSON.stringify(v.json).match(/"salt"|"hash"|"tokens"/), 'no PIN hash or sign-in keys sent to the page')
 })
 
@@ -297,6 +304,34 @@ it('an export from the web page carries no PIN or sign-ins', async () => {
   const d = JSON.parse(text)
   assert.equal(d.settings.web, undefined)
   assert.ok(!/"salt"|"tokens"/.test(text))
+})
+
+it('today and Energy only: view-only whatever the View only tick says, and back as it was afterwards', async () => {
+  const web = async () => (await api_('/api/hb', {
+    route: '/call',
+    payload: { action: 'view' },
+  }, cookie)).json.result.result.web
+  const room = async () => JSON.stringify((await api_('/api/hb', {
+    route: '/call',
+    payload: {
+      action: 'roomAdd',
+      args: { name: 'Loft' },
+    },
+  }, cookie)).json)
+  await hb('webSet', { readOnly: false })
+  await hb('webSet', { today: true, awake: true })
+  let w = await web()
+  assert.deepEqual([w.today, w.awake, w.readOnly], [true, true, true])
+  assert.match(await room(), /view-only/)
+  const up = await api_('/api/hb', {
+    route: '/upload/start',
+    payload: { size: 10 },
+  }, cookie)
+  assert.match(JSON.stringify(up.json), /view-only/)
+  await hb('webSet', { today: false })
+  w = await web()
+  assert.deepEqual([w.today, w.readOnly], [false, false])
+  assert.doesNotMatch(await room(), /view-only/)
 })
 
 it('view-only: the web page shows everything but can change nothing, and can\'t download a backup', async () => {

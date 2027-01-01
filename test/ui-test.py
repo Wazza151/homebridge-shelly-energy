@@ -472,6 +472,15 @@ with sync_playwright() as p:
     w.evaluate("for (const d of document.querySelectorAll('details.sec')) d.open = true"); time.sleep(3.5)
     check('web page: Today, Appliances, Devices and Settings work', 'Kettle' in w.inner_text('#appl') and 'Gen2+' in w.inner_text('#dev') and 'Ways to save' in w.inner_text('#tips'))
     check('web page: no PIN controls on it', not w.query_selector('#saveWebPin'))
+    # only Today and Energy, for a screen on the wall
+    pg.select_option('#webShow', 'today'); pg.wait_for_selector('#webAwake', timeout=5000); pg.check('#webAwake')
+    w.wait_for_selector('#he.wall', timeout=10000); seen = lambda: [i for i in ('#sec-appl', '#sec-set', '#tips', '#he-signout', '#today', '#nowBox', '#energyBox') if w.is_visible(i)]
+    check('web page: set to Today and Energy only, it shows just those', seen() == ['#today', '#nowBox', '#energyBox'])
+    for name, width, height in (('HomeView', 544, 544), ('iPad', 1180, 820), ('iPad upright', 820, 1180)):
+        w.set_viewport_size({'width': width, 'height': height}); time.sleep(.5); check(f'web page: fits {name}', w.evaluate('document.documentElement.scrollWidth') <= width)
+        if shots: w.screenshot(path=f'{shots}/wall-{width}.png')
+    w.set_viewport_size({'width': 1100, 'height': 900}); pg.select_option('#webShow', ''); w.wait_for_selector('#sec-set', state='visible', timeout=10000); check('web page: everything again', True)
+    w.evaluate("for (const d of document.querySelectorAll('details.sec')) d.open = true"); time.sleep(1)
     w.click('#sec-set [data-fold="data"]')
     with w.expect_download() as dl: w.click('#export')
     data = json.loads(open(dl.value.path()).read())

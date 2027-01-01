@@ -33,6 +33,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: an alert when too much is on at once, and your readings as a spreadsheet file
 - feat: a live picture of the house in At a glance, in place of the dial and the graph
 - feat: a shorter Today, with one Energy card in tabs, and Settings in the order they are set up
+- feat: the web page can show only Today and Energy, laid out for an iPad or Apple HomeView
 
 ## v1.1.2 (2026-12-28)
 
