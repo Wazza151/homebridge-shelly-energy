@@ -118,7 +118,7 @@
   .he .tip .tx { font-size: var(--f2); opacity: .85; margin-top: .15rem; }
   .he .tip .sv { font-size: var(--f2); margin-top: .3rem; color: var(--ok); font-weight: 600; }
 /* the web page when it's view-only: nothing that would change anything */
-.he.ro #sec-set, .he.ro #addDevBtn, .he.ro #addDev, .he.ro #pat, .he.ro #teachBtn, .he.ro #teach, .he.ro [data-edit], .he.ro [data-todogone], .he.ro [data-setupdone], .he.ro [data-fix], .he.ro [data-roomsedit] { display: none !important; }
+.he.ro #sec-set, .he.ro #addDevBtn, .he.ro #addDev, .he.ro #pat, .he.ro #teachBtn, .he.ro #teach, .he.ro [data-edit], .he.ro [data-todogone], .he.ro [data-setupdone], .he.ro [data-fix], .he.ro [data-roomsedit], .he.ro [data-tipdone], .he.ro [data-tipundone] { display: none !important; }
   /* Electricity plan: sections of label + controls rows, narrow boxes */
   .he .psec { padding: .2rem 0 .6rem; border-bottom: 1px solid var(--line); margin-bottom: .6rem; } .he .psec:has(+ .gap), .he .psec:last-child { border-bottom: 0; }
   .he .psec .ph { font-weight: 600; font-size: var(--f1); text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin: .3rem 0 .5rem; }
@@ -189,7 +189,7 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .seg .btn:first-child { border-radius: 8px 0 0 8px; } .he .seg .btn:last-child { border-radius: 0 8px 8px 0; }
 .he .seg .btn-primary { border-color: var(--accent) !important; }
 /* every block on Today is a card, like those in Settings */
-.he #curve:not(:has(> #curveHead:empty)), .he #curve:has(> #curveSvg > p), .he #energyBox:has(> #summary:not(:empty)), .he #tips:not(:empty) {
+.he #curve:not(:has(> #curveHead:empty)), .he #curve:has(> #curveSvg > p), .he #energyBox:has(> #summary:not(:empty)), .he #tips:not(:empty), .he #outcomes:not(:empty) {
   background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he #sec-today h6.sub2 { margin: 0 0 var(--s2); }
 /* the week grid is part of the Energy card, and folds away with it */
@@ -254,4 +254,4 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he { font-family: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif); }
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
-.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #tips, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
+.he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }

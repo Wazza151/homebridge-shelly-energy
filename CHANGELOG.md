@@ -23,6 +23,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - chore(deps): dependency updates
 - fix: recognise a cycle's heater more often, and count an easing switch-on once
 - feat: what it cost against the period before, last month in short, and what another plan would cost
+- feat: see whether a tip worked, and a tip when two big appliances run together in dear hours
 
 ## v1.1.2 (2026-12-28)
 
