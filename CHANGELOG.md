@@ -24,6 +24,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - fix: recognise a cycle's heater more often, and count an easing switch-on once
 - feat: what it cost against the period before, last month in short, and what another plan would cost
 - feat: see whether a tip worked, and a tip when two big appliances run together in dear hours
+- feat: alerts for an appliance left on, and for a fridge or freezer that has stopped running
 
 ## v1.1.2 (2026-12-28)
 

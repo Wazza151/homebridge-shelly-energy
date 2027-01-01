@@ -52,6 +52,7 @@ const CHARS = [
   'SerialNumber',
   'On',
   'OccupancyDetected',
+  'StatusActive',
   'ContactSensorState',
   'MotionDetected',
   'Active',
