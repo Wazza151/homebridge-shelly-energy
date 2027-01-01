@@ -31,7 +31,7 @@ with sync_playwright() as p:
         pg.click('.ask [data-askok]')
     def screenshot(name):
         if shots: page.screenshot(path=f'{shots}/{name}', full_page=True)
-    pg.wait_for_function("document.querySelector('#gauge .gval') && /W/.test(document.querySelector('#gauge .gval').textContent)", timeout=15000)
+    pg.wait_for_function("/W/.test(document.querySelector('#house [data-h=use]')?.textContent)", timeout=15000)
     check('live watts shown', True)
     check('the window\'s own Save is off: each card saves itself', pg.evaluate('window.__save') is False)
     for d in pg.query_selector_all('details.sec'): d.evaluate('d => d.open = true')
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.wait_for_function("document.querySelector('#solarNote').textContent.includes('with a solar clamp')", timeout=8000)
     check('Solar on: its settings save and the Today card shows what was made', pg.input_value('#solRate') == '0.12' and 'with a solar clamp' in pg.inner_text('#solarNote'))
     check('Getting started has the solar steps', 'solar buy-back rate' in pg.evaluate("document.querySelector('#todo').textContent") or not pg.evaluate("document.querySelector('#todo .checklist')"))
-    check('Solar card sits right under Today\'s figures', pg.evaluate("document.querySelector('#today').nextElementSibling.id") == 'solar')
+    check('Solar card sits right under Today\'s figures', pg.evaluate("document.querySelector('#nowBox').nextElementSibling.id") == 'solar')
     pg.click('#fSolar'); time.sleep(1.2)
     check('Solar switched off again: gone', not pg.is_visible('#card-solar') and not pg.is_visible('#solar'))
     check('off: their cards are not there', not any(pg.is_visible(s) for s in ('#card-bill', '#card-weather', '#card-notify', '#card-web', '#forecast', '#tips', '#recStart')))
@@ -273,7 +273,8 @@ with sync_playwright() as p:
     pg.wait_for_function("document.querySelector('#clean').textContent.includes('84 g')", timeout=10000); time.sleep(1)
     clean = pg.inner_text('#clean')
     check('clean power: the grid now, 24 hours and the cleanest ones', 'Cleaner hours today' in clean and 'cleanest hours today' in clean and len(pg.query_selector_all('.cbars i')) == 24 and pg.query_selector('.cbars i.low') is not None)
-    check('clean power: its card sits right under Power today', pg.evaluate("document.querySelector('#curve').nextElementSibling.id") == 'clean')
+    check('clean power: a leaf on the house picture in a cleaner hour, and not in another', bool(pg.query_selector('#house .hleaf')) == bool(pg.query_selector('#clean .cbars i.low.now')))
+    check('clean power: its card sits right under the house and solar', pg.evaluate("document.querySelector('#solar').nextElementSibling.id") == 'clean')
     check('clean power: the key is kept out of the page', pg.input_value('#czKey') == '' and 'Saved' in pg.get_attribute('#czKey', 'placeholder') and 'made-up-key' not in pg.content())
     screenshot('6-clean.png')
     # Where it went: by room, and 7 days against the 7 before; this month so far and where it's heading; a budget
@@ -371,12 +372,10 @@ with sync_playwright() as p:
     check('and Link goes through without typing anything', 'via' in pg.evaluate("[...document.querySelectorAll('#appl .arow')].find(r => r.textContent.includes('Toaster')).textContent"))
     check('Find Shellys: closed', pg.inner_text('#found').strip() == '')
     screenshot('6-find.png')
-    # the power graph on Today: drawn from the readings so far, with a readout when pointing at it
     pg.evaluate("document.querySelector('#sec-today').open = true")
-    pg.wait_for_selector('#curveSvg svg path', state='attached', timeout=20000)  # a few minutes of readings: a short line
-    # Ways to save and Where it went fold away (remembered); the power graph stays
+    # Ways to save and Where it went fold away (remembered); the house stays
     pg.evaluate("document.querySelector('#sec-today').open = true"); pg.click('#tips [data-fold]'); pg.click('#summary [data-fold]'); time.sleep(.5)
-    check('Ways to save and Where it went can be hidden, the graph stays', 'hidden' in pg.inner_text('#tips') and 'hidden' in pg.inner_text('#summary') and not pg.query_selector('#summary .seg') and pg.query_selector('#curveSvg svg'))
+    check('Ways to save and Where it went can be hidden, the house stays', 'hidden' in pg.inner_text('#tips') and 'hidden' in pg.inner_text('#summary') and not pg.query_selector('#summary .seg') and pg.query_selector('#house svg'))
     time.sleep(3.5); check('and stay hidden through the refresh', 'hidden' in pg.inner_text('#tips') and not pg.query_selector('#summary .seg'))
     pg.click('#tips [data-fold]'); pg.click('#summary [data-fold]'); time.sleep(1.5)
     check('shown again', 'hidden' not in pg.inner_text('#tips') and pg.query_selector('#summary .seg'))
@@ -441,11 +440,9 @@ with sync_playwright() as p:
     check('the week grid has a Solar view', 'Made by your panels' in pg.evaluate("document.querySelector('#week').textContent"))
     pg.evaluate("document.querySelector('#week [data-wkmode=\\'kwh\\']').click()"); pg.click('#fSolar'); time.sleep(1.5)
     check('no Solar view with Solar off', not pg.query_selector('#week [data-wkmode="solar"]'))
-    check('Power today has a dial with the watts now; the status bar no longer shows them', pg.query_selector('#gauge svg path') is not None and 'W' in pg.inner_text('#gauge .gval') and 'now' not in pg.inner_text('#status'))
-    check('Today has a power graph', 'Power today' in pg.inner_text('#curveHead') and len(pg.query_selector_all('#curveSvg svg path')) >= 2)
-    box = pg.query_selector('#curveSvg svg').bounding_box(); pg.hover('#curveSvg svg', position={'x': box['width'] * 0.9, 'y': box['height'] / 2}); time.sleep(.2)
-    check('pointing at the graph shows the watts at that time', ':' in pg.inner_text('#curveTip') and ('today' in pg.inner_text('#curveTip') or 'later' in pg.inner_text('#curveTip')))
-    screenshot('7-curve.png')
+    check('At a glance has the house with the watts now; the status bar no longer shows them', 'W' in pg.evaluate("document.querySelector('#house [data-h=use]').textContent") and 'now' not in pg.inner_text('#status'))
+    check('the dial and the graph are gone, and today\'s peak is said in words', not pg.query_selector('#gauge') and not pg.query_selector('#curveSvg') and 'peak' in pg.inner_text('#houseSay'))
+    screenshot('7-house.png')
     # the web page: a PIN set here, then the page on its own port in a separate window
     pg.evaluate("document.querySelector('#sec-set').open = true")
     check('the web page waits for a PIN before it opens', 'opens once you set a PIN' in pg.inner_text('#webcard') and f':{int(port) + 5}/' not in pg.inner_text('#webcard'))
@@ -464,7 +461,7 @@ with sync_playwright() as p:
     w.fill('#he-pin', '0000x'); w.click('#he-go'); time.sleep(.5)
     check('web page: a wrong PIN is refused', "isn't right" in w.inner_text('#he-login-err'))
     w.fill('#he-pin', '482617'); w.click('#he-go')
-    w.wait_for_function("document.querySelector('#gauge .gval') && /W/.test(document.querySelector('#gauge .gval').textContent)", timeout=15000)
+    w.wait_for_function("/W/.test(document.querySelector('#house [data-h=use]')?.textContent)", timeout=15000)
     w.evaluate("for (const d of document.querySelectorAll('details.sec')) d.open = true"); time.sleep(3.5)
     check('web page: Today, Appliances, Devices and Settings work', 'Kettle' in w.inner_text('#appl') and 'Gen2+' in w.inner_text('#dev') and 'Ways to save' in w.inner_text('#tips'))
     check('web page: no PIN controls on it', not w.query_selector('#saveWebPin'))

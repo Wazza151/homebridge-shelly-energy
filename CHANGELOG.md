@@ -31,6 +31,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: whether solar or a battery would pay off, from the home's own readings and a year of real sunshine
 - feat: lights for the Shelly, Matter and Apple Home, today's solar in At a glance, and notes tucked behind "More about this"
 - feat: an alert when too much is on at once, and your readings as a spreadsheet file
+- feat: a live picture of the house in At a glance, in place of the dial and the graph
 
 ## v1.1.2 (2026-12-28)
 

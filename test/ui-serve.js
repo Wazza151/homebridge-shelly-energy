@@ -209,10 +209,14 @@ startFakeGen2(port + 7, { password: true, id: 'shellyplus1-locked' })
 // a device whose name is HTML: must show as text, never run
 startFakeGen1(port + 8, { type: 'SHSW-1', name: '<img src=x onerror="window.__pwned=1">Evil', mac: 'A1B2C3D4E5F7' })
 const scanHosts = [1, 2, 3, 6, 7, 8].map(n => `127.0.0.1:${port + n}`)
+let held = false // /meter sets the clamps by hand
 // the house: 300 W, a 1.2 kW load on for 20 s every 70 s, so steps to name appear quickly
 let k = 0
 setInterval(() => {
   k = (k + 1) % 70
+  if (held) {
+    return
+  }
   em.st.w = 300 + (k < 20
     ? 1200
     : 0) + (relay.st.state ? 1500 : 0) + (plug.st.on[0] ? plug.st.w[0] : 0)
@@ -285,9 +289,10 @@ function pairing(matter, homekit) {
 }
 pairing(4937, true)
 const log = fakeLog()
+let platform = null
 if (!fresh) {
   plugin(api)
-  const platform = new api.Platform(log, config[0], api)
+  platform = new api.Platform(log, config[0], api)
   platform.matterDevices.worker = path.join(HERE, 'fake-matter-worker.js')
   platform.scanAddresses = () => ({
     networks: ['test'],
@@ -324,6 +329,17 @@ http
     if (req.url.startsWith('/pairing?')) {
       const q = new URL(req.url, 'http://x').searchParams
       pairing(+q.get('matter'), q.get('homekit') === '1')
+      return json({})
+    }
+    // /meter?w=-2100&w2=3200&bat=1500: what the two clamps read from now on, and a battery's watts, which nothing measures yet
+    if (req.url.startsWith('/meter?')) {
+      const q = new URL(req.url, 'http://x').searchParams
+      held = true
+      em.st.w = +q.get('w')
+      em.st.w2 = +(q.get('w2') || 0)
+      platform.engine.batNow = q.has('bat')
+        ? +q.get('bat')
+        : null
       return json({})
     }
     // like the Homebridge UI: the page runs in a sandboxed frame without allow-modals or allow-downloads, so confirm(), prompt() and downloads are blocked

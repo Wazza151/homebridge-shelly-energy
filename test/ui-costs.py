@@ -23,7 +23,7 @@ with sync_playwright() as p:
     def text(sel): return pg.inner_text(sel)
     def wait(sel, words, t=20000): pg.wait_for_function('([s, w]) => document.querySelector(s)?.textContent.includes(w)', arg=[sel, words], timeout=t)
     def answer(): pg.wait_for_selector('.ask button.btn-primary, [data-ask] button.btn-primary, .askbox button.btn-primary', timeout=5000).click()
-    pg.wait_for_selector('#gauge .gval', timeout=15000)
+    pg.wait_for_selector('#house [data-h=use]', timeout=15000)
     pg.evaluate("document.querySelector('#sec-set').open = true; document.querySelector('#sec-today').open = true"); time.sleep(1)
     check('costs are off on a new install', not pg.is_visible('#card-trial') and not pg.is_visible('#lastMonth'))
     # the lights: the Shelly, Matter and Apple Home
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     check('a limit for the whole house', pg.input_value('#overKw') == '0.5')
     pg.fill('#overKw', ''); pg.press('#overKw', 'Tab'); time.sleep(1); check('and off again', pg.input_value('#overKw') == '')
     # opened by itself: the test's frame blocks downloads, as older Homebridge UIs do
-    own = page.context.browser.new_page(); own.goto(f'http://127.0.0.1:{port}/inner'); own.wait_for_selector('#gauge .gval', timeout=15000)
+    own = page.context.browser.new_page(); own.goto(f'http://127.0.0.1:{port}/inner'); own.wait_for_selector('#house [data-h=use]', timeout=15000)
     own.evaluate("document.querySelector('#sec-set').open = true"); time.sleep(1.5)
     if not own.is_visible('[data-csv="day"]'): own.click('[data-fold="data"]'); time.sleep(.5)
     for by in ('day', 'hour'):
@@ -117,6 +117,21 @@ with sync_playwright() as p:
     pg.click('#fSolar'); time.sleep(1.5); check('not shown to a home with panels', not pg.is_visible('#card-sunplan'))
     check('with Solar on, At a glance has today\'s', 'solar sent back today' in text('#today'))
     wait('#today', 'after solar credit', 5000); check('and today\'s cost follows at once', True)
+    # the house right now
+    def meter(q): urllib.request.urlopen(f'http://127.0.0.1:{port}/meter?{q}').read(); time.sleep(8)
+    say = lambda: text('#houseSay'); flows = lambda: sorted(c.split('-')[1].split()[0] for c in pg.evaluate("[...document.querySelectorAll('#house .hf')].map(g => g.getAttribute('class'))"))
+    meter('w=-900'); check('solar with no clamp: what the home uses isn\'t known while power goes back', 'more than you use' in say() and pg.evaluate("document.querySelector('#house [data-h=use]').textContent") == '–')
+    pg.click('#card-solar .foldh') if not pg.is_visible('#solGen') else None
+    pg.select_option('#solGen', 'em1:1'); pg.click('#saveSolar'); meter('w=-2100&w2=3200'); shot('#nowBox', 'house-sunny.png')
+    check('sunny: the sun runs the home and the rest goes back', 'The sun is running your home. 2.1 kW is going back' in say() and flows() == ['grid', 'sun'])
+    pg.evaluate("window.__dots = document.querySelector('#house .hf-sun')"); meter('w=-2000&w2=3200')
+    check('a new figure changes in place, so the dots don\'t jump', pg.evaluate("window.__dots === document.querySelector('#house .hf-sun')") and '2.00 kW' in pg.evaluate("document.querySelector('#house [data-h=grid]').textContent"))
+    meter('w=1300&w2=600'); shot('#nowBox', 'house-some-sun.png'); check('some sun: a share, and the rest bought', 'The sun is covering about 32%. The rest is bought' in say())
+    check('no battery in the picture: nothing measures one yet', not pg.query_selector('#house .spbat'))
+    meter('w=600&w2=0&bat=1500'); shot('#nowBox', 'house-battery.png'); check('a battery, once one is measured', 'The battery is covering' in say() and flows() == ['bat', 'grid'])
+    meter('w=-500&w2=3000&bat=-1500'); shot('#nowBox', 'house-charging.png'); check('and charging', 'charging the battery' in say() and flows() == ['bat', 'grid', 'sun'])
+    meter('w=1400'); pg.select_option('#solGen', ''); pg.click('#saveSolar'); time.sleep(1); pg.click('#fSolar'); time.sleep(4); shot('#nowBox', 'house-no-solar.png')
+    check('no solar: the home and the power company only', flows() == ['grid'] and not pg.query_selector('#house .sppanel')); pg.click('#fSolar'); time.sleep(1.5)
     pg.click('#fSolar'); time.sleep(1.5)
     pg.click('#spOff'); pg.wait_for_function("document.querySelector('#spOut').innerText === ''", timeout=8000)
     check('turned off again', 'off' in text('#spNote'))

@@ -20,7 +20,7 @@ with sync_playwright() as p:
     pg = next(f for f in page.frames if f.url.endswith('/inner'))
     def shot(sel, name):
         if shots: pg.query_selector(sel).screenshot(path=f'{shots}/{name}')
-    pg.wait_for_selector('#gauge .gval', timeout=15000)
+    pg.wait_for_selector('#house [data-h=use]', timeout=15000)
     for d in pg.query_selector_all('details.sec'): d.evaluate('d => d.open = true')
     pg.wait_for_function("document.querySelectorAll('#emChannel option').length >= 4", timeout=20000)
     # recordings are part of Advanced (Settings → Features), and the Settings cards start closed

@@ -81,9 +81,7 @@
   .he .wk { display: grid; grid-template-columns: 4.2em repeat(24, minmax(0, 1fr)) 4.5em; gap: 2px; font-size: var(--f1); align-items: center; }
   .he .wk .c { height: 1.3rem; border-radius: 3px; } .he .wk .r { height: 4px; border-radius: 2px; margin-bottom: 2px; } .he .wk .h { opacity: .6; text-align: left; white-space: nowrap; } .he .wk .d { opacity: .75; white-space: nowrap; }
   .he .wk .t { text-align: right; opacity: .75; white-space: nowrap; }
-  .he .curve-row { display: flex; gap: 1rem; align-items: center; } .he .curve-row > #curveSvg { flex: 1; min-width: 0; } .he #gauge { flex: 0 0 auto; width: 190px; }
-  @media (max-width: 560px) { .he .curve-row { flex-direction: column; align-items: stretch; } .he #gauge { align-self: center; } }
-  .he #curveSvg svg { width: 100%; height: auto; display: block; touch-action: pan-y; } .he #curve { margin: .8rem 0; } .he .pill.warn { border-color: var(--warn); }
+  .he .pill.warn { border-color: var(--warn); }
   .he .btn-link { padding: 0 .25rem; vertical-align: baseline; }
   .he .actions { white-space: nowrap; text-align: right; }
   .he .err { color: var(--bad); font-size: var(--f1); }
@@ -189,7 +187,7 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .seg .btn:first-child { border-radius: 8px 0 0 8px; } .he .seg .btn:last-child { border-radius: 0 8px 8px 0; }
 .he .seg .btn-primary { border-color: var(--accent) !important; }
 /* every block on Today is a card, like those in Settings */
-.he #curve:not(:has(> #curveHead:empty)), .he #curve:has(> #curveSvg > p), .he #energyBox:has(> #summary:not(:empty)), .he #tips:not(:empty), .he #outcomes:not(:empty) {
+.he #nowBox, .he #energyBox:has(> #summary:not(:empty)), .he #tips:not(:empty), .he #outcomes:not(:empty) {
   background: var(--soft); border-radius: 10px; padding: var(--s3); margin: var(--s2) 0; }
 .he #sec-today h6.sub2 { margin: 0 0 var(--s2); }
 /* the week grid is part of the Energy card, and folds away with it */
@@ -266,9 +264,9 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .spanswer { font-size: 1.1em; margin: 0 0 .5rem; }
 .he .sprough { margin: 0 0 .5rem; }
 .he .spquote td { background: rgba(127,127,127,.1); }
-.he .sphow { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.2rem; align-items: center; margin-bottom: 1rem; --spself: #1f9d63; --spback: #c98500; --spbuy: #7d7d7d; --spbat: #3d7fd6; }
+.he .sphow { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.2rem; align-items: center; margin-bottom: 1rem; --spself: var(--ok); --spback: var(--warn); --spbuy: #7d7d7d; --spbat: #3d7fd6; }
 @media (min-width: 720px) { .he .sphow { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
-.he .spday { --spself: #1f9d63; --spback: #c98500; --spbuy: rgba(127,127,127,.55); --spbat: #3d7fd6; }
+.he .spday { --spself: var(--ok); --spback: var(--warn); --spbuy: rgba(127,127,127,.55); --spbat: #3d7fd6; }
 .he .sphow svg, .he .spday svg { width: 100%; max-width: 30rem; height: auto; display: block; }
 .he .spday svg { max-width: 42rem; margin: .5rem 0 .2rem; }
 .he .spday svg text { font-size: 10px; fill: currentColor; opacity: .7; }
@@ -280,14 +278,15 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .sphow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: var(--f2); }
 .he .sphow li { display: flex; gap: .6rem; align-items: flex-start; }
 .he .spn { flex: none; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; color: #fff; }
-.he .spn.b1 { background: #f5b800; color: #111; } .he .spn.b2 { background: #167a4a; } .he .spn.b3 { background: #c98500; color: #111; } .he .spn.b4 { background: #666; }
+.he .spn.b1 { background: var(--lit); color: #111; } .he .spn.b2 { background: #167a4a; } .he .spn.b3 { background: var(--warn); color: #111; } .he .spn.b4 { background: #666; }
 .he .spb circle { stroke: none; } .he .spb text { font-size: 12px; font-weight: 700; fill: #fff; } .he .spb.b1 text, .he .spb.b3 text { fill: #111; }
-.he .spb.b1 circle { fill: #f5b800; } .he .spb.b2 circle { fill: #167a4a; } .he .spb.b3 circle { fill: #c98500; } .he .spb.b4 circle { fill: #666; }
-.he .spsun circle { fill: #f5b800; } .he .spsun line, .he .spbeam line { stroke: #f5b800; stroke-width: 3; stroke-linecap: round; } .he .spbeam line { stroke-dasharray: 1 7; }
+.he .spb.b1 circle { fill: var(--lit); } .he .spb.b2 circle { fill: #167a4a; } .he .spb.b3 circle { fill: var(--warn); } .he .spb.b4 circle { fill: #666; }
+.he .spsun circle { fill: var(--lit); } .he .spsun line, .he .spbeam line { stroke: var(--lit); stroke-width: 3; stroke-linecap: round; } .he .spbeam line { stroke-dasharray: 1 7; }
 .he .spground { stroke: currentColor; opacity: .35; stroke-width: 2; }
-.he .spwall { fill: rgba(127,127,127,.18); } .he .sproof { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
-.he .sppanel rect { fill: #24508f; stroke: #9db9e0; stroke-width: 1; }
-.he .spwin { fill: #ffd75e; } .he .spline { stroke: rgba(0,0,0,.45); stroke-width: 1.5; fill: none; } .he .spdoor { fill: currentColor; opacity: .4; }
+/* the house wears the Homebridge theme's colour, like the rest of the page */
+.he .spwall { fill: var(--accent); opacity: .16; } .he .sproof { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.he .sppanel rect { fill: #2b3350; fill: color-mix(in srgb, var(--accent) 45%, #18203a); stroke: #fff; stroke-opacity: .55; stroke-width: 1; }
+.he .spwin { fill: var(--lit); } .he .spline { stroke: rgba(0,0,0,.45); stroke-width: 1.5; fill: none; } .he .spdoor { fill: var(--accent); opacity: .6; }
 .he .sppole { stroke: currentColor; stroke-width: 4; stroke-linecap: round; opacity: .6; fill: none; }
 .he .spself, .he .spback, .he .spbuy { fill: none; stroke-width: 4; stroke-linecap: round; }
 .he .spself { stroke: var(--spself); } .he .spback { stroke: var(--spback); } .he .spbuy { stroke: var(--spbuy); }
@@ -299,3 +298,17 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he .morerow details.more { margin: 0; } .he .morerow details.more[open] { flex: 0 0 100%; }
 .he .morerow p { margin: 0 0 .4rem; } .he #flowPick:empty { display: none; }
 .he .kpis.five { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+/* the house right now, in At a glance */
+.he #nowBox { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2) var(--s4); align-items: center; }
+@media (min-width: 720px) { .he #nowBox { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); } }
+.he #house { --spself: var(--ok); --spback: var(--warn); --spbuy: var(--accent); --spbat: #3d7fd6; }
+.he #house svg { width: 100%; max-width: 27rem; max-height: 15.5rem; height: auto; display: block; margin: 0 auto; }
+.he #house text { fill: currentColor; } .he .hn { font-size: 15px; font-weight: 700; } .he .hbig { font-size: 21px; } .he #house .hl { font-size: 11.5px; opacity: .8; }
+.he .hcloud { fill: currentColor; opacity: .35; }
+.he .hf path { fill: none; stroke: var(--spbuy); stroke-linecap: round; } .he .hf-sun path { stroke: var(--spself); } .he .hf-bat path { stroke: var(--spbat); } .he .hf.out path { stroke: var(--spback); }
+.he .hf .hft { opacity: .25; } .he .hf .hfd { stroke-dasharray: .1 15.9; animation: hflow 1.1s linear infinite; }
+@keyframes hflow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .he .hf .hfd { animation: none; } }
+.he #houseSay { margin-bottom: var(--s3); } .he #running .running { justify-content: flex-start; }
+.he .hleaf path { fill: var(--ok); } .he .hleaf .vein { fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: 1.6; stroke-linecap: round; } .he [data-cleaner].now { color: var(--ok); font-weight: 600; }
+.he #running .pill { max-width: 100%; white-space: normal; }

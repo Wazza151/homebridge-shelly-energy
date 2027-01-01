@@ -73,7 +73,8 @@ server for the live connection), `fake-matter-worker.js` (the Matter controller 
 api.matter, for the unit tests).
 
 `ui-costs.py`, run the same way on a freshly started `ui-serve.js`, checks the cost cards, tips, alerts, the usage file and a
-week's recording on made-up history (about a minute).
+week's recording on made-up history (about a minute). `/meter?w=-2100&w2=3200&bat=1500` on `ui-serve.js`
+sets what the two clamps read, and a battery's watts, for the house picture.
 
 A fresh install (no block in config.json, plugin not running):
 
