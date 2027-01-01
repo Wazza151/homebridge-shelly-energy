@@ -127,7 +127,7 @@
   .he .pc .money { width: 8.5rem; flex: none; } .he #sec-set .pc .money > .form-control { width: 100%; }
   .he .pc select.form-control { max-width: 14rem; } .he #sec-set .pc .pnum { width: 5rem; } .he #sec-set .pc .pwide { width: 15rem; max-width: 100%; } .he #sec-set .pc .pcur { width: 4rem; }
   .he .pc .help { margin: 0; }
-  .he .pchk { display: flex; gap: .5rem; align-items: baseline; font-weight: 400; margin: .35rem 0; }
+  .he .pchk { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; margin: .35rem 0; }
   @media (max-width: 560px) { .he .pr { grid-template-columns: 1fr; gap: .2rem; } }
   .he #health .psec { border-bottom: 1px solid var(--line); }
   .he .pdesc { margin: 0 0 .5rem; }
@@ -339,3 +339,19 @@ body:has(.he.wall) .wrap { max-width: 1400px; padding: .6rem; } .he.wall #sec-to
 }
 @media (pointer: coarse) { .he.wall .btn { min-height: 44px; } }
 .he #energyBox > #outcomes:not(:empty) { margin-top: var(--s4); }
+/* the tabs and choices not picked: as easy to read as the rest */
+.he .seg .btn-outline-secondary { color: inherit !important; } .he .seg .btn-outline-secondary:hover { background: rgba(127,127,127,.2); }
+.he .pchk > input[type=checkbox] { flex: none; margin: .15rem 0 0; }
+.he [data-notify].pnum { width: 5rem; } .he .onphone { display: none; }
+/* tables on a phone: everything fits, nothing runs off the side */
+@media (max-width: 560px) {
+  .he th, .he td { padding-left: .2rem; padding-right: .2rem; } .he th.num { white-space: normal; }
+  .he td.nm { position: relative; padding-left: 2rem; } .he td.nm > .ico { position: absolute; left: 0; }
+  .he .fclast td.num .muted { display: block; font-size: var(--f1); }
+  .he .onphone { display: inline; } .he .offphone { display: none; } .he #sec-set [data-notify].pnum { width: 3.6rem; padding-left: .4rem; padding-right: .2rem; }
+}
+/* an appliance's own settings: room for the longest choice, and for the alerts */
+.he [data-form] .row2 { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+@media (min-width: 700px) { .he .alertrow { grid-column: span 2; } }
+@media (max-width: 560px) { .he:not(.wall) .kpis { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .he .eappl td, .he .eappl th { padding-left: .1rem; padding-right: .1rem; } .he .eappl td.nm { padding-left: 1.75rem; } }

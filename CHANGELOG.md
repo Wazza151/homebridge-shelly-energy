@@ -35,6 +35,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: a shorter Today, with one Energy card in tabs, and Settings in the order they are set up
 - feat: the web page can show only Today and Energy, laid out for an iPad or Apple HomeView
 - feat: ways to save is a tab of the Energy card
+- feat: an appliance's icon follows its name as it is typed, and every table fits a phone
 
 ## v1.1.2 (2026-12-28)
 

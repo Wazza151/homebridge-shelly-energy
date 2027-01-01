@@ -88,7 +88,7 @@ with sync_playwright() as p:
     shot('#tips', 'costs-tips.png')
     check('a tip about the dryer and oven', 'The Dryer and Oven often run together' in text('#tips'))
     pg.click('#tips [data-tipdone^="shift:"]'); wait('#outcomes', 'Too soon to say')
-    check('"I\'ve done this": watched, and not suggested again meanwhile', 'Run the Dryer in cheaper hours' not in text('#tips') and '0 of 14 days' in text('#outcomes'))
+    check('"I\'ve done this": watched, and not suggested again meanwhile', 'Dryer: run it in cheaper hours' not in text('#tips') and '0 of 14 days' in text('#outcomes'))
     shot('#outcomes', 'costs-outcome.png')
     pg.click('#outcomes [data-tipundone]'); wait('#tips', 'cheaper hours')
 
