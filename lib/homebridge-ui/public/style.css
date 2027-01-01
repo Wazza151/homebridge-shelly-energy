@@ -58,7 +58,6 @@
   .he .checklist .done { opacity: .6; text-decoration: line-through; }
   .he .grp-h { font-size: var(--f1); text-transform: uppercase; letter-spacing: .04em; opacity: .6; margin: .8rem 0 .35rem; font-weight: 600; }
   @media (max-width: 560px) {
-    .he .kpis { grid-template-columns: 1fr 1fr; }
     .he .found-card .fact { margin-left: 0; width: 100%; flex-wrap: wrap; } .he .found-card .chip { white-space: normal; text-align: left; }
   }
   .he h6.foldh, .he .foldh { cursor: pointer; user-select: none; } .he .foldh .caret { display: inline-block; width: 1em; opacity: .7; }
