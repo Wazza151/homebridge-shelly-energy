@@ -22,6 +22,8 @@ No Homebridge, Shelly or Matter hardware needed: everything runs against stand-i
     never removing tiles this plugin didn't publish).
   - `discover.test.js`: Find Shellys: which addresses are asked (home network only), each kind of Shelly found, .local names.
   - `programmes.test.js`: appliances on their own plug: long pauses, starts, finishing, time left and what they're doing.
+  - `money.test.js`, `outcome.test.js`, `watch.test.js`, `usage-file.test.js`: the cost figures and another plan, whether a tip
+    worked, the left-on and not-running alerts, and usage files (all made up) from power companies.
   - `steps.test.js`: whole-house steps that aren't one clean jump (surges, slow switch-ons, a compressor's switch-off).
   - `one-matter.test.js`: the Matter reader uses one copy of matter.js, however npm laid them out.
   - `clean.test.js`: clean power: asking Electricity Maps (a pretend one), the cleaner hours, CO₂, the tile, tips, and the key kept out
@@ -67,6 +69,9 @@ python3 -I -u test/ui-test.py 8599 /tmp/shots
 Stand-ins: `fake-shelly.js` (HomeKit firmware Shelly 1, Gen1 and Gen2 Shellys, Shelly EM Gen4, with a small WebSocket
 server for the live connection), `fake-matter-worker.js` (the Matter controller helper), `fake-homebridge.js` (HAP +
 api.matter, for the unit tests).
+
+`ui-costs.py`, run the same way on a freshly started `ui-serve.js`, checks the cost cards, tips, alerts, the usage file and a
+week's recording on made-up history (about a minute).
 
 A fresh install (no block in config.json, plugin not running):
 

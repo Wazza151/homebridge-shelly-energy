@@ -84,6 +84,64 @@ fs.copyFileSync(path.join(HERE, 'fixtures', 'backup.json'), path.join(files, 'sa
     }
   }
   fs.writeFileSync(path.join(files, 'month.json'), JSON.stringify(x))
+  // eighty days of it, cheaper in the last month, with an oven on beside the dryer some evenings and a freezer; and the power
+  // company's own file for the last three weeks, half-hourly, in New Zealand's standard form (for ui-costs.py)
+  const long = JSON.parse(JSON.stringify(x))
+  long.sigs.push({
+    id: 'testoven0001',
+    name: 'Oven',
+    icon: 'oven',
+    watts: 2400,
+    kwh: 20,
+    runs: 20,
+    stages: [],
+  })
+  const p2 = n => String(n).padStart(2, '0')
+  const rows = ['HDR,ICPCONS,1.4,PWRCO,PWRC,CUST,01/01/2026,REQ1,1,01/01/2026,01/01/2026']
+  for (let i = 1; i <= 80; i++) {
+    const t = new Date()
+    t.setHours(12, 0, 0, 0)
+    t.setDate(t.getDate() - i)
+    const h = Array.from({ length: 24 }).fill(i > 30
+      ? 0.4
+      : 0.3)
+    const none = () => Array.from({ length: 24 }).fill(0)
+    const dry = none()
+    dry[18] = 1.5 + (i % 3) * 0.1
+    const oven = none()
+    oven[18] = i % 3
+      ? 0
+      : 1.2
+    const oh = [...h]
+    h[18] += dry[18] + oven[18]
+    const total = h.reduce((a, b) => a + b, 0)
+    long.energy[key(t.getTime())] = {
+      total,
+      apps: { testdryer01: dry[18], testoven0001: oven[18] },
+      other: total - dry[18] - oven[18],
+      peak: 2500,
+      peakT: 0,
+      h,
+      ah: { testdryer01: dry, testoven0001: oven },
+      oh,
+      base: 250,
+    }
+    if (i <= 21) {
+      const at = (n, sec) => {
+        const x = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 0, n * 30, sec)
+        return `${p2(x.getDate())}/${p2(x.getMonth() + 1)}/${x.getFullYear()} ${p2(x.getHours())}:${p2(x.getMinutes())}:${p2(x.getSeconds())}`
+      }
+      for (let n = 0; n < 48; n++) {
+        const v = h[n >> 1] / 2 + (n >= 34 && n < 40
+          ? 0.2
+          : 0)
+        rows.push(`DET,,0000000000XX000,000,,M1,X,UN,24,${at(n, 1)},${at(n + 1, 0)},RD,${v.toFixed(2)},`)
+      }
+    }
+  }
+  fs.writeFileSync(path.join(files, 'long.json'), JSON.stringify(long))
+  fs.writeFileSync(path.join(files, 'usage.csv'), rows.join('\r\n'))
+  fs.writeFileSync(path.join(files, 'other.csv'), `Name,A PERSON\nWhen,Reading,Used\n${[1, 2, 3].map(n => `${p2(n)}/04/2026,${900 + n},${5 + n}`).join('\n')}\n`)
 }
 let config = [
   {
