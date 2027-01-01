@@ -26,6 +26,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: see whether a tip worked, and a tip when two big appliances run together in dear hours
 - feat: alerts for an appliance left on, and for a fridge or freezer that has stopped running
 - feat: record a week of readings, carried on after a restart
+- feat: compare with a usage file from the power company (New Zealand's EIEP 13A, Green Button or another CSV)
 
 ## v1.1.2 (2026-12-28)
 

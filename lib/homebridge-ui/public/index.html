@@ -53,7 +53,7 @@
   <details class="sec" id="sec-set"><summary><span class="secico" data-secico="settings"></span>Settings <span class="sub" id="sum-set"></span></summary><div class="body">
     <div class="card2" id="card-features"><h6>Features</h6>
       <p class="help" style="margin-top:0">Switch on what you want. Turning one off hides it and keeps its settings. Saved at once.</p>
-      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, bill check, ways to save</span></span></label>
+      <label class="pchk"><input type="checkbox" id="fCosts" data-feature="costs"> <span><b>Costs</b> <span class="muted">· last month, week ahead, weather, comparing plans, bill and usage check, ways to save</span></span></label>
       <label class="pchk"><input type="checkbox" id="fAlerts" data-feature="alerts"> <span><b>Alerts</b> <span class="muted">· "finished", "running too long", "left on" and "not running" tiles in Apple Home; turning this off removes them</span></span></label>
       <label class="pchk" id="fAdvRow"><input type="checkbox" id="fAdvanced" data-feature="advanced"> <span><b>Advanced</b> <span class="muted">· web page, recordings, recognition check</span></span></label>
       <label class="pchk"><input type="checkbox" id="fSolar" data-feature="solar"> <span><b>Solar</b> <span class="muted">· for homes with panels: power sent back, buy-back credit, self-use</span></span></label>
@@ -95,6 +95,11 @@
       </div>
       <div class="gap" style="margin-top:.7rem"><button class="btn btn-primary btn-sm" id="addBill">Check this bill</button></div>
       <div id="bills"></div>
+      <div class="psec" style="margin-top:1rem"><div class="ph">Usage file</div><div class="help pdesc">Compare day by day with your power company's own figures. Most let you download your usage as a CSV or Green Button file. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>New Zealand's standard file (EIEP 13A), Green Button, and most other CSVs with a date and kWh on each row. Hourly or half-hourly is best. Only the kWh for each day and hour is kept: the file isn't, nor any name, address or account number in it. Nothing is sent over the internet.</div></details></div>
+        <div class="gap"><label class="btn btn-outline-secondary btn-sm" style="margin:0">Choose a usage file…<input type="file" id="useFile" accept=".csv,.xml,.json,.txt,text/csv,text/xml,application/xml" hidden></label><span id="useMsg" class="muted"></span></div>
+        <div id="usePreview"></div>
+        <div id="useResult"></div>
+      </div>
     </div></div>
     <div class="card2" id="card-weather" data-savecard data-foldwrap="weather"><h6 class="foldh" data-fold="weather" role="button" tabindex="0" aria-label="Show or hide"><span class="caret"></span>Weather for the forecast <span class="muted foldnote" id="wxNote" style="font-weight:400;font-size:var(--f1)"></span></h6><div class="foldbody">
       <div class="psec"><div class="help pdesc">Off unless you turn it on. <details class="more inl"><summary title="More about this" aria-label="More about this"></summary><div>Daily temperatures (and, with a solar clamp, sunshine for tomorrow's solar) come from Open-Meteo (free for non-commercial use, no account). The plugin sends it only the town you look up, and then that town's position to about 10 km. It needs a couple of weeks of readings to learn how your use follows the weather.</div></details></div>

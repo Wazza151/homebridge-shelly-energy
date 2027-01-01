@@ -255,3 +255,9 @@ body.dark-mode .he .form-control { background-color: #333; color: #eee; border-c
 .he button, .he input, .he select, .he textarea, .he optgroup, .he svg text { font-family: inherit; }
 /* Settings → Features: what a switched-off group hides */
 .he.nocosts #forecast, .he.nocosts #lastMonth, .he.nocosts #card-trial, .he.nocosts #tips, .he.nocosts #outcomes, .he.nocosts #card-bill, .he.nocosts.nosunwx #card-weather, .he.noalerts #card-notify, .he.noalerts .alertrow, .he.noadv #card-web, .he.nosolar #solar, .he.nosolar #card-solar, .he.noclean #clean, .he.noclean #card-clean { display: none !important; }
+.he .usebars { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-top: .6rem; }
+.he .usebars span { flex: 1 1 0; display: flex; align-items: flex-end; gap: 1px; height: 100%; min-width: 4px; }
+.he .usebars i { flex: 1 1 0; background: rgba(127,127,127,.7); border-radius: 2px 2px 0 0; }
+.he .usebars i.us { background: var(--accent); }
+.he .ckey i.usethem { background: rgba(127,127,127,.7); }
+.he .ckey i.useus { background: var(--accent); }
