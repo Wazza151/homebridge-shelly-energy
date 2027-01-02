@@ -24,6 +24,7 @@ All notable changes to `@homebridge-plugins/homebridge-shelly-energy` will be do
 - feat: savings in money, whether solar would pay, and alerts for things left on (#18) (@Wazza151)
 - chore(deps): dependency updates
 - feat: the solar sums take a quote with one price for panels and battery, and up to three roofs
+- feat: the solar sums take a quote as it's written: panels and batteries counted, prices before tax, and the inverter
 
 ## v1.1.2 (2026-12-28)
 
