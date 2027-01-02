@@ -10,7 +10,7 @@ A guide for new users of this plugin, written by [@Wazza151](https://github.com/
 |---|---|---|---|
 | [1. What it does](#1-what-it-does) | [5. Finding your way around](#5-finding-your-way-around) | [10. Costs](#10-costs) | [14. Your data](#14-your-data) |
 | [2. Before you start](#2-before-you-start) | [6. Appliances](#6-appliances) | [11. Solar](#11-solar) | [15. Getting better accuracy](#15-getting-better-accuracy) |
-| [3. Set it up](#3-set-it-up) | [7. Plugs and other devices](#7-plugs-and-other-devices) | [12. Clean power](#12-clean-power) | [16. Troubleshooting](#16-troubleshooting) |
+| [3. Set it up](#3-set-it-up) | [7. Plugs and Matter devices](#7-plugs-and-matter-devices) | [12. Clean power](#12-clean-power) | [16. Troubleshooting](#16-troubleshooting) |
 | [4. Your first two weeks](#4-your-first-two-weeks) | [8. In Apple Home](#8-in-apple-home) | [13. Web page](#13-web-page) | [17. Questions and answers](#17-questions-and-answers) |
 | | [9. Feature switches](#9-feature-switches) | | |
 
@@ -34,7 +34,7 @@ A Shelly energy meter measures what your whole house is using. The plugin watche
 | Word | What it means |
 |---|---|
 | Clamp | The ring on your meter that goes round a cable and measures its power |
-| Bridge | How Homebridge connects to Apple Home. This plugin has one of its own |
+| Bridge | One thing that brings several devices into Apple Home. Homebridge is one, this plugin has one of its own, and so do some makers' hubs |
 | Matter and HomeKit | The two ways into Apple Home. Matter carries energy; HomeKit carries taps, tiles and alerts |
 | Outlet, tile | How an appliance looks in Apple Home |
 | Step | A jump in your home's power when something switches on or off |
@@ -111,7 +111,7 @@ Something not right? See [Troubleshooting](#16-troubleshooting).
 **Day 1**
 
 1. Connect the meter ([section 3](#3-set-it-up)).
-2. Add any Shellys or Matter plugs you already own ([section 7](#7-plugs-and-other-devices)).
+2. Add any Shellys, Matter plugs or Matter bridges you already own ([section 7](#7-plugs-and-matter-devices)).
 3. Type in your power prices ([section 10](#10-costs)).
 4. Teach the things you can switch yourself: kettle, toaster, microwave, oven, heaters ([section 6](#6-appliances)).
 
@@ -308,30 +308,70 @@ Press **Edit** on any appliance to change its name, icon or room, add a tile or 
 
 </details>
 
-## 7. Plugs and other devices
+## 7. Plugs and Matter devices
 
 A plug gives exact figures for its appliance. It also makes the others easier to recognise. Washing machines, dishwashers and dryers gain the most.
 
-**Add a Shelly**
+### Add a Shelly
 
 1. Go to **Appliances → + Add a device**.
 2. Press **Find Shellys on this network** (it takes about 10 seconds), or type its address.
 3. Under **Found, not set up yet**, press **Track**, or **Hide** if it isn't an appliance.
 
-**Add a Matter device**
-
-1. In the Home app, open the device's settings and press **Turn On Pairing Mode**. Copy the code.
-2. On the plugin's page, go to **Appliances → + Add a device**. Enter a name and the code.
-3. Under **Found, not set up yet**, press **Track**.
-
-It stays in Apple Home as well. The plugin only reads it.
-
 <details>
-<summary><b>What works</b></summary>
+<summary><b>Which Shellys work</b></summary>
 
 - Wi-Fi Shellys that measure power or switch (Gen1 to Gen4, including HomeKit firmware): plugs, relays, dimmers, shutter controllers and EM meters.
 - Shellys with a password can't be read.
 - A device that only reports on or off has its watts learned from the meter: switch it a few times while little else is running.
+
+</details>
+
+### Add a Matter plug or bridge
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/dark/matter.png"><img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/matter.png" alt="The plugin reads watts, on or off and sensors from your Matter plugs and bridges, adds up the energy, and shares each appliance, the rest and the whole house with Apple Home" width="800"></picture>
+
+Any make of Matter plug can be read, as long as it's already set up in Apple Home. It stays there and keeps working as before. The plugin joins as a second reader, and never switches it.
+
+1. In the Home app, open the settings of the plug, or of the **bridge itself**. Press **Turn On Pairing Mode** and copy the code. It lasts 15 minutes.
+2. On the plugin's page, go to **Appliances → + Add a device**. Under **Add a Matter device**, type a name, paste the code and press **Add**. It can take a minute.
+3. Under **Found, not set up yet**, press **Track** for each thing you want to follow, and **Hide** for the rest.
+
+**Adding a bridge or hub:** one code brings in everything behind it, and each device is listed by its own name. A device you add to the bridge later turns up by itself.
+
+### What energy is shared
+
+**From your device to the plugin**
+
+| The device shares | What the plugin does |
+|---|---|
+| Watts | Uses them as they are, and adds up the energy itself. These are exact figures |
+| Only on or off | Learns its watts from your whole-house meter. Switch it a few times while little else is running |
+| Temperature and other sensors | Lists them. They have no energy to count |
+
+**A bridge decides what it passes on.** A plug may show watts in its maker's app, while its bridge shares only on or off. The plugin can only read what the bridge shares.
+
+**From the plugin to Apple Home**
+
+| It shares | With |
+|---|---|
+| Each appliance | Watts now, and energy used |
+| Other appliances | Watts now, and energy used |
+| Home Meter | Watts now, and energy bought. With Solar on, also the energy sent back |
+
+This goes over the plugin's own Matter bridge, the one you added in [section 3](#3-set-it-up). Costs, CO₂, the cleaner hours graph and past days stay on the plugin's page.
+
+**Don't count a plug twice.** If a plug already shows its energy in Apple Home, leave its **Matter outlet** at **No** under **Edit**. That's how it starts.
+
+<details>
+<summary><b>Good to know about Matter</b></summary>
+
+- **HomeKit-only plugs can't be added this way.** They don't have a Matter code. If Turn On Pairing Mode isn't there, look for a way to share or pair with another Matter app in the maker's app.
+- **Thread devices** need your HomePod or Apple TV switched on, and the Homebridge computer on the same network.
+- **It shows in the Home app as "Shelly Appliances"** under the device's Connected Services. That's this plugin.
+- **Some plugs report only about once a minute.** The plugin asks again when one has been quiet for 20 seconds.
+- **To stop reading a device,** remove it on the plugin's page. If that fails, remove **Shelly Appliances** under its Connected Services. It stays in Apple Home either way.
+- **The plugin's keys for your devices** are kept on the Homebridge computer, where only Homebridge can open them.
 
 </details>
 
