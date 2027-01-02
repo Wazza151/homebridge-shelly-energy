@@ -28,7 +28,7 @@ A guide for new users of this plugin, written by [@Wazza151](https://github.com/
 
 ## 1. What it does
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/what-it-does.png" alt="The plugin reads your meter and plugs, works out what's on, what it's doing, the time left, energy and cost, and shows it in Apple Home and on its own page" width="700">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/what-it-does.png" alt="The plugin reads your meter, plugs and optional online extras, works out what's on, what it's doing, the time left, energy and cost, and shows it in Apple Home and on its own page" width="700">
 
 Costs, alerts, solar and clean power are optional and start switched off: see [Feature switches](#9-feature-switches).
 
@@ -38,7 +38,7 @@ A Shelly energy meter on your main supply measures what the whole house is using
 - It says what an appliance is doing, such as heating, spinning or defrosting.
 - Whatever it can't place shows as **Other appliances**, so the parts add up to the whole.
 - It **only reads**. It never switches anything on or off.
-- No account and no cloud are needed. Weather and clean power are optional extras that use the internet.
+- No account and no cloud are needed. Weather, sunshine for the solar question, and clean power are optional extras that use the internet.
 
 **Be realistic about one meter.** The whole-house total comes straight from the meter. The split between appliances is an estimate. Appliances with their own Shelly or Matter plug are measured, not guessed.
 
@@ -205,8 +205,6 @@ Name an appliance in your own language and the plugin still knows what it is. Th
 
 It knows appliance names in **English, German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Norwegian and Danish**.
 
-(The rooms in this picture are named after languages only to show which is which.)
-
 | You type | It's treated as | It can show |
 |---|---|---|
 | Geschirrspüler | Dishwasher | Heating, Washing, Drying, and a tap with the time left |
@@ -261,7 +259,7 @@ Then, under **Found, not set up yet**, press **Track** (or **Hide** if it isn't 
 
 The plugin sends your energy to Apple Home's **Energy view**, so you can see the whole house and each appliance there.
 
-<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/energy-flow.png" alt="How energy goes from your meter and plugs, through the plugin, into Apple Home" width="800">
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/energy-flow.png" alt="How energy goes from your meter, plugs and solar clamp, through the plugin, into Apple Home's Energy view, tiles, alerts and sensors" width="800">
 
 | In the Energy view | What it means |
 |---|---|
