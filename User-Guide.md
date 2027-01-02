@@ -382,8 +382,12 @@ For a home without panels. Turn on **Costs**, then open **Settings → Would sol
 1. Type your town, press **Find** and choose the place.
 2. Choose which way your roof faces and its slope, if you know them. Otherwise leave **Best for your town**.
 3. Say how power sent back counts, and your buy-back rate.
-4. If you have a quote, type its size in kW, its price and any rebate. Do the same for a battery if you're thinking of one.
+4. If you have a quote, type its size in kW, its price without the battery, and any rebate. Do the same for a battery if you're thinking of one.
+   - **One price for panels and battery?** Type it in **One price for both** and leave the other two prices empty. All prices include tax.
+   - **Panels on more than one roof?** Press **Add another roof with panels**, up to three, and type the kW on each. The size is added up for you. To get kW, multiply the panels by their watts and divide by 1,000: 22 panels of 475 W are 10.45 kW.
 5. Press **Work it out**.
+
+<img src="https://raw.githubusercontent.com/Wazza151/homebridge-shelly-energy/user-guide/images/solar-quote.png" alt="A quote with one price for panels and battery, over three roofs, and its answer" width="600">
 
 **It doesn't need the weather setting.** This card and **Weather for the forecast** both use Open-Meteo, but each is turned on and off by itself:
 
@@ -399,12 +403,13 @@ If you've already chosen a town for the weather, it's filled in here for you, an
 It takes the last year's real sunshine for your town and sets it beside what your home used in each hour, at the prices in your electricity plan. It doesn't look up live prices. You'll see:
 
 - how much 3, 5 and 8 kW of panels would make, how much of that you'd use, and what you'd save a year
-- how many years your quote would take to pay for itself, and the battery on its own
+- how many years your quote would take to pay for itself: the panels, the battery on its own, and both together
 - an average day, hour by hour: power from your panels, from the battery, still bought, and sent back. Switch between the whole year, the sunniest month and the dullest.
 
 Good to know:
 
 - It needs 7 days of readings. With less than about 11 months it's marked **Rough**, because your use changes with the seasons.
+- The other panel sizes in the table are shared over your roofs the same way as your quote.
 - The answers are ranges, because nobody can know exactly. Shade, price rises, loans, upkeep, limits on sending power back and panels ageing aren't counted. Neither is charging a battery with cheap night power.
 - It works anywhere in the world. For shade and local prices, it links to a calculator for your country.
 - The sunshine comes from Open-Meteo, a free outside service, and always covers the last 12 months. If it stops, the card and the Homebridge log say so, and the rest of the plugin carries on.
